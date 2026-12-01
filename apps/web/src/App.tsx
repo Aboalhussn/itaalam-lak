@@ -20,6 +20,8 @@ import Settings from './screens/Settings';
 import WeeklyTest from './screens/WeeklyTest';
 import Leaderboard from './screens/Leaderboard';
 import { syncNow } from './lib/sync';
+import { AccountProvider } from './lib/account';
+import Auth, { ResetPassword } from './screens/Auth';
 import { recordAppOpen } from '@itaalam/core';
 
 function RequireOnboarded({ children }: { children: ReactNode }) {
@@ -67,6 +69,7 @@ export default function App() {
   const guard = (el: ReactNode) => <RequireOnboarded>{el}</RequireOnboarded>;
   return (
     <HashRouter>
+      <AccountProvider>
       <ScrollTop />
       <Reminders />
       <Sync />
@@ -76,6 +79,8 @@ export default function App() {
           <Route path="/placement" element={<Placement />} />
           <Route path="/placement/result" element={<PlacementResult />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/home" element={guard(<Home />)} />
           <Route path="/lesson" element={guard(<Lesson />)} />
           <Route path="/done" element={guard(<Done />)} />
@@ -92,6 +97,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
+      </AccountProvider>
     </HashRouter>
   );
 }

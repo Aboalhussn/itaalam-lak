@@ -15,7 +15,10 @@ export default function Main() {
       foot={
         <>
           <Btn title={ar.startPlacement} onPress={() => router.push('/placement')} />
-          <LinkBtn title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
+          <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <LinkBtn title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
+            <LinkBtn title={ar.haveAccount} onPress={() => router.push('/auth')} />
+          </View>
         </>
       }
     >

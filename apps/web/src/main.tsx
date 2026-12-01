@@ -13,8 +13,10 @@ import { installThemeVars } from './lib/theme';
 import { AppProvider } from './lib/store';
 import { Loading } from './components/ui';
 import App from './App';
+import { captureAuthRedirect } from './lib/account';
 
 installThemeVars();
+captureAuthRedirect();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

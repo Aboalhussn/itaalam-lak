@@ -37,9 +37,14 @@ export default function Main() {
         <Link className="btn btn-primary" to="/placement">
           {ar.startPlacement}
         </Link>
-        <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 14, textAlign: 'center' }}>
-          {ar.haveGroupCode}
-        </Link>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 4, flexWrap: 'wrap' }}>
+          <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
+            {ar.haveGroupCode}
+          </Link>
+          <Link to="/auth" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
+            {ar.haveAccount}
+          </Link>
+        </div>
       </Foot>
     </div>
   );

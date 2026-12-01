@@ -12,3 +12,4 @@ test-results/
 playwright-report/
 coverage/
 apps/web/test-results/
+apps/web/dist-mock/

@@ -8,7 +8,7 @@ export const storage = new SqliteStorage();
 interface Ctx {
   state: AppState;
   catalog: Catalog;
-  update: (f: (s: AppState) => AppState) => void;
+  update: (f: (s: AppState) => AppState, touch?: boolean) => void;
   replace: (s: AppState) => void;
 }
 const AppCtx = createContext<Ctx | null>(null);
@@ -25,7 +25,15 @@ export function AppProvider({ children, fallback }: { children: ReactNode; fallb
     if (!state) return;
     saving.current = saving.current.then(() => saveState(storage, state)).catch(() => {});
   }, [state]);
-  const update = useCallback((f: (s: AppState) => AppState) => setState((s) => (s ? f(s) : s)), []);
+  const update = useCallback(
+    (f: (s: AppState) => AppState, touch = true) =>
+      setState((s) => {
+        if (!s) return s;
+        const n = f(s);
+        return n === s || !touch ? n : { ...n, updatedAt: Date.now() };
+      }),
+    [],
+  );
   const replace = useCallback((s: AppState) => setState(s), []);
   const value = useMemo(() => (state ? { state, catalog, update, replace } : null), [state, update, replace]);
   if (!value) return <>{fallback}</>;

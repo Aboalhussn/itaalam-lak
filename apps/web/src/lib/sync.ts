@@ -7,11 +7,11 @@ export const supabase: SupabaseConfig | null = (() => {
 })();
 
 /** Push queued weekly XP when online. Failures are silent: the queue is retried later. */
-export async function syncNow(state: AppState, apply: (f: (s: AppState) => AppState) => void) {
+export async function syncNow(state: AppState, apply: (f: (s: AppState) => AppState, touch?: boolean) => void) {
   if (!supabase || !state.profile.groupCode || !navigator.onLine) return;
   try {
     const next = await pushScore(state, supabase, Date.now());
-    if (next !== state) apply((s) => ({ ...s, sync: next.sync }));
+    if (next !== state) apply((s) => ({ ...s, sync: next.sync }), false);
   } catch {
     /* stays queued */
   }

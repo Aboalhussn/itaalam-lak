@@ -9,7 +9,8 @@ export const storage = new DexieStorage();
 interface Ctx {
   state: AppState;
   catalog: Catalog;
-  update: (f: (s: AppState) => AppState) => void;
+  /** Apply a change. `touch` (default) marks the state as changed for cloud sync. */
+  update: (f: (s: AppState) => AppState, touch?: boolean) => void;
   replace: (s: AppState) => void;
 }
 
@@ -47,7 +48,15 @@ export function AppProvider({ children, fallback }: { children: ReactNode; fallb
     };
   }, [state]);
 
-  const update = useCallback((f: (s: AppState) => AppState) => setState((s) => (s ? f(s) : s)), []);
+  const update = useCallback(
+    (f: (s: AppState) => AppState, touch = true) =>
+      setState((s) => {
+        if (!s) return s;
+        const n = f(s);
+        return n === s || !touch ? n : { ...n, updatedAt: Date.now() };
+      }),
+    [],
+  );
   const replace = useCallback((s: AppState) => setState(s), []);
   const value = useMemo(() => (state ? { state, catalog, update, replace } : null), [state, update, replace]);
   if (error) console.warn('state load failed', error);

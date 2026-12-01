@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p .",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "build:mock": "vite build --outDir dist-mock"
   },
   "dependencies": {
     "@fontsource/alexandria": "^5.3.0",

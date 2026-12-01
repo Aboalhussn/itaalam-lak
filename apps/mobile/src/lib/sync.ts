@@ -7,13 +7,13 @@ export const supabase: SupabaseConfig | null = (() => {
 })();
 
 /** Push queued weekly XP when online; on failure it stays queued for next time. */
-export async function syncNow(state: AppState, apply: (f: (s: AppState) => AppState) => void) {
+export async function syncNow(state: AppState, apply: (f: (s: AppState) => AppState, touch?: boolean) => void) {
   if (!supabase || !state.profile.groupCode) return;
   try {
     const net = await Network.getNetworkStateAsync();
     if (net.isConnected === false) return;
     const next = await pushScore(state, supabase, Date.now());
-    if (next !== state) apply((s) => ({ ...s, sync: next.sync }));
+    if (next !== state) apply((s) => ({ ...s, sync: next.sync }), false);
   } catch {
     /* queued */
   }

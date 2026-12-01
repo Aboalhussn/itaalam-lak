@@ -15,3 +15,4 @@ export * from './stories';
 export * from './notebook';
 export * from './writing';
 export * from './leaderboard';
+export * from './account';

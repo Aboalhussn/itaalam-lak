@@ -14,6 +14,7 @@ import {
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
 import { AppProvider, useApp } from '../src/lib/store';
 import { syncNow } from '../src/lib/sync';
+import { AccountProvider } from '../src/lib/account';
 import { recordAppOpen } from '@itaalam/core';
 import { AppState as RNAppState } from 'react-native';
 import { useColors, useScheme } from '../src/lib/theme';
@@ -70,7 +71,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider fallback={null}>
-        <Shell />
+        <AccountProvider>
+          <Shell />
+        </AccountProvider>
       </AppProvider>
     </SafeAreaProvider>
   );

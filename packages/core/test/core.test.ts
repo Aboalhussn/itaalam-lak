@@ -374,3 +374,43 @@ describe('app-open streak board', () => {
     expect(rows.map((r) => [r.name, r.xp, r.rank])).toEqual([['علي', 7, 1], ['أنا', 5, 2], ['زينب', 0, 3]]);
   });
 });
+
+import { AuthError, signIn, signUp, syncProgress, type Session } from '../src';
+
+describe('accounts and cloud sync', () => {
+  const cfg = { url: 'https://x.supabase.co', anonKey: 'k' };
+  const token = { access_token: 'a', refresh_token: 'r', expires_in: 3600, user: { id: '11111111-1111-4111-8111-111111111111', email: 'a@b.co', user_metadata: { name: 'Ali' } } };
+  const sess: Session = { accessToken: 'a', refreshToken: 'r', expiresAt: NOW + 3_600_000, userId: token.user.id, email: 'a@b.co', name: 'Ali' };
+  const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
+
+  it('signs in and maps auth errors to Arabic-friendly codes', async () => {
+    const s = await signIn(cfg, 'a@b.co', 'secret1', NOW, (async () => json(token)) as unknown as typeof fetch);
+    expect(s.userId).toBe(token.user.id);
+    await expect(signIn(cfg, 'a@b.co', 'bad', NOW, (async () => json({ error_code: 'invalid_credentials' }, 400)) as unknown as typeof fetch)).rejects.toMatchObject({ code: 'invalid' });
+    await expect(signUp(cfg, 'nope', 'secret1', 'x', NOW)).rejects.toBeInstanceOf(AuthError);
+    await expect(signUp(cfg, 'a@b.co', '123', 'x', NOW)).rejects.toMatchObject({ code: 'weak' });
+    expect(await signUp(cfg, 'a@b.co', 'secret1', 'Ali', NOW, (async () => json({ id: 'u', identities: [{}] })) as unknown as typeof fetch)).toBeNull();
+  });
+
+  it('login pulls the account copy; signup uploads this device', async () => {
+    const remoteState = createInitialState(NOW, 'old');
+    remoteState.progress.xp = 500;
+    const calls: string[] = [];
+    const f = (async (url: string, init: RequestInit) => {
+      calls.push(`${init.method} ${url}`);
+      return init.method === 'GET' ? json([{ state: remoteState, updated_at: NOW - 1000 }]) : new Response(null, { status: 201 });
+    }) as unknown as typeof fetch;
+    const local = { ...createInitialState(NOW, 'dev'), updatedAt: NOW };
+    const r = await syncProgress(cfg, sess, local, 'login', NOW, f);
+    expect(r.pulled).toBe(true);
+    expect(r.state.progress.xp).toBe(500);
+    expect(r.state.profile.deviceId).toBe(sess.userId);
+    const up = await syncProgress(cfg, sess, local, 'signup', NOW, f);
+    expect(up.pulled).toBe(false);
+    expect(calls.at(-1)).toContain('POST https://x.supabase.co/rest/v1/progress');
+    // auto: local changed after last sync, remote older → upload
+    const auto = await syncProgress(cfg, sess, { ...up.state, updatedAt: NOW + 5000 }, 'auto', NOW, f);
+    expect(auto.pulled).toBe(false);
+    expect(auto.state.cloud?.syncedAt).toBe(NOW + 5000);
+  });
+});

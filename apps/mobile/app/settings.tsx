@@ -10,6 +10,7 @@ import { storage, useApp } from '../src/lib/store';
 import { useColors } from '../src/lib/theme';
 import { syncReminder } from '../src/lib/notify';
 import { supabase } from '../src/lib/sync';
+import { useAccount } from '../src/lib/account';
 import { Btn, Card, Header, Input, Option, Screen, Sheet, T } from '../src/ui/kit';
 import { Icon, type IconName } from '../src/ui/Icon';
 
@@ -25,7 +26,7 @@ function Row({ icon, label, value, onPress, danger, right }: { icon: IconName; l
       {value !== undefined && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
           <T size={14} muted>{value}</T>
-          <Icon name="chevronLeft" size={18} color={c.muted} />
+          {onPress && <Icon name="chevronLeft" size={18} color={c.muted} />}
         </View>
       )}
       {right}
@@ -52,6 +53,7 @@ function Group({ title, children }: { title: string; children: ReactNode[] }) {
 
 export default function Settings() {
   const { state, update, replace } = useApp();
+  const account = useAccount();
   const c = useColors();
   const [picker, setPicker] = useState<Picker>(null);
   const [erase, setErase] = useState(false);
@@ -83,6 +85,17 @@ export default function Settings() {
     <Screen pad={40}>
       <Header title={ar.settings} onBack={() => router.back()} />
       <View style={{ paddingTop: 18, paddingHorizontal: 20, gap: 14 }}>
+        {account.available && (
+          <Group title={ar.account}>
+            {account.session
+              ? [
+                  <Row key="u" icon="user" label={ar.signedInAs} value={`\u2066${account.session.email}\u2069`} />,
+                  <Row key="s" icon="cloud" label={account.status === 'syncing' ? ar.syncing : account.status === 'error' ? ar.authErrors.network! : ar.synced} value={ar.syncNow} onPress={() => void account.syncNow()} />,
+                  <Row key="o" icon="logout" label={ar.logout} onPress={() => void account.logout()} />,
+                ]
+              : [<Row key="l" icon="user" label={ar.loginOrSignup} value="" onPress={() => router.push('/auth')} />]}
+          </Group>
+        )}
         <View style={{ gap: 6 }}>
           <T d w={700} size={13} muted style={{ paddingHorizontal: 6 }}>{ar.lessonLength}</T>
           <Card radius={999} style={{ flexDirection: 'row', padding: 4 }}>
@@ -161,6 +174,7 @@ export default function Settings() {
         <Input value={eraseText} onChangeText={setEraseText} placeholder={ar.eraseWord} accessibilityLabel={ar.eraseText} />
         <Btn title={ar.eraseAll} kind="alert" disabled={eraseText.trim() !== ar.eraseWord} onPress={async () => {
           await eraseState(storage);
+          await account.logout();
           void syncReminder(false, '07:00');
           replace(createInitialState(Date.now()));
           setErase(false);

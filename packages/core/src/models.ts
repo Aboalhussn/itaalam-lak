@@ -213,6 +213,10 @@ export interface AppState {
   progress: Progress;
   session: LessonSession | null;
   sync: SyncState;
+  /** Last local change (ms); set by the apps' store on every update. */
+  updatedAt?: number;
+  /** Cloud copy bookkeeping when signed in. */
+  cloud?: { syncedAt: number };
 }
 
 /* ---------- Lesson ---------- */

@@ -21,5 +21,6 @@ jobs:
       - name: Playwright smoke
         working-directory: apps/web
         run: |
+          VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=anon pnpm build:mock
           pnpm exec playwright install --with-deps chromium
           pnpm exec playwright test --trace off

@@ -18,6 +18,7 @@ import {
 import { storage, useApp } from '../lib/store';
 import { askNotificationPermission, scheduleWebReminder } from '../lib/notify';
 import { supabase } from '../lib/sync';
+import { useAccount } from '../lib/account';
 import { En, Header, Option, Sheet } from '../components/ui';
 import { Icon, type IconName } from '../components/Icon';
 
@@ -31,7 +32,7 @@ function Row({ icon, label, value, onClick, danger, children }: { icon: IconName
       {value !== undefined && (
         <span style={{ fontSize: 14, color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
           {value}
-          <Icon name="chevronLeft" size={18} />
+          {onClick && <Icon name="chevronLeft" size={18} />}
         </span>
       )}
       {children}
@@ -59,6 +60,7 @@ function Group({ title, children }: { title: string; children: ReactNode[] }) {
 
 export default function Settings() {
   const { state, update, replace } = useApp();
+  const account = useAccount();
   const nav = useNavigate();
   const [picker, setPicker] = useState<Picker>(null);
   const [erase, setErase] = useState(false);
@@ -95,6 +97,17 @@ export default function Settings() {
     <div className="screen" style={{ paddingBottom: 40 }}>
       <Header title={ar.settings} back="/profile" />
       <div style={{ padding: '18px 20px 0', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {account.available && (
+          <Group title={ar.account}>
+            {account.session
+              ? [
+                  <Row key="u" icon="user" label={ar.signedInAs} value={<En>{account.session.email}</En>} />,
+                  <Row key="s" icon="cloud" label={account.status === 'syncing' ? ar.syncing : account.status === 'error' ? ar.authErrors.network! : ar.synced} value={ar.syncNow} onClick={() => void account.syncNow()} />,
+                  <Row key="o" icon="logout" label={ar.logout} onClick={() => void account.logout()} />,
+                ]
+              : [<Row key="l" icon="user" label={ar.loginOrSignup} value="" onClick={() => nav('/auth')} />]}
+          </Group>
+        )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <p className="d" style={{ fontSize: 13, fontWeight: 700, color: 'var(--muted)', padding: '0 6px' }} id="len-l">{ar.lessonLength}</p>
           <div className="card" style={{ display: 'flex', borderRadius: 999, padding: 4 }} role="group" aria-labelledby="len-l">
@@ -191,6 +204,7 @@ export default function Settings() {
           <input className="input" value={eraseText} onChange={(e) => setEraseText(e.target.value)} placeholder={ar.eraseWord} aria-label={ar.eraseText} />
           <button className="btn btn-alert" disabled={eraseText.trim() !== ar.eraseWord} onClick={async () => {
             await eraseState(storage);
+            await account.logout();
             replace(createInitialState(Date.now()));
             nav('/', { replace: true });
           }}>{ar.eraseAll}</button>
