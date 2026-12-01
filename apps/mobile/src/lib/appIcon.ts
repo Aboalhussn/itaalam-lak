@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { AppState as RNAppState, Platform } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as BackgroundTask from 'expo-background-task';
 import * as Notifications from 'expo-notifications';
@@ -26,9 +26,10 @@ export function desiredIcon(state: AppState, now = Date.now()): IconState {
   return iconState(daysAway(state.progress, dayKey(now)));
 }
 
-/** Switch the launcher icon if it differs. Call only from the background. */
+/** Switch the launcher icon if it differs. Never while the app is on screen (Android would close it). */
 export async function syncAppIcon(state: AppState, now = Date.now()): Promise<IconState | null> {
   if (Platform.OS !== 'android' || !supportsAlternateIcons) return null;
+  if (RNAppState.currentState === 'active') return null;
   const want = desiredIcon(state, now);
   const current = getAppIconName(); // null = default (sunrise)
   if ((current ?? null) === ALIAS[want]) return null;
@@ -56,11 +57,33 @@ export async function onBackground(state: AppState) {
   await Promise.allSettled([syncAppIcon(state), scheduleSunsetWarning(state)]);
 }
 
+/**
+ * Android also reports 'background' while a system window is on top of the app (permission prompt,
+ * file picker, share sheet, speech dialog). Switching the icon then would close the app under the user,
+ * so wait until the app has really been left for a while; coming back cancels it.
+ */
+export const ICON_SWITCH_DELAY_MS = 60_000;
+let pending: ReturnType<typeof setTimeout> | null = null;
+export function scheduleIconSync(getState: () => AppState) {
+  cancelIconSync();
+  void scheduleSunsetWarning(getState()).catch(() => {});
+  pending = setTimeout(() => {
+    pending = null;
+    if (RNAppState.currentState !== 'active') void syncAppIcon(getState()).catch(() => {});
+  }, ICON_SWITCH_DELAY_MS);
+}
+export function cancelIconSync() {
+  if (pending) clearTimeout(pending);
+  pending = null;
+}
+
 // WorkManager job: runs headless, so it reads the saved state itself. If the OS skips runs,
 // the next background transition of the app does the same work.
 TaskManager.defineTask(ICON_TASK, async () => {
   try {
     const state = await loadState(new SqliteStorage(), Date.now());
+    // WorkManager can run this while the app is open (e.g. right after it is registered): only the
+    // notification is refreshed then; the icon waits for the app to be left.
     if (state) await onBackground(state);
     return BackgroundTask.BackgroundTaskResult.Success;
   } catch {

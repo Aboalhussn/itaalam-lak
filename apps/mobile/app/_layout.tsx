@@ -15,7 +15,11 @@ import {
 import { AppProvider, useApp } from '../src/lib/store';
 import { syncNow } from '../src/lib/sync';
 import { AccountProvider } from '../src/lib/account';
-import { onBackground, registerIconTask, scheduleSunsetWarning } from '../src/lib/appIcon';
+import { installCrashRecorder, showLastCrash } from '../src/lib/crash';
+import { ScrollView, Text, useColorScheme, Pressable } from 'react-native';
+import { palettes } from '@itaalam/theme';
+import ar from '@itaalam/i18n';
+import { cancelIconSync, registerIconTask, scheduleIconSync, scheduleSunsetWarning } from '../src/lib/appIcon';
 import { recordAppOpen } from '@itaalam/core';
 import { AppState as RNAppState } from 'react-native';
 import { useColors, useScheme } from '../src/lib/theme';
@@ -26,6 +30,24 @@ I18nManager.allowRTL(true);
 I18nManager.forceRTL(true);
 I18nManager.swapLeftAndRightInRTL(false);
 void SplashScreen.preventAutoHideAsync();
+installCrashRecorder();
+
+/** Render errors show this screen (with the message to screenshot) instead of closing the app. */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  const c = palettes[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  return (
+    <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 28, paddingTop: 80, gap: 16, backgroundColor: c.page }}>
+      <Text style={{ fontSize: 22, fontWeight: '700', color: c.text, textAlign: 'right' }}>{ar.errorTitle}</Text>
+      <Text style={{ fontSize: 15, color: c.muted, textAlign: 'right' }}>{ar.crashText}</Text>
+      <Text selectable style={{ fontSize: 12, color: c.alert, backgroundColor: c.alertBg, padding: 12, borderRadius: 12, writingDirection: 'ltr', textAlign: 'left' }}>
+        {`${error.name}: ${error.message}\n${(error.stack ?? '').split('\n').slice(0, 8).join('\n')}`}
+      </Text>
+      <Pressable accessibilityRole="button" onPress={() => void retry()} style={{ height: 56, borderRadius: 999, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: c.onPrimary, fontSize: 16, fontWeight: '700' }}>{ar.retry}</Text>
+      </Pressable>
+    </ScrollView>
+  );
+}
 
 function Shell() {
   const c = useColors();
@@ -36,8 +58,10 @@ function Shell() {
   stateRef.current = state;
   useEffect(() => {
     void registerIconTask().catch(() => {});
+    void showLastCrash();
     const sub = RNAppState.addEventListener('change', (st) => {
-      if (st === 'background') void onBackground(stateRef.current);
+      if (st === 'background') scheduleIconSync(() => stateRef.current);
+      else if (st === 'active') cancelIconSync();
     });
     return () => sub.remove();
   }, []);

@@ -373,6 +373,8 @@ export const ar = {
   // Generic states
   loading: 'دا يحمّل...',
   errorTitle: 'صار خلل',
+  crashText: 'صار خلل بالتطبيق. صوّر الرسالة اللي جوه ودزها حتى نصلحها.',
+  lastCrash: 'آخر مرة التطبيق انسد بسبب خلل',
   retry: 'حاول مرة ثانية',
   offlinePack: 'نزّل حزمة الإنكليزي بدون نت',
   reminderTitle: 'اتعلم لك',
