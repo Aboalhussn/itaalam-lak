@@ -178,7 +178,7 @@ export function Feedback({ ok, title, extra, children, onNext, nextLabel = ar.ne
   );
 }
 
-export function Sheet({ onClose, children, card, label }: { onClose: () => void; children: ReactNode; card?: boolean; label: string }) {
+export function Sheet({ onClose, children, card, label, scrim = true }: { onClose: () => void; children: ReactNode; card?: boolean; label: string; scrim?: boolean }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', k);
@@ -186,7 +186,7 @@ export function Sheet({ onClose, children, card, label }: { onClose: () => void;
   }, [onClose]);
   return (
     <>
-      <div className="scrim" onClick={onClose} aria-hidden="true" />
+      <div className="scrim" onClick={onClose} aria-hidden="true" style={scrim ? undefined : { background: 'transparent' }} />
       <div className={`sheet ${card ? 'card-bg' : ''}`} role="dialog" aria-modal="true" aria-label={label}>
         <span className="grabber" aria-hidden="true" />
         {children}

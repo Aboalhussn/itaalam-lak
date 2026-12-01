@@ -11,6 +11,12 @@ import Home from './screens/Home';
 import Lesson from './screens/lesson/Lesson';
 import Done from './screens/Done';
 import Soon from './screens/Soon';
+import Stories from './screens/stories/Stories';
+import StoryReader from './screens/stories/StoryReader';
+import StoryQuiz from './screens/stories/StoryQuiz';
+import Notebook from './screens/notebook/Notebook';
+import Writing from './screens/Writing';
+import ReviewSession from './screens/ReviewSession';
 
 function RequireOnboarded({ children }: { children: ReactNode }) {
   const { state } = useApp();
@@ -49,9 +55,12 @@ export default function App() {
           <Route path="/home" element={guard(<Home />)} />
           <Route path="/lesson" element={guard(<Lesson />)} />
           <Route path="/done" element={guard(<Done />)} />
-          <Route path="/stories/*" element={guard(<Soon title={ar.stories} />)} />
-          <Route path="/notebook" element={guard(<Soon title={ar.notebook} />)} />
-          <Route path="/writing" element={guard(<Soon title={ar.writeSentence} />)} />
+          <Route path="/stories" element={guard(<Stories />)} />
+          <Route path="/stories/:id" element={guard(<StoryReader />)} />
+          <Route path="/stories/:id/quiz" element={guard(<StoryQuiz />)} />
+          <Route path="/notebook" element={guard(<Notebook />)} />
+          <Route path="/review" element={guard(<ReviewSession />)} />
+          <Route path="/writing" element={guard(<Writing />)} />
           <Route path="/leaderboard" element={guard(<Soon title={ar.leaderboard} />)} />
           <Route path="/profile" element={guard(<Soon title={ar.profile} />)} />
           <Route path="/settings" element={guard(<Soon title={ar.settings} />)} />

@@ -249,3 +249,49 @@ describe('notebook, storage, backup, weekly', () => {
     expect(qs.length).toBeLessThanOrEqual(20);
   });
 });
+
+import { RateLimiter, applyFix, arabicHint, checkWriting, filterNotebook, finishStory, lookupWord, notebookEntries, parseMatches, setStoryProgress, usesWord } from '../src';
+
+describe('phase 3 logic', () => {
+  it('rate limits at 20 per minute', () => {
+    const l = new RateLimiter();
+    for (let i = 0; i < 20; i++) expect(l.tryTake(1000 + i)).toBe(true);
+    expect(l.tryTake(2000)).toBe(false);
+    expect(l.tryTake(61_100)).toBe(true);
+  });
+  it('turns LanguageTool matches into Arabic hints and fixes', () => {
+    const text = 'I usually wakes up at 7.';
+    const issues = parseMatches(text, [
+      { message: 'agreement', offset: 10, length: 5, replacements: [{ value: 'wake' }], rule: { id: 'PERS_PRONOUN_AGREEMENT', category: { id: 'GRAMMAR' } } },
+    ]);
+    expect(issues[0]!.original).toBe('wakes');
+    expect(issues[0]!.hintAr).toContain('ما نضيف s');
+    expect(applyFix(text, issues[0]!)).toBe('I usually wake up at 7.');
+    expect(arabicHint('X', 'TYPOS', 'teh', 'the')).toContain('إملائي');
+    expect(usesWord(text, 'usually')).toBe(true);
+  });
+  it('reports offline when fetch fails', async () => {
+    await expect(checkWriting('Hi', { fetchImpl: (() => Promise.reject(new Error('x'))) as unknown as typeof fetch })).rejects.toThrow('network');
+  });
+  it('tracks story progress and finish XP once', () => {
+    let s = createInitialState(NOW, 'd');
+    s = setStoryProgress(s, 'st-01', 0.4);
+    s = setStoryProgress(s, 'st-01', 0.2);
+    expect(s.progress.stories['st-01']!.progress).toBe(0.4);
+    s = finishStory(s, 'st-01', 3, NOW);
+    expect(s.progress.xp).toBe(15 + 15);
+    expect(finishStory(s, 'st-01', 4, NOW).progress.xp).toBe(30);
+  });
+  it('looks up inflected words and lists the notebook', () => {
+    const story = { id: 'st-x', level: 'A1' as const, order: 1, title: 't', minutes: 2, paragraphs: ['She drinks water.'], glossary: [], questions: [] };
+    expect(lookupWord('drinks', story, catalog)?.ar).toBe('يشرب');
+    expect(lookupWord('zzz', story, catalog)).toBeNull();
+    let s = createInitialState(NOW, 'd');
+    s = learnWord(s, 'a1-001', NOW);
+    s = addCustomWord(s, { en: 'commute', ar: 'التنقل', topic: 'work' }, NOW + 1).state;
+    const all = notebookEntries(s, catalog);
+    expect(all.map((e) => e.en)).toEqual(['commute', 'apple']);
+    expect(filterNotebook(all, 'mine', '')).toHaveLength(1);
+    expect(filterNotebook(all, 'all', 'app')).toHaveLength(1);
+  });
+});

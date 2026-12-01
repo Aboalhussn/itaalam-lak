@@ -49,3 +49,33 @@ test('onboarding and a full daily lesson', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('link', { name: 'خلصت درس اليوم' })).toBeVisible();
 });
+
+test('stories, tap-a-word, notebook and writing offline', async ({ page, context }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'عندي كود مجموعة أصدقائي' }).click();
+  await page.getByLabel('شسمك؟').fill('Test');
+  await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
+  await page.getByRole('link', { name: 'دفتري' }).click();
+  await expect(page.getByText('دفترك بعده فارغ')).toBeVisible();
+  await page.getByRole('link', { name: 'القصص' }).click();
+  await expect(page.getByText('قريت 0 من 24 قصة')).toBeVisible();
+  await page.getByRole('link', { name: /My New Phone/ }).click();
+  await page.locator('button.word', { hasText: 'battery' }).first().click();
+  await expect(page.getByText('بطارية')).toBeVisible();
+  await page.getByRole('button', { name: 'أضفها لدفتري' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'أسئلة القصة' }).click();
+  for (let i = 0; i < 4; i++) {
+    await page.locator('.option').first().click();
+    await page.getByRole('button', { name: 'تأكيد' }).click();
+    await page.getByRole('button', { name: 'التالي' }).click();
+  }
+  await expect(page.getByText('خلصت القصة!')).toBeVisible();
+  await page.getByRole('link', { name: 'القصص' }).click();
+  await expect(page.getByText('قريت 1 من 24 قصة')).toBeVisible();
+  await page.getByRole('link', { name: 'دفتري' }).click();
+  await expect(page.getByText('battery')).toBeVisible();
+  await context.setOffline(true);
+  await page.goto('./#/writing');
+  await expect(page.getByRole('heading', { name: 'ماكو نت' })).toBeVisible();
+});

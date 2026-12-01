@@ -112,3 +112,7 @@ textarea.input{height:auto;min-height:120px;padding:16px;line-height:1.8;resize:
 .stat .v{font-size:22px;font-weight:800;text-align:right}
 .stat .k{font-size:13px;color:var(--muted)}
 .row-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.word{all:unset;cursor:pointer;border-radius:6px;padding:0 1px}
+.word:focus-visible{outline:2px solid var(--accent)}
+.word.reading{background:var(--tint)}
+.word.picked{background:var(--accent);color:var(--onAccent);padding:0 4px}

@@ -1,1 +1,791 @@
-[]
+[
+ {
+  "id": "st-01",
+  "level": "A1",
+  "order": 1,
+  "title": "My New Phone",
+  "minutes": 2,
+  "paragraphs": [
+   "Hi, my name is Ali. I am twenty years old and I live in Baghdad with my family. Today is a happy day for me. I have a new phone!",
+   "My old phone was very slow. The screen was small and the battery was always low. I could not take good photos with it.",
+   "My new phone is black and very fast. It has a big screen and a great camera. The battery is strong, so I can use it all day.",
+   "In the morning, I take a photo of my breakfast and send it to my sister. She lives in Erbil. She sends me a message: \"Nice phone!\"",
+   "In the evening, I download a new app. It helps me learn English. I use it every day on the bus. I like my new phone a lot."
+  ],
+  "glossary": [
+   {
+    "en": "screen",
+    "ipa": "/skriːn/",
+    "pos": "noun",
+    "ar": "شاشة"
+   },
+   {
+    "en": "battery",
+    "ipa": "/ˈbætəri/",
+    "pos": "noun",
+    "ar": "بطارية"
+   },
+   {
+    "en": "slow",
+    "ipa": "/sləʊ/",
+    "pos": "adjective",
+    "ar": "بطيء"
+   },
+   {
+    "en": "message",
+    "ipa": "/ˈmesɪdʒ/",
+    "pos": "noun",
+    "ar": "رسالة، مسج"
+   },
+   {
+    "en": "download",
+    "ipa": "/ˌdaʊnˈləʊd/",
+    "pos": "verb",
+    "ar": "ينزّل (من النت)"
+   },
+   {
+    "en": "camera",
+    "ipa": "/ˈkæmərə/",
+    "pos": "noun",
+    "ar": "كاميرا"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What colour is Ali's new phone?",
+    "qAr": "شنو لون تلفون علي الجديد؟",
+    "options": [
+     "White",
+     "Black",
+     "Blue",
+     "Red"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What was the problem with the old phone?",
+    "qAr": "شنو چانت مشكلة التلفون القديم؟",
+    "options": [
+     "It was very slow",
+     "It was too big",
+     "It was expensive",
+     "It had no camera"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where does Ali's sister live?",
+    "qAr": "وين ساكنة أخت علي؟",
+    "options": [
+     "In Baghdad",
+     "In Basra",
+     "In Erbil",
+     "In Mosul"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the new app help Ali do?",
+    "qAr": "بشنو يساعد التطبيق الجديد علي؟",
+    "options": [
+     "Cook",
+     "Learn English",
+     "Take photos",
+     "Find a job"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-02",
+  "level": "A1",
+  "order": 2,
+  "title": "At the Market",
+  "minutes": 3,
+  "paragraphs": [
+   "It is Friday morning. Sara and her mother go to the market near their house. The market is big and busy. There are many people and many shops.",
+   "First, they buy fresh bread. The bread is hot and it smells very good. Then they go to the fruit shop. Sara wants apples and oranges.",
+   "\"How much are the apples?\" her mother asks. \"Two thousand dinars a kilo,\" the man says. \"That is expensive,\" says her mother. \"OK, one and a half thousand for you,\" he says with a smile. They buy two kilos.",
+   "Next, they buy rice, chicken and tomatoes for lunch. Sara carries the bread and the fruit. Her mother carries the heavy bags.",
+   "On the way home, they stop at a small café. Her mother drinks tea and Sara drinks cold juice. They are tired but happy. Friday is Sara's favourite day."
+  ],
+  "glossary": [
+   {
+    "en": "market",
+    "ipa": "/ˈmɑːkɪt/",
+    "pos": "noun",
+    "ar": "سوق"
+   },
+   {
+    "en": "fresh",
+    "ipa": "/freʃ/",
+    "pos": "adjective",
+    "ar": "طازة"
+   },
+   {
+    "en": "expensive",
+    "ipa": "/ɪkˈspensɪv/",
+    "pos": "adjective",
+    "ar": "غالي"
+   },
+   {
+    "en": "carries",
+    "ipa": "/ˈkæriz/",
+    "pos": "verb",
+    "ar": "تشيل، تحمل"
+   },
+   {
+    "en": "heavy",
+    "ipa": "/ˈhevi/",
+    "pos": "adjective",
+    "ar": "ثگيل"
+   },
+   {
+    "en": "juice",
+    "ipa": "/dʒuːs/",
+    "pos": "noun",
+    "ar": "عصير"
+   }
+  ],
+  "questions": [
+   {
+    "q": "When do Sara and her mother go to the market?",
+    "qAr": "شوكت تروح سارة وأمها للسوق؟",
+    "options": [
+     "On Monday",
+     "On Friday",
+     "In the evening",
+     "On Sunday"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What do they buy first?",
+    "qAr": "شنو يشترون أول شي؟",
+    "options": [
+     "Apples",
+     "Chicken",
+     "Bread",
+     "Rice"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How much do the apples cost in the end?",
+    "qAr": "بيش صار سعر التفاح بالآخر؟",
+    "options": [
+     "Two thousand dinars a kilo",
+     "One and a half thousand a kilo",
+     "One thousand a kilo",
+     "Three thousand a kilo"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does Sara drink at the café?",
+    "qAr": "شنو تشرب سارة بالكافيه؟",
+    "options": [
+     "Hot tea",
+     "Coffee",
+     "Cold juice",
+     "Water"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "st-03",
+  "level": "A1",
+  "order": 3,
+  "title": "A Busy Morning",
+  "minutes": 3,
+  "paragraphs": [
+   "Hassan is a nurse. He works at a big hospital in Basra. Every day he wakes up at six o'clock. Today, his alarm does not ring, and he wakes up at seven!",
+   "\"Oh no, I'm late!\" he says. He gets up quickly and washes his face. He does not have time for breakfast. He drinks a glass of water and puts on his clothes.",
+   "He runs to the bus stop, but the bus is not there. He waits for ten minutes. Then he calls a taxi. The traffic is very bad this morning, and the taxi is slow.",
+   "Hassan arrives at the hospital at eight fifteen. He is fifteen minutes late. He feels worried. He goes to his manager and says, \"I'm very sorry. My alarm didn't ring.\"",
+   "His manager smiles. \"It's OK, Hassan. You are never late. Go and have a quick breakfast first.\" Hassan is happy. Tonight, he puts two alarms on his phone."
+  ],
+  "glossary": [
+   {
+    "en": "nurse",
+    "ipa": "/nɜːs/",
+    "pos": "noun",
+    "ar": "ممرض"
+   },
+   {
+    "en": "alarm",
+    "ipa": "/əˈlɑːm/",
+    "pos": "noun",
+    "ar": "منبّه"
+   },
+   {
+    "en": "quickly",
+    "ipa": "/ˈkwɪkli/",
+    "pos": "adverb",
+    "ar": "بسرعة"
+   },
+   {
+    "en": "traffic",
+    "ipa": "/ˈtræfɪk/",
+    "pos": "noun",
+    "ar": "زحمة، مرور"
+   },
+   {
+    "en": "worried",
+    "ipa": "/ˈwʌrid/",
+    "pos": "adjective",
+    "ar": "قلقان"
+   },
+   {
+    "en": "manager",
+    "ipa": "/ˈmænɪdʒə/",
+    "pos": "noun",
+    "ar": "مدير، مسؤول"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is Hassan's job?",
+    "qAr": "شنو شغلة حسن؟",
+    "options": [
+     "A teacher",
+     "A nurse",
+     "A driver",
+     "A cook"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why does Hassan wake up late?",
+    "qAr": "ليش حسن گعد متأخر؟",
+    "options": [
+     "He was ill",
+     "His alarm did not ring",
+     "He went to bed late",
+     "His phone was broken"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How does Hassan go to the hospital today?",
+    "qAr": "شلون راح حسن للمستشفى اليوم؟",
+    "options": [
+     "By bus",
+     "On foot",
+     "By taxi",
+     "By car"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the manager tell Hassan?",
+    "qAr": "شنو گال المدير لحسن؟",
+    "options": [
+     "Go home",
+     "Have a quick breakfast",
+     "Work late tonight",
+     "Buy a new alarm"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-04",
+  "level": "A1",
+  "order": 4,
+  "title": "My Friend Omar",
+  "minutes": 4,
+  "paragraphs": [
+   "My best friend is Omar. We are in the same class at university. Omar is tall and he has short black hair. He is funny and kind, and he always helps other students.",
+   "Omar lives with his parents and his two brothers in a small house near the river. His father is a taxi driver and his mother is a teacher. His little brothers love football.",
+   "Every morning, Omar and I meet at the bus stop at half past seven. We talk about our classes and our plans for the weekend. Sometimes we study together in the library after lunch.",
+   "Omar's hobby is cooking. On Thursday evenings, he cooks dinner for his family. His favourite dish is chicken with rice. Last week, he invited me to dinner, and the food was really good.",
+   "Next year, Omar wants to work for a technology company. I want to be an engineer. We are different, but we are good friends. I am very lucky to have a friend like Omar."
+  ],
+  "glossary": [
+   {
+    "en": "tall",
+    "ipa": "/tɔːl/",
+    "pos": "adjective",
+    "ar": "طويل"
+   },
+   {
+    "en": "kind",
+    "ipa": "/kaɪnd/",
+    "pos": "adjective",
+    "ar": "طيب، حنيّن"
+   },
+   {
+    "en": "library",
+    "ipa": "/ˈlaɪbrəri/",
+    "pos": "noun",
+    "ar": "مكتبة"
+   },
+   {
+    "en": "hobby",
+    "ipa": "/ˈhɒbi/",
+    "pos": "noun",
+    "ar": "هواية"
+   },
+   {
+    "en": "dish",
+    "ipa": "/dɪʃ/",
+    "pos": "noun",
+    "ar": "أكلة، طبخة"
+   },
+   {
+    "en": "lucky",
+    "ipa": "/ˈlʌki/",
+    "pos": "adjective",
+    "ar": "محظوظ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where do Omar and the writer meet every morning?",
+    "qAr": "وين يلتقي عمر والكاتب كل صبح؟",
+    "options": [
+     "At the library",
+     "At the bus stop",
+     "At the river",
+     "At the café"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does Omar's mother do?",
+    "qAr": "شنو شغلة أم عمر؟",
+    "options": [
+     "She is a doctor",
+     "She is a teacher",
+     "She is a driver",
+     "She is a nurse"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is Omar's hobby?",
+    "qAr": "شنو هواية عمر؟",
+    "options": [
+     "Football",
+     "Drawing",
+     "Cooking",
+     "Reading"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does Omar want to do next year?",
+    "qAr": "شنو يريد يسوي عمر السنة الجاية؟",
+    "options": [
+     "Be an engineer",
+     "Work for a technology company",
+     "Open a restaurant",
+     "Become a teacher"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-09",
+  "level": "A2",
+  "order": 9,
+  "title": "A Rainy Day in Baghdad",
+  "minutes": 5,
+  "paragraphs": [
+   "It doesn't rain very often in Baghdad, so when it does, everybody talks about it. Last Tuesday, Zainab woke up to the sound of rain on her window. She looked outside and saw grey clouds over the whole city.",
+   "Zainab works at a small design company in Karrada. She loves her job, especially the days when she designs logos for new shops and cafés. Usually she walks to the office because it takes only fifteen minutes. But that morning the streets were full of water, and her shoes were not right for the weather.",
+   "She decided to take a taxi. Unfortunately, half of Baghdad had the same idea. The traffic was terrible, and the taxi moved very slowly. Zainab sent a message to her manager: \"Sorry, I'm stuck in traffic. I'll be about thirty minutes late.\"",
+   "When she finally arrived, she was surprised. Only three of her eight colleagues were there. The others were still on the road. Her manager laughed and said, \"Don't worry. Today is a rainy day, and rainy days are different.\"",
+   "At lunchtime, the rain stopped and the sun came out. The air smelled fresh and clean, and the trees looked greener than before. Zainab and her colleagues ordered hot soup and bread and ate together by the window.",
+   "On her way home, Zainab saw children playing in the puddles and laughing. She took a photo and shared it with her family. \"The city looks beautiful after the rain,\" she wrote. Her mother replied, \"Come home before it starts again!\""
+  ],
+  "glossary": [
+   {
+    "en": "clouds",
+    "ipa": "/klaʊdz/",
+    "pos": "noun",
+    "ar": "غيوم"
+   },
+   {
+    "en": "decided",
+    "ipa": "/dɪˈsaɪdɪd/",
+    "pos": "verb",
+    "ar": "قرّر"
+   },
+   {
+    "en": "unfortunately",
+    "ipa": "/ʌnˈfɔːtʃənətli/",
+    "pos": "adverb",
+    "ar": "للأسف"
+   },
+   {
+    "en": "stuck",
+    "ipa": "/stʌk/",
+    "pos": "adjective",
+    "ar": "عالگ"
+   },
+   {
+    "en": "colleagues",
+    "ipa": "/ˈkɒliːɡz/",
+    "pos": "noun",
+    "ar": "زملاء بالشغل"
+   },
+   {
+    "en": "puddles",
+    "ipa": "/ˈpʌdlz/",
+    "pos": "noun",
+    "ar": "نگع ماي، برك صغيرة"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How does Zainab usually go to work?",
+    "qAr": "شلون تروح زينب للشغل عادةً؟",
+    "options": [
+     "By taxi",
+     "By bus",
+     "On foot",
+     "By car"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Why was Zainab late?",
+    "qAr": "ليش تأخرت زينب؟",
+    "options": [
+     "She woke up late",
+     "The traffic was terrible",
+     "She lost her keys",
+     "The office was closed"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How many colleagues were at the office when she arrived?",
+    "qAr": "كم زميل چان بالمكتب لما وصلت؟",
+    "options": [
+     "Eight",
+     "Five",
+     "Three",
+     "None"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did Zainab and her colleagues eat for lunch?",
+    "qAr": "شنو أكلت زينب وزملائها بالغدا؟",
+    "options": [
+     "Pizza",
+     "Chicken and rice",
+     "Hot soup and bread",
+     "Sandwiches"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "st-10",
+  "level": "A2",
+  "order": 10,
+  "title": "The Lost Key",
+  "minutes": 6,
+  "paragraphs": [
+   "Sara looked at the clock. It was 8:15, and she was late for work. She checked her bag, her coat and the kitchen table, but the key was not there. She felt worried. \"Where did I put it?\" she said. Then her little brother came into the room with a big smile.",
+   "\"Are you looking for something?\" asked Yusuf. He was seven years old and he loved games. Sara looked at him carefully. \"Yusuf, do you have my car key?\" she asked. \"Maybe,\" he said, and he ran out of the room.",
+   "Sara followed him into the living room. \"Please, Yusuf, I don't have time for games today. I have an important meeting at nine.\" Yusuf sat on the sofa and crossed his arms. \"I'll give you the key if you promise something.\"",
+   "\"What do you want?\" Sara asked. \"You always say you're busy,\" Yusuf said quietly. \"You promised to take me to the park on Friday, but you didn't.\" Sara stopped. She remembered her promise, and she felt sad. He was right.",
+   "She sat down next to him. \"I'm sorry, Yusuf. You're right. This Friday we'll go to the park, just you and me. No phone, no work. I promise.\" Yusuf smiled and took the key out of his pocket. \"Here it is. It was in your shoe!\"",
+   "Sara laughed, kissed him on the head and ran to the car. She arrived at the office at 8:55, just in time for her meeting. On Friday, she kept her promise. They played in the park all afternoon, and she didn't check her phone once."
+  ],
+  "glossary": [
+   {
+    "en": "worried",
+    "ipa": "/ˈwʌrid/",
+    "pos": "adjective",
+    "ar": "قلقان، خايف من شي"
+   },
+   {
+    "en": "carefully",
+    "ipa": "/ˈkeəfəli/",
+    "pos": "adverb",
+    "ar": "بانتباه"
+   },
+   {
+    "en": "important",
+    "ipa": "/ɪmˈpɔːtnt/",
+    "pos": "adjective",
+    "ar": "مهم"
+   },
+   {
+    "en": "promise",
+    "ipa": "/ˈprɒmɪs/",
+    "pos": "noun",
+    "ar": "وعد"
+   },
+   {
+    "en": "pocket",
+    "ipa": "/ˈpɒkɪt/",
+    "pos": "noun",
+    "ar": "جيب"
+   },
+   {
+    "en": "in time",
+    "ipa": "/ɪn ˈtaɪm/",
+    "pos": "phrase",
+    "ar": "على الوكت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who had the key?",
+    "qAr": "منو چان عنده المفتاح؟",
+    "options": [
+     "Her mother",
+     "Her little brother",
+     "Her boss",
+     "Nobody, it was in her bag"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What time was Sara's meeting?",
+    "qAr": "بيا ساعة چان اجتماع سارة؟",
+    "options": [
+     "At 8:15",
+     "At 8:55",
+     "At nine",
+     "At ten"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Why was Yusuf upset?",
+    "qAr": "ليش چان يوسف زعلان؟",
+    "options": [
+     "He lost his toy",
+     "Sara did not keep her promise",
+     "He was hungry",
+     "He did not like school"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Sara do on Friday?",
+    "qAr": "شنو سوت سارة يوم الجمعة؟",
+    "options": [
+     "She worked all day",
+     "She went to the park with Yusuf",
+     "She bought a new key",
+     "She visited her friend"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-11",
+  "level": "A2",
+  "order": 11,
+  "title": "The Job Interview",
+  "minutes": 6,
+  "paragraphs": [
+   "Mustafa finished university last summer with a degree in computer science. For three months he looked for a job, but it wasn't easy. He sent his CV to more than twenty companies, and only two of them replied.",
+   "One afternoon, he got an email from a software company in Erbil. They wanted to interview him on Sunday at ten o'clock. Mustafa was excited, but he was also nervous. It was his first real job interview.",
+   "He spent the weekend preparing. He read about the company on its website and practised answering common questions with his sister, Noor. \"Tell me about yourself,\" she said, like a serious manager. Mustafa laughed, but then he tried again and gave a clear answer.",
+   "On Sunday, he wore his best shirt and arrived twenty minutes early. Two people interviewed him: a manager called Mr Karim and a young engineer called Lana. They asked about his university projects, his skills and his experience with teamwork.",
+   "Then Lana asked a difficult technical question. Mustafa didn't know the answer. For a moment he felt his face go hot. Then he said honestly, \"I'm not sure, but I think I would start like this,\" and he explained his idea step by step. Lana nodded and wrote something down.",
+   "At the end, Mr Karim smiled and said, \"Thank you, Mustafa. We'll call you this week.\" Three days later, his phone rang. It was the company. \"We were happy with your interview,\" Mr Karim said. \"We liked that you were honest. Can you start next month?\" Mustafa said yes before Mr Karim finished the question."
+  ],
+  "glossary": [
+   {
+    "en": "degree",
+    "ipa": "/dɪˈɡriː/",
+    "pos": "noun",
+    "ar": "شهادة جامعية"
+   },
+   {
+    "en": "replied",
+    "ipa": "/rɪˈplaɪd/",
+    "pos": "verb",
+    "ar": "ردّوا، جاوبوا"
+   },
+   {
+    "en": "nervous",
+    "ipa": "/ˈnɜːvəs/",
+    "pos": "adjective",
+    "ar": "متوتر"
+   },
+   {
+    "en": "practised",
+    "ipa": "/ˈpræktɪst/",
+    "pos": "verb",
+    "ar": "تمرّن"
+   },
+   {
+    "en": "honestly",
+    "ipa": "/ˈɒnɪstli/",
+    "pos": "adverb",
+    "ar": "بصراحة"
+   },
+   {
+    "en": "experience",
+    "ipa": "/ɪkˈspɪəriəns/",
+    "pos": "noun",
+    "ar": "خبرة"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many companies replied to Mustafa?",
+    "qAr": "كم شركة ردّت على مصطفى؟",
+    "options": [
+     "Twenty",
+     "Ten",
+     "Two",
+     "None"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Who helped Mustafa prepare for the interview?",
+    "qAr": "منو ساعد مصطفى يتحضّر للمقابلة؟",
+    "options": [
+     "His father",
+     "His sister Noor",
+     "His friend Omar",
+     "Mr Karim"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Mustafa do when he didn't know an answer?",
+    "qAr": "شنو سوّى مصطفى لما ما عرف الجواب؟",
+    "options": [
+     "He left the room",
+     "He said nothing",
+     "He explained his idea honestly",
+     "He asked for a break"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Why did the company like Mustafa?",
+    "qAr": "ليش عجب الشركة مصطفى؟",
+    "options": [
+     "He was very fast",
+     "He was honest",
+     "He had a lot of experience",
+     "He knew Mr Karim"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-12",
+  "level": "A2",
+  "order": 12,
+  "title": "Lunch with Grandma",
+  "minutes": 7,
+  "paragraphs": [
+   "Every Friday, Noor's family has lunch at her grandmother's house in the old part of Mosul. Grandma Fatima is seventy-five, but she still cooks for everybody. Her kitchen is small, but it is always full of people and wonderful smells.",
+   "This Friday, Noor arrived early because she wanted to learn Grandma's famous recipe for kubba. \"Can you teach me?\" she asked. Grandma laughed. \"I learned it from my mother when I was younger than you. Wash your hands and come here.\"",
+   "First, they mixed the rice with a little salt and water. Then Grandma showed her how to make the outside thin with her fingers. \"Not too thick,\" she said, \"or it will be heavy.\" Noor tried, but her first kubba looked like a small football. They both laughed.",
+   "While they worked, Grandma told stories about the city when she was young. \"There were no mobile phones then,\" she said. \"If you wanted to see your friends, you just went to their house. People had more time for each other.\" Noor listened carefully and asked a lot of questions.",
+   "By one o'clock the whole family had arrived: Noor's parents, her two uncles, their wives and six noisy cousins. They sat on the floor around a big cloth and shared the food: kubba, rice, soup, salad and fresh bread. Everybody said the kubba was delicious.",
+   "\"Noor made some of these,\" Grandma said proudly. Her uncle picked up the football-shaped one and smiled. \"I think I know which one Noor made.\" Everybody laughed, including Noor.",
+   "After lunch, the adults drank tea and the children played in the yard. Before she left, Noor wrote the recipe in her notebook. \"Next Friday, I'll make the kubba,\" she told her grandmother. \"And you can sit and rest.\" Grandma smiled. \"We'll see,\" she said."
+  ],
+  "glossary": [
+   {
+    "en": "recipe",
+    "ipa": "/ˈresəpi/",
+    "pos": "noun",
+    "ar": "طريقة طبخ، وصفة"
+   },
+   {
+    "en": "mixed",
+    "ipa": "/mɪkst/",
+    "pos": "verb",
+    "ar": "خلطوا"
+   },
+   {
+    "en": "thin",
+    "ipa": "/θɪn/",
+    "pos": "adjective",
+    "ar": "رقيق، ناعم"
+   },
+   {
+    "en": "thick",
+    "ipa": "/θɪk/",
+    "pos": "adjective",
+    "ar": "سميچ"
+   },
+   {
+    "en": "delicious",
+    "ipa": "/dɪˈlɪʃəs/",
+    "pos": "adjective",
+    "ar": "كلش طيب، لذيذ"
+   },
+   {
+    "en": "proudly",
+    "ipa": "/ˈpraʊdli/",
+    "pos": "adverb",
+    "ar": "بفخر"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where does Noor's grandmother live?",
+    "qAr": "وين ساكنة جدة نور؟",
+    "options": [
+     "In Baghdad",
+     "In Mosul",
+     "In Basra",
+     "In Erbil"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why did Noor arrive early?",
+    "qAr": "ليش وصلت نور وكت؟",
+    "options": [
+     "To clean the house",
+     "To learn a recipe",
+     "To play with her cousins",
+     "To buy bread"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Noor's first kubba look like?",
+    "qAr": "شلون چان شكل أول كبة سوتها نور؟",
+    "options": [
+     "A small football",
+     "A flower",
+     "A heart",
+     "A star"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What will Noor do next Friday?",
+    "qAr": "شنو راح تسوي نور الجمعة الجاية؟",
+    "options": [
+     "Visit her friends",
+     "Make the kubba",
+     "Go to the park",
+     "Stay at home"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]
