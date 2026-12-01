@@ -335,3 +335,42 @@ describe('phase 4 logic', () => {
     expect(weeklyUnlocked(s)).toBe(false);
   });
 });
+
+import { fetchStreakBoard, recordAppOpen } from '../src';
+
+describe('app-open streak board', () => {
+  it('counts days the app is opened and pushes them once per day', async () => {
+    let s = createInitialState(NOW, 'me');
+    s.profile.onboarded = true;
+    s.profile.groupCode = 'ITL-4821';
+    s.profile.name = 'Ali';
+    s = recordAppOpen(s, NOW - 86400000);
+    s = recordAppOpen(s, NOW);
+    s = recordAppOpen(s, NOW + 3600000);
+    expect(s.progress.openStreak.current).toBe(2);
+    const calls: string[] = [];
+    const f = (async (url: string) => {
+      calls.push(url);
+      return new Response(null, { status: 204 });
+    }) as unknown as typeof fetch;
+    s = await pushScore(s, { url: 'https://x.supabase.co', anonKey: 'k' }, NOW, f);
+    expect(calls.some((u) => u.endsWith('rpc/upsert_member'))).toBe(true);
+    const n = calls.length;
+    s = await pushScore(s, { url: 'https://x.supabase.co', anonKey: 'k' }, NOW, f);
+    expect(calls.length).toBe(n);
+  });
+  it('ranks friends by live streak; lapsed streaks show 0', async () => {
+    const s = createInitialState(NOW, 'me');
+    s.profile.groupCode = 'ITL-4821';
+    const f = (async () =>
+      new Response(
+        JSON.stringify([
+          { device_id: 'a', name: 'زينب', streak: 20, best_streak: 20, last_day: '2026-11-25' },
+          { device_id: 'me', name: 'أنا', streak: 5, best_streak: 9, last_day: '2026-12-01' },
+          { device_id: 'b', name: 'علي', streak: 7, best_streak: 7, last_day: '2026-11-30' },
+        ]),
+      )) as unknown as typeof fetch;
+    const rows = await fetchStreakBoard(s, { url: 'https://x.supabase.co', anonKey: 'k' }, NOW, f);
+    expect(rows.map((r) => [r.name, r.xp, r.rank])).toEqual([['علي', 7, 1], ['أنا', 5, 2], ['زينب', 0, 3]]);
+  });
+});

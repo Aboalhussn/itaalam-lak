@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import ar from '@itaalam/i18n';
-import { awardBadges, daysLeftInWeek, dayKey, fetchAllTimeBoard, fetchWeekBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardRow } from '@itaalam/core';
+import { awardBadges, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { useOnline } from '../lib/hooks';
 import { supabase, syncNow } from '../lib/sync';
@@ -42,7 +42,7 @@ const PODIUM = { 1: { h: 100, color: 'var(--accent)', size: 56 }, 2: { h: 70, co
 export default function Leaderboard() {
   const { state, update } = useApp();
   const online = useOnline();
-  const [tab, setTab] = useState<'week' | 'all'>('week');
+  const [tab, setTab] = useState<BoardKind>('week');
   const [rows, setRows] = useState<BoardRow[] | null>(null);
   const [error, setError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -54,7 +54,7 @@ export default function Leaderboard() {
     if (!navigator.onLine) return;
     try {
       await syncNow(state, update);
-      const r = tab === 'week' ? await fetchWeekBoard(state, supabase, Date.now()) : await fetchAllTimeBoard(state, supabase);
+      const r = await fetchBoard(tab, state, supabase, Date.now());
       setRows(r);
       const me = r.find((x) => x.me);
       if (tab === 'week' && me && r.length > 1) update((s) => awardBadges(s, Date.now(), me.rank).state);
@@ -85,6 +85,7 @@ export default function Leaderboard() {
     );
 
   const pending = pendingSync(state, Date.now());
+  const unit = (r: BoardRow) => (tab === 'streak' ? ar.days(r.xp) : <En>{`${r.xp} XP`}</En>);
   const top = (rows ?? []).slice(0, 3);
   const rest = (rows ?? []).slice(3);
   const order = [top[1], top[0], top[2]].filter(Boolean) as BoardRow[];
@@ -116,10 +117,10 @@ export default function Leaderboard() {
           </button>
         </div>
         <div style={{ display: 'flex', background: 'var(--heroOverlaySoft)', borderRadius: 999, padding: 4 }} role="tablist">
-          {(['week', 'all'] as const).map((t) => (
+          {(['week', 'all', 'streak'] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className="chip" onClick={() => setTab(t)}
               style={{ flex: 1, justifyContent: 'center', cursor: 'pointer', background: tab === t ? 'var(--onHero)' : 'transparent', color: tab === t ? 'var(--hero)' : 'var(--onHero)' }}>
-              {t === 'week' ? ar.thisWeek : ar.allTime}
+              {t === 'week' ? ar.thisWeek : t === 'all' ? ar.allTime : ar.streakTab}
             </button>
           ))}
         </div>
@@ -134,7 +135,7 @@ export default function Leaderboard() {
                       {r.name.charAt(0)}
                     </span>
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{r.me ? ar.you : r.name}</span>
-                    <En style={{ fontSize: 12, color: 'var(--onHeroMuted)' }}>{`${r.xp} XP`}</En>
+                    <span style={{ fontSize: 12, color: 'var(--onHeroMuted)' }}>{unit(r)}</span>
                     <div style={{ width: '100%', height: p.h, borderRadius: '14px 14px 0 0', background: p.color, display: 'flex', justifyContent: 'center', paddingTop: 8 }}>
                       <En style={{ fontSize: 20, fontWeight: 800, color: 'var(--onAccent)' }}>{String(r.rank)}</En>
                     </div>
@@ -148,12 +149,16 @@ export default function Leaderboard() {
         {pending && pending.pending > 0 && <p className="muted" style={{ fontSize: 12 }}>{ar.pendingSync(pending.pending)}</p>}
         {error && <ErrorState onRetry={() => void load()} text={ar.lbError} />}
         {tab === 'week' && <p className="muted" style={{ fontSize: 13 }}>{ar.daysLeft(daysLeftInWeek(dayKey(Date.now())))}</p>}
+        {tab === 'streak' && <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>{ar.streakBoardHint}</p>}
         {rest.map((r) => (
           <div key={r.deviceId} className="card" style={{ borderRadius: 18, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 12, ...(r.me ? { borderColor: 'var(--accent)', background: 'var(--warnBg)' } : {}) }}>
             <En style={{ width: 22, fontWeight: 800, color: 'var(--muted)' }}>{String(r.rank)}</En>
             <span className="d" style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }} aria-hidden="true">{r.name.charAt(0)}</span>
             <span style={{ flex: 1, fontSize: 15, fontWeight: 600 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</span>
-            <En style={{ fontWeight: 700 }}>{`${r.xp} XP`}</En>
+            <span style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+              {tab === 'streak' && <Icon name="flame" size={16} color="var(--warn)" />}
+              {unit(r)}
+            </span>
           </div>
         ))}
         <p className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>{ar.lbPrivacy}</p>

@@ -41,6 +41,7 @@ export function migrate(raw: unknown, now: number): AppState {
       ...base.progress,
       ...(r.progress ?? {}),
       streak: { ...base.progress.streak, ...(r.progress?.streak ?? {}) },
+      openStreak: { ...base.progress.openStreak, ...(r.progress?.openStreak ?? {}) },
       quiz: { ...base.progress.quiz, ...(r.progress?.quiz ?? {}) },
       speech: { ...base.progress.speech, ...(r.progress?.speech ?? {}) },
       weekly: { ...base.progress.weekly, ...(r.progress?.weekly ?? {}) },

@@ -41,6 +41,7 @@ export function createInitialState(now: number, deviceId: string = uuid()): AppS
       xp: 0,
       xpByDay: {},
       streak: { current: 0, best: 0, lastDay: null, freezeWeek: null },
+      openStreak: { current: 0, best: 0, lastDay: null, freezeWeek: null },
       lessonDays: [],
       learnedWordIds: [],
       grammarDone: [],
@@ -85,6 +86,14 @@ export function updateSettings(state: AppState, patch: Partial<Settings>): AppSt
 
 export function updateProfile(state: AppState, patch: Partial<Profile>): AppState {
   return { ...state, profile: { ...state.profile, ...patch } };
+}
+
+/** Count today towards the app-open streak (call on launch and when the app returns to the foreground). */
+export function recordAppOpen(state: AppState, now: number): AppState {
+  if (!state.profile.onboarded) return state;
+  const today = dayKey(now);
+  if (state.progress.openStreak.lastDay === today) return state;
+  return { ...state, progress: { ...state.progress, openStreak: completeDay(state.progress.openStreak, today) } };
 }
 
 /* ---------- Lesson session ---------- */

@@ -20,6 +20,7 @@ import Settings from './screens/Settings';
 import WeeklyTest from './screens/WeeklyTest';
 import Leaderboard from './screens/Leaderboard';
 import { syncNow } from './lib/sync';
+import { recordAppOpen } from '@itaalam/core';
 
 function RequireOnboarded({ children }: { children: ReactNode }) {
   const { state } = useApp();
@@ -37,12 +38,19 @@ function ScrollTop() {
 /** Push queued leaderboard XP on launch, when back online and after each lesson. */
 function Sync() {
   const { state, update } = useApp();
+  // Count today's visit for the friends' streak board (also when the tab comes back after midnight).
+  useEffect(() => {
+    const open = () => document.visibilityState === 'visible' && update((s) => recordAppOpen(s, Date.now()));
+    open();
+    document.addEventListener('visibilitychange', open);
+    return () => document.removeEventListener('visibilitychange', open);
+  }, [update, state.profile.onboarded]);
   useEffect(() => {
     void syncNow(state, update);
     const on = () => void syncNow(state, update);
     window.addEventListener('online', on);
     return () => window.removeEventListener('online', on);
-  }, [state.progress.xp, state.profile.groupCode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state.progress.xp, state.profile.groupCode, state.progress.openStreak.lastDay]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 

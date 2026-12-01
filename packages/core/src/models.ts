@@ -180,7 +180,10 @@ export interface Streak {
 export interface Progress {
   xp: number;
   xpByDay: Record<string, number>;
+  /** Days in a row with a finished daily lesson. */
   streak: Streak;
+  /** Days in a row the app was opened (shown on the friends board). */
+  openStreak: Streak;
   lessonDays: string[];
   learnedWordIds: string[];
   grammarDone: string[];
@@ -196,6 +199,8 @@ export interface Progress {
 export interface SyncState {
   /** XP already pushed per week id. */
   pushed: Record<string, number>;
+  /** Last app-open streak pushed, as "day:streak". */
+  streakPushed?: string;
   lastSyncAt: number | null;
 }
 

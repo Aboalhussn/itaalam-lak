@@ -14,6 +14,7 @@ import {
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
 import { AppProvider, useApp } from '../src/lib/store';
 import { syncNow } from '../src/lib/sync';
+import { recordAppOpen } from '@itaalam/core';
 import { AppState as RNAppState } from 'react-native';
 import { useColors, useScheme } from '../src/lib/theme';
 import { Loading } from '../src/ui/kit';
@@ -28,11 +29,17 @@ function Shell() {
   const c = useColors();
   const { state, update } = useApp();
   // Push queued leaderboard XP after progress changes and whenever the app comes to the foreground.
+  // Count today's open for the friends' streak board.
+  useEffect(() => {
+    update((s) => recordAppOpen(s, Date.now()));
+    const sub = RNAppState.addEventListener('change', (st) => st === 'active' && update((s) => recordAppOpen(s, Date.now())));
+    return () => sub.remove();
+  }, [update, state.profile.onboarded]);
   useEffect(() => {
     void syncNow(state, update);
     const sub = RNAppState.addEventListener('change', (st) => st === 'active' && void syncNow(state, update));
     return () => sub.remove();
-  }, [state.progress.xp, state.profile.groupCode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state.progress.xp, state.profile.groupCode, state.progress.openStreak.lastDay]); // eslint-disable-line react-hooks/exhaustive-deps
   const scheme = useScheme();
   return (
     <>

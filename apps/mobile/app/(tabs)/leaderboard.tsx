@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Share, View } from 'react-native';
 import { useNetworkState } from 'expo-network';
 import ar from '@itaalam/i18n';
-import { awardBadges, daysLeftInWeek, dayKey, fetchAllTimeBoard, fetchWeekBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardRow } from '@itaalam/core';
+import { awardBadges, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { supabase, syncNow } from '../../src/lib/sync';
@@ -42,7 +42,7 @@ export default function Leaderboard() {
   const c = useColors();
   const net = useNetworkState();
   const online = net.isConnected !== false;
-  const [tab, setTab] = useState<'week' | 'all'>('week');
+  const [tab, setTab] = useState<BoardKind>('week');
   const [rows, setRows] = useState<BoardRow[] | null>(null);
   const [error, setError] = useState(false);
   const code = state.profile.groupCode;
@@ -51,7 +51,7 @@ export default function Leaderboard() {
     setError(false);
     try {
       await syncNow(state, update);
-      const r = tab === 'week' ? await fetchWeekBoard(state, supabase, Date.now()) : await fetchAllTimeBoard(state, supabase);
+      const r = await fetchBoard(tab, state, supabase, Date.now());
       setRows(r);
       const me = r.find((x) => x.me);
       if (tab === 'week' && me && r.length > 1) update((s) => awardBadges(s, Date.now(), me.rank).state);
@@ -66,6 +66,7 @@ export default function Leaderboard() {
   if (!supabase) return <Screen pad={110}><Header title={ar.leaderboard} /><Empty title={ar.notConnectedTitle} text={ar.notConnectedText} /></Screen>;
   if (!code) return <Screen pad={110}><Header title={ar.leaderboard} /><Empty title={ar.noGroupTitle} text={ar.noGroupText}><JoinGroup /></Empty></Screen>;
   const pending = pendingSync(state, Date.now());
+  const unit = (r: BoardRow) => (tab === 'streak' ? ar.days(r.xp) : `${r.xp} XP`);
   const top = (rows ?? []).slice(0, 3);
   const order = [top[1], top[0], top[2]].filter(Boolean) as BoardRow[];
   const podium = { 1: [100, c.accent, 56], 2: [70, c.podiumSilver, 48], 3: [50, c.podiumBronze, 48] } as const;
@@ -84,9 +85,9 @@ export default function Leaderboard() {
           </Pressable>
         </View>
         <View style={{ flexDirection: 'row', backgroundColor: c.heroOverlaySoft, borderRadius: 999, padding: 4 }} accessibilityRole="tablist">
-          {(['week', 'all'] as const).map((t) => (
+          {(['week', 'all', 'streak'] as const).map((t) => (
             <Pressable key={t} accessibilityRole="tab" accessibilityState={{ selected: tab === t }} onPress={() => setTab(t)} style={{ flex: 1, height: 36, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: tab === t ? c.onHero : 'transparent' }}>
-              <T d w={600} size={13} center color={tab === t ? c.hero : c.onHero}>{t === 'week' ? ar.thisWeek : ar.allTime}</T>
+              <T d w={600} size={13} center color={tab === t ? c.hero : c.onHero}>{t === 'week' ? ar.thisWeek : t === 'all' ? ar.allTime : ar.streakTab}</T>
             </Pressable>
           ))}
         </View>
@@ -99,7 +100,7 @@ export default function Leaderboard() {
                   <T d w={700} size={18} center color={c.onAccent}>{r.name.charAt(0)}</T>
                 </View>
                 <T w={600} size={14} center color={c.onHero}>{r.me ? ar.you : r.name}</T>
-                <T en size={12} center color={c.onHeroMuted}>{`${r.xp} XP`}</T>
+                <T en={tab !== 'streak'} size={12} center color={c.onHeroMuted}>{unit(r)}</T>
                 <View style={{ alignSelf: 'stretch', height: h, borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: col, alignItems: 'center', paddingTop: 8 }}>
                   <T en w={800} size={20} center color={c.onAccent}>{String(r.rank)}</T>
                 </View>
@@ -113,12 +114,14 @@ export default function Leaderboard() {
         {!!pending?.pending && <T size={12} muted>{ar.pendingSync(pending.pending)}</T>}
         {error && <View style={{ gap: 10 }}><T center color={c.alert}>{ar.lbError}</T><Btn title={ar.retry} onPress={() => void load()} /></View>}
         {tab === 'week' && <T size={13} muted>{ar.daysLeft(daysLeftInWeek(dayKey(Date.now())))}</T>}
+        {tab === 'streak' && <T size={13} muted>{ar.streakBoardHint}</T>}
         {(rows ?? []).slice(3).map((r) => (
           <Card key={r.deviceId} radius={18} style={{ paddingVertical: 10, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12, ...(r.me ? { borderColor: c.accent, backgroundColor: c.warnBg } : {}) }}>
             <T en w={800} muted style={{ width: 22 }}>{String(r.rank)}</T>
             <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.field, alignItems: 'center', justifyContent: 'center' }}><T d w={700} center>{r.name.charAt(0)}</T></View>
             <T w={600} style={{ flex: 1 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</T>
-            <T en w={700}>{`${r.xp} XP`}</T>
+            {tab === 'streak' && <Icon name="flame" size={16} color={c.warn} />}
+            <T en={tab !== 'streak'} w={700}>{unit(r)}</T>
           </Card>
         ))}
         <T size={12} muted>{ar.lbPrivacy}</T>
