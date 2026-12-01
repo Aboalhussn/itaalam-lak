@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معلوماتك</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;box-sizing:border-box}
+.ph *{box-sizing:border-box}
+.ph h1,.ph h2,.ph h3,.ph p{margin:0}
+.d{font-family:'Alexandria',sans-serif}
+.en{direction:ltr;unicode-bidi:isolate;font-family:'Alexandria',sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;border:0;font:700 16px 'Alexandria',sans-serif;width:100%;cursor:pointer;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font:600 13px 'Alexandria',sans-serif;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px 'Alexandria',sans-serif;text-decoration:none;width:62px}
+a{color:#0B0558}a:hover{color:#15122E}
+</style>
+</helmet>
+<div class="ph" style="background:#F7F6FA;color:#15122E">
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:56px 20px 0"><a class="ib" href="PlacementResult.dc.html" aria-label="رجوع" style="background:#FFFFFF;border:1.5px solid #ECEBF3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a><h1 class="d" style="font-size:18px;font-weight:700">خطوة أخيرة</h1><span style="width:44px"></span></div>
+<div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:22px">
+<label style="display:flex;flex-direction:column;gap:8px"><span class="d" style="font-size:14px;font-weight:600">شسمك؟</span><span style="height:56px;border-radius:18px;background:#FFFFFF;border:1.5px solid #ECEBF3;display:flex;align-items:center;padding:0 16px;font-size:16px;color:#15122E">أبو الحسن</span></label>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="d" style="font-size:14px;font-weight:600">وكت التذكير الصباحي</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip en" style="height:44px;padding:0 16px;cursor:pointer;background:#FFFFFF;color:#15122E;border:1.5px solid #ECEBF3">6:30 ص</button><button class="chip en" style="height:44px;padding:0 16px;cursor:pointer;background:#0B0558;color:#FFFFFF;border:1.5px solid #0B0558">7:00 ص</button><button class="chip en" style="height:44px;padding:0 16px;cursor:pointer;background:#FFFFFF;color:#15122E;border:1.5px solid #ECEBF3">7:30 ص</button><button class="chip en" style="height:44px;padding:0 16px;cursor:pointer;background:#FFFFFF;color:#15122E;border:1.5px solid #ECEBF3">8:00 ص</button></div>
+<p style="font-size:13px;color:#5D5A73">يجيك إشعار كل يوم بهالوكت حتى تبدي درسك</p></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label style="display:flex;flex-direction:column;gap:8px"><span class="d" style="font-size:14px;font-weight:600">كود مجموعة أصدقائك (اختياري)</span><span class="en" style="height:56px;border-radius:18px;background:#FFFFFF;border:1.5px solid #ECEBF3;display:flex;align-items:center;padding:0 16px;font-size:16px;color:#15122E">ITL-4821</span></label>
+<p style="font-size:13px;line-height:1.6;color:#5D5A73">بس اسمك ونقاط الأسبوع تنشاف بالمجموعة. باقي تقدمك يبقى على تلفونك.</p></div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 30px;background:#F7F6FA;display:flex;flex-direction:column;gap:10px"><a class="btn" href="Home.dc.html" style="background:#0B0558;color:#FFFFFF">ثبّت وابدي</a></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

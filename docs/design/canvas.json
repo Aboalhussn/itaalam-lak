@@ -1,0 +1,297 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-01T06:49:33Z"
+ },
+ "title": "اتعلم لك — كل الشاشات",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "الترحيب",
+   "is_interactive": true
+  },
+  "Placement.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "اختبار المستوى",
+   "is_interactive": true
+  },
+  "PlacementResult.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "نتيجة المستوى",
+   "is_interactive": true
+  },
+  "Join.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "الاسم والتذكير والمجموعة",
+   "is_interactive": true
+  },
+  "Home.dc.html": {
+   "x": 0,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "الرئيسية",
+   "is_interactive": true
+  },
+  "Review.dc.html": {
+   "x": 470,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "مراجعة ذكية",
+   "is_interactive": true
+  },
+  "NewWord.dc.html": {
+   "x": 940,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "كلمة جديدة",
+   "is_interactive": true
+  },
+  "Listening.dc.html": {
+   "x": 1410,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "استماع وترتيب",
+   "is_interactive": true
+  },
+  "Speak.dc.html": {
+   "x": 1880,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "النطق",
+   "is_interactive": true
+  },
+  "Grammar.dc.html": {
+   "x": 2350,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "قاعدة اليوم",
+   "is_interactive": true
+  },
+  "Quiz.dc.html": {
+   "x": 2820,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "اختبار اليوم",
+   "is_interactive": true
+  },
+  "QuizReview.dc.html": {
+   "x": 3290,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "راجع غلطاتك",
+   "is_interactive": true
+  },
+  "Done.dc.html": {
+   "x": 3760,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "خلصت الدرس",
+   "is_interactive": true
+  },
+  "Stories.dc.html": {
+   "x": 0,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "مكتبة القصص",
+   "is_interactive": true
+  },
+  "StoryReader.dc.html": {
+   "x": 470,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "قراءة قصة",
+   "is_interactive": true
+  },
+  "StoryQuiz.dc.html": {
+   "x": 940,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "أسئلة القصة",
+   "is_interactive": true
+  },
+  "Notebook.dc.html": {
+   "x": 1410,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "دفتري",
+   "is_interactive": true
+  },
+  "AddWord.dc.html": {
+   "x": 1880,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "أضف كلمة",
+   "is_interactive": true
+  },
+  "Writing.dc.html": {
+   "x": 2350,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "title": "اكتب جملة + تصحيح",
+   "is_interactive": true
+  },
+  "Leaderboard.dc.html": {
+   "x": 0,
+   "y": 3732,
+   "w": 390,
+   "h": 844,
+   "title": "المنافسة",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "x": 470,
+   "y": 3732,
+   "w": 390,
+   "h": 844,
+   "title": "حسابي",
+   "is_interactive": true
+  },
+  "WeeklyTest.dc.html": {
+   "x": 940,
+   "y": 3732,
+   "w": 390,
+   "h": 844,
+   "title": "اختبار الأسبوع",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1410,
+   "y": 3732,
+   "w": 390,
+   "h": 844,
+   "title": "الإعدادات",
+   "is_interactive": true
+  },
+  "HomeDark.dc.html": {
+   "x": 0,
+   "y": 4976,
+   "w": 390,
+   "h": 844,
+   "title": "الرئيسية · ليلي",
+   "is_interactive": true
+  },
+  "StoryReaderDark.dc.html": {
+   "x": 470,
+   "y": 4976,
+   "w": 390,
+   "h": 844,
+   "title": "قراءة · ليلي",
+   "is_interactive": true
+  },
+  "EmptyNotebook.dc.html": {
+   "x": 940,
+   "y": 4976,
+   "w": 390,
+   "h": 844,
+   "title": "دفتر فارغ",
+   "is_interactive": true
+  },
+  "Offline.dc.html": {
+   "x": 1410,
+   "y": 4976,
+   "w": 390,
+   "h": 844,
+   "title": "بدون نت",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Placement.dc.html",
+  "PlacementResult.dc.html",
+  "Join.dc.html",
+  "Home.dc.html",
+  "Review.dc.html",
+  "NewWord.dc.html",
+  "Listening.dc.html",
+  "Speak.dc.html",
+  "Grammar.dc.html",
+  "Quiz.dc.html",
+  "QuizReview.dc.html",
+  "Done.dc.html",
+  "Stories.dc.html",
+  "StoryReader.dc.html",
+  "StoryQuiz.dc.html",
+  "Notebook.dc.html",
+  "AddWord.dc.html",
+  "Writing.dc.html",
+  "Leaderboard.dc.html",
+  "Profile.dc.html",
+  "WeeklyTest.dc.html",
+  "Settings.dc.html",
+  "HomeDark.dc.html",
+  "StoryReaderDark.dc.html",
+  "EmptyNotebook.dc.html",
+  "Offline.dc.html"
+ ],
+ "notes": {
+  "onb": {
+   "x": 0,
+   "y": -260,
+   "text": "البداية والتسجيل",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "daily": {
+   "x": 0,
+   "y": 984,
+   "text": "الدرس اليومي (15 دقيقة)",
+   "kind": "title1",
+   "maxW": 4150
+  },
+  "lib": {
+   "x": 0,
+   "y": 2228,
+   "text": "القصص ودفتر الكلمات والكتابة",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "prog": {
+   "x": 0,
+   "y": 3472,
+   "text": "المنافسة والتقدم والإعدادات",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "states": {
+   "x": 0,
+   "y": 4716,
+   "text": "الوضع الليلي والحالات",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}

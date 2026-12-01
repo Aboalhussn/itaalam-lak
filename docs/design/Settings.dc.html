@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الإعدادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;box-sizing:border-box}
+.ph *{box-sizing:border-box}
+.ph h1,.ph h2,.ph h3,.ph p{margin:0}
+.d{font-family:'Alexandria',sans-serif}
+.en{direction:ltr;unicode-bidi:isolate;font-family:'Alexandria',sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;border:0;font:700 16px 'Alexandria',sans-serif;width:100%;cursor:pointer;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font:600 13px 'Alexandria',sans-serif;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px 'Alexandria',sans-serif;text-decoration:none;width:62px}
+a{color:#0B0558}a:hover{color:#15122E}
+</style>
+</helmet>
+<div class="ph" style="background:#F7F6FA;color:#15122E">
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:56px 20px 0"><a class="ib" href="Profile.dc.html" aria-label="رجوع" style="background:#FFFFFF;border:1.5px solid #ECEBF3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a><h1 class="d" style="font-size:18px;font-weight:700">الإعدادات</h1><span style="width:44px"></span></div>
+<div style="padding:18px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px"><p class="d" style="font-size:13px;font-weight:700;color:#5D5A73;padding:0 6px">طول الدرس اليومي</p>
+<div style="display:flex;background:#FFFFFF;border:1.5px solid #ECEBF3;border-radius:999px;padding:4px"><button class="chip" style="flex:1;justify-content:center;cursor:pointer;border:0;background:transparent;color:#15122E">10 د</button><button class="chip" style="flex:1;justify-content:center;cursor:pointer;border:0;background:#0B0558;color:#FFFFFF">15 د</button><button class="chip" style="flex:1;justify-content:center;cursor:pointer;border:0;background:transparent;color:#15122E">20 د</button></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p class="d" style="font-size:13px;font-weight:700;color:#5D5A73;padding:0 6px">الدرس</p><div style="background:#FFFFFF;border:1.5px solid #ECEBF3;border-radius:20px"><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"></path></svg><span style="flex:1;font-size:15px;color:#15122E">التذكير الصباحي</span><button role="switch" aria-checked="true" aria-label="التذكير الصباحي" style="width:52px;height:30px;border-radius:15px;border:0;cursor:pointer;background:#0B0558;position:relative"><span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff"></span></button></div><div style="height:1.5px;background:#ECEBF3;margin:0 14px"></div><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg><span style="flex:1;font-size:15px;color:#15122E">وكت التذكير</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px"><span class="en">7:00</span>&#160;ص<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div><div style="height:1.5px;background:#ECEBF3;margin:0 14px"></div><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5"></path></svg><span style="flex:1;font-size:15px;color:#15122E">لغة الشرح</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px">عراقي يقل تدريجياً<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p class="d" style="font-size:13px;font-weight:700;color:#5D5A73;padding:0 6px">الصوت والمظهر</p><div style="background:#FFFFFF;border:1.5px solid #ECEBF3;border-radius:20px"><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg><span style="flex:1;font-size:15px;color:#15122E">لهجة الصوت</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px">أمريكية<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div><div style="height:1.5px;background:#ECEBF3;margin:0 14px"></div><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg><span style="flex:1;font-size:15px;color:#15122E">المظهر</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px">يتبع التلفون<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p class="d" style="font-size:13px;font-weight:700;color:#5D5A73;padding:0 6px">البيانات</p><div style="background:#FFFFFF;border:1.5px solid #ECEBF3;border-radius:20px"><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span style="flex:1;font-size:15px;color:#15122E">نسخة احتياطية لتقدمي</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px">تصدير<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div><div style="height:1.5px;background:#ECEBF3;margin:0 14px"></div><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg><span style="flex:1;font-size:15px;color:#15122E">ترك المجموعة</span><span style="font-size:14px;color:#5D5A73;display:flex;align-items:center;gap:4px">ITL-4821<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span></div><div style="height:1.5px;background:#ECEBF3;margin:0 14px"></div><div style="display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9E2F41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span style="flex:1;font-size:15px;color:#9E2F41">امسح كل تقدمي</span></div></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

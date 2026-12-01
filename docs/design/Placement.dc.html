@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اختبار المستوى</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;box-sizing:border-box}
+.ph *{box-sizing:border-box}
+.ph h1,.ph h2,.ph h3,.ph p{margin:0}
+.d{font-family:'Alexandria',sans-serif}
+.en{direction:ltr;unicode-bidi:isolate;font-family:'Alexandria',sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;border:0;font:700 16px 'Alexandria',sans-serif;width:100%;cursor:pointer;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font:600 13px 'Alexandria',sans-serif;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px 'Alexandria',sans-serif;text-decoration:none;width:62px}
+a{color:#0B0558}a:hover{color:#15122E}
+</style>
+</helmet>
+<div class="ph" style="background:#F7F6FA;color:#15122E">
+
+<div style="display:flex;align-items:center;gap:12px;padding:56px 20px 0"><a class="ib" href="Main.dc.html" aria-label="سكّر" style="background:#FFFFFF;border:1.5px solid #ECEBF3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div style="flex:1;height:10px;border-radius:5px;background:#ECEBF3;overflow:hidden"><div style="width:26%;height:100%;border-radius:5px;background:#F5B83D"></div></div><span class="d" style="font-size:13px;font-weight:700;color:#5D5A73">4 / 15</span></div>
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:18px">
+<span class="chip" style="height:26px;padding:0 10px;font-size:12px;background:#EEEDF8;color:#0B0558">اختبار المستوى · قواعد</span>
+<h2 class="d" style="font-size:20px;font-weight:700">اختار الكلمة الصحيحة</h2>
+<div style="background:#FFFFFF;border:1.5px solid #ECEBF3;border-radius:24px;padding:26px 20px;text-align:center">
+<p class="en" style="font-size:22px;font-weight:600;line-height:1.6">She <span style="display:inline-block;min-width:80px;border-bottom:3px dashed #F5B83D">&#160;</span> coffee every morning.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<button style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #ECEBF3;color:#15122E;font:600 16px 'Alexandria',sans-serif;cursor:pointer;text-align:start"><span class="en">drink</span></button><button style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 18px;border-radius:18px;background:#EEEDF8;border:2px solid #0B0558;color:#15122E;font:600 16px 'Alexandria',sans-serif;cursor:pointer;text-align:start"><span class="en">drinks</span></button><button style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #ECEBF3;color:#15122E;font:600 16px 'Alexandria',sans-serif;cursor:pointer;text-align:start"><span class="en">drinking</span></button><button style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #ECEBF3;color:#15122E;font:600 16px 'Alexandria',sans-serif;cursor:pointer;text-align:start"><span class="en">drank</span></button>
+</div>
+<p style="font-size:13px;color:#5D5A73;text-align:center">ما تعرفها؟ عادي، اضغط «ما أعرف» وانتقل للي بعدها</p>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 30px;background:#F7F6FA;display:flex;flex-direction:column;gap:10px"><a class="btn" href="PlacementResult.dc.html" style="background:#0B0558;color:#FFFFFF">تأكيد</a><button class="btn" style="background:transparent;color:#0B0558;border:1.5px solid #ECEBF3">ما أعرف</button></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
