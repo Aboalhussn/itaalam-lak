@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import ar from '@itaalam/i18n';
 import { useApp } from './lib/store';
 import { scheduleWebReminder } from './lib/notify';
 import Main from './screens/Main';
@@ -10,13 +9,17 @@ import Join from './screens/Join';
 import Home from './screens/Home';
 import Lesson from './screens/lesson/Lesson';
 import Done from './screens/Done';
-import Soon from './screens/Soon';
 import Stories from './screens/stories/Stories';
 import StoryReader from './screens/stories/StoryReader';
 import StoryQuiz from './screens/stories/StoryQuiz';
 import Notebook from './screens/notebook/Notebook';
 import Writing from './screens/Writing';
 import ReviewSession from './screens/ReviewSession';
+import Profile from './screens/Profile';
+import Settings from './screens/Settings';
+import WeeklyTest from './screens/WeeklyTest';
+import Leaderboard from './screens/Leaderboard';
+import { syncNow } from './lib/sync';
 
 function RequireOnboarded({ children }: { children: ReactNode }) {
   const { state } = useApp();
@@ -28,6 +31,18 @@ function ScrollTop() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  return null;
+}
+
+/** Push queued leaderboard XP on launch, when back online and after each lesson. */
+function Sync() {
+  const { state, update } = useApp();
+  useEffect(() => {
+    void syncNow(state, update);
+    const on = () => void syncNow(state, update);
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
+  }, [state.progress.xp, state.profile.groupCode]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 
@@ -46,6 +61,7 @@ export default function App() {
     <HashRouter>
       <ScrollTop />
       <Reminders />
+      <Sync />
       <div className="app">
         <Routes>
           <Route path="/" element={state.profile.onboarded ? <Navigate to="/home" replace /> : <Main />} />
@@ -61,10 +77,10 @@ export default function App() {
           <Route path="/notebook" element={guard(<Notebook />)} />
           <Route path="/review" element={guard(<ReviewSession />)} />
           <Route path="/writing" element={guard(<Writing />)} />
-          <Route path="/leaderboard" element={guard(<Soon title={ar.leaderboard} />)} />
-          <Route path="/profile" element={guard(<Soon title={ar.profile} />)} />
-          <Route path="/settings" element={guard(<Soon title={ar.settings} />)} />
-          <Route path="/weekly" element={guard(<Soon title={ar.weeklyTest} />)} />
+          <Route path="/leaderboard" element={guard(<Leaderboard />)} />
+          <Route path="/profile" element={guard(<Profile />)} />
+          <Route path="/settings" element={guard(<Settings />)} />
+          <Route path="/weekly" element={guard(<WeeklyTest />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

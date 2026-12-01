@@ -14,3 +14,4 @@ export * from './weekly';
 export * from './stories';
 export * from './notebook';
 export * from './writing';
+export * from './leaderboard';

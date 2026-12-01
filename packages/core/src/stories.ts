@@ -28,7 +28,7 @@ export function nextStory(state: AppState, catalog: Catalog): Story | null {
 }
 
 import type { GlossaryItem, Pos } from './models';
-import { XP, addXp } from './gamification';
+import { XP, addXp, awardBadges } from './gamification';
 import { dayKey } from './date';
 import { wordCount } from './text';
 
@@ -46,13 +46,14 @@ export function finishStory(state: AppState, storyId: string, correct: number, n
   const first = !cur.done;
   const xp = first ? XP.storyRead + correct * XP.storyQuizCorrect : 0;
   const progress = addXp(state.progress, xp, dayKey(now));
-  return {
+  const next: AppState = {
     ...state,
     progress: {
       ...progress,
       stories: { ...progress.stories, [storyId]: { progress: 1, done: true, quizCorrect: Math.max(correct, cur.quizCorrect ?? 0), finishedAt: cur.finishedAt ?? now } },
     },
   };
+  return awardBadges(next, now).state;
 }
 
 function stems(token: string): string[] {

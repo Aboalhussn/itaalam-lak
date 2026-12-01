@@ -79,3 +79,24 @@ test('stories, tap-a-word, notebook and writing offline', async ({ page, context
   await page.goto('./#/writing');
   await expect(page.getByRole('heading', { name: 'ماكو نت' })).toBeVisible();
 });
+
+test('profile, settings, leaderboard not connected and erase with «امسح»', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'عندي كود مجموعة أصدقائي' }).click();
+  await page.getByLabel('شسمك؟').fill('Test');
+  await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
+  await page.getByRole('link', { name: 'المنافسة' }).click();
+  await expect(page.getByText('المنافسة مو مربوطة بعد')).toBeVisible();
+  await page.getByRole('link', { name: 'حسابي' }).click();
+  await expect(page.getByText('الأوسمة')).toBeVisible();
+  await page.getByRole('link', { name: 'الإعدادات' }).click();
+  await page.getByRole('button', { name: /المظهر/ }).click();
+  await page.getByRole('button', { name: 'ليلي' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: /امسح كل تقدمي/ }).click();
+  const erase = page.locator('.sheet .btn-alert');
+  await expect(erase).toBeDisabled();
+  await page.locator('.sheet input').fill('امسح');
+  await erase.click();
+  await expect(page.getByRole('link', { name: 'يلا نبدي · اختبار المستوى' })).toBeVisible();
+});

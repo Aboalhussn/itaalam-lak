@@ -295,3 +295,43 @@ describe('phase 3 logic', () => {
     expect(filterNotebook(all, 'all', 'app')).toHaveLength(1);
   });
 });
+
+import { fetchWeekBoard, isConfigured, leaveGroup, pendingSync, pushScore, finishWeeklyTest, weeklyUnlocked } from '../src';
+
+describe('phase 4 logic', () => {
+  const cfg = { url: 'https://x.supabase.co', anonKey: 'k' };
+  it('queues unsynced XP and marks it pushed', async () => {
+    let s = createInitialState(NOW, '00000000-0000-4000-8000-000000000000');
+    s.profile.groupCode = 'ITL-4821';
+    s.profile.name = 'Ali';
+    s = learnWord(s, 'a1-001', NOW);
+    expect(pendingSync(s, NOW)).toEqual({ week: '2026-11-28', xp: 3, pending: 3 });
+    const calls: { url: string; body: string }[] = [];
+    const f = (async (url: string, init: RequestInit) => {
+      calls.push({ url, body: String(init.body) });
+      return new Response(null, { status: 204 });
+    }) as unknown as typeof fetch;
+    s = await pushScore(s, cfg, NOW, f);
+    expect(calls[0]!.url).toContain('/rest/v1/rpc/upsert_score');
+    expect(JSON.parse(calls[0]!.body).p_xp).toBe(3);
+    expect(pendingSync(s, NOW)!.pending).toBe(0);
+    expect(isConfigured({ url: '', anonKey: '' })).toBe(false);
+    expect(leaveGroup(s).profile.groupCode).toBeNull();
+  });
+  it('ranks the weekly board and marks me', async () => {
+    const s = createInitialState(NOW, 'me');
+    s.profile.groupCode = 'ITL-4821';
+    const f = (async () => new Response(JSON.stringify([{ device_id: 'a', name: 'زينب', xp: 415 }, { device_id: 'me', name: 'أنا', xp: 340 }]))) as unknown as typeof fetch;
+    const rows = await fetchWeekBoard(s, cfg, NOW, f);
+    expect(rows.map((r) => [r.rank, r.me])).toEqual([[1, false], [2, true]]);
+  });
+  it('unlocks the weekly test every 7 lessons and awards +50 XP', () => {
+    let s = createInitialState(NOW, 'd');
+    s.progress.lessonsCompleted = 7;
+    expect(weeklyUnlocked(s)).toBe(true);
+    s = finishWeeklyTest(s, 16, 20, NOW);
+    expect(s.progress.xp).toBe(50);
+    expect(s.progress.weekly.lastScore).toBe(80);
+    expect(weeklyUnlocked(s)).toBe(false);
+  });
+});

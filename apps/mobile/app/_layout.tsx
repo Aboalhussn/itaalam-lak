@@ -12,7 +12,9 @@ import {
   IBMPlexSansArabic_600SemiBold,
   IBMPlexSansArabic_700Bold,
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
-import { AppProvider } from '../src/lib/store';
+import { AppProvider, useApp } from '../src/lib/store';
+import { syncNow } from '../src/lib/sync';
+import { AppState as RNAppState } from 'react-native';
 import { useColors, useScheme } from '../src/lib/theme';
 import { Loading } from '../src/ui/kit';
 
@@ -24,6 +26,13 @@ void SplashScreen.preventAutoHideAsync();
 
 function Shell() {
   const c = useColors();
+  const { state, update } = useApp();
+  // Push queued leaderboard XP after progress changes and whenever the app comes to the foreground.
+  useEffect(() => {
+    void syncNow(state, update);
+    const sub = RNAppState.addEventListener('change', (st) => st === 'active' && void syncNow(state, update));
+    return () => sub.remove();
+  }, [state.progress.xp, state.profile.groupCode]); // eslint-disable-line react-hooks/exhaustive-deps
   const scheme = useScheme();
   return (
     <>

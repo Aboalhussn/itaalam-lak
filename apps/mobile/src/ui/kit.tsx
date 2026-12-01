@@ -36,7 +36,11 @@ export function T({
   center,
   style,
   lines,
+  header,
+  live,
 }: {
+  header?: boolean;
+  live?: boolean;
   children: ReactNode;
   size?: number;
   w?: W;
@@ -52,6 +56,8 @@ export function T({
   return (
     <Text
       numberOfLines={lines}
+      accessibilityRole={header ? 'header' : undefined}
+      accessibilityLiveRegion={live ? 'polite' : undefined}
       style={[
         { fontFamily: family(!!d || !!en, w), fontSize: size, color: color ?? (muted ? c.muted : c.text), lineHeight: Math.round(size * 1.6) },
         en ? { writingDirection: 'ltr', textAlign: center ? 'center' : 'left' } : { writingDirection: 'rtl', textAlign: center ? 'center' : 'right' },
@@ -199,7 +205,7 @@ export function Header({ title, onBack, right }: { title: string; onBack?: () =>
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: Math.max(56, insets.top + 12), paddingHorizontal: 20 }}>
       {onBack ? <IconBtn icon="back" label={ar.back} onPress={onBack} /> : <View style={{ width: 44 }} />}
-      <T d w={700} size={18} center style={{ flex: 1 }} >{title}</T>
+      <T d w={700} size={18} center header style={{ flex: 1 }}>{title}</T>
       {right ?? <View style={{ width: 44 }} />}
     </View>
   );
