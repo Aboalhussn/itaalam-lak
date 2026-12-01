@@ -5,6 +5,7 @@ import { completeOnboarding, normalizeGroupCode } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { askNotificationPermission } from '../lib/notify';
 import { Foot, Header } from '../components/ui';
+import { useAccount } from '../lib/account';
 
 const TIMES = ['06:30', '07:00', '07:30', '08:00'];
 
@@ -13,7 +14,8 @@ export default function Join() {
   const nav = useNavigate();
   const [params] = useSearchParams();
   const fromMain = params.get('from') === 'main';
-  const [name, setName] = useState(state.profile.name);
+  const { session } = useAccount();
+  const [name, setName] = useState(state.profile.name || session?.name || '');
   const [time, setTime] = useState(state.profile.reminderTime);
   const [code, setCode] = useState(state.profile.groupCode ?? '');
   const [err, setErr] = useState<{ name?: string; code?: string }>({});

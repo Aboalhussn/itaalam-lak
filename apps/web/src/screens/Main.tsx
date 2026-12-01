@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import ar from '@itaalam/i18n';
 import { En, Foot, Mascot } from '../components/ui';
+import { useAccount } from '../lib/account';
 
 export default function Main() {
+  const { session } = useAccount();
   return (
     <div className="screen has-foot2">
       <div className="hero" style={{ height: 560, borderRadius: '0 0 40px 40px', position: 'relative', overflow: 'hidden', flex: 'none' }}>
@@ -41,9 +43,15 @@ export default function Main() {
           <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
             {ar.haveGroupCode}
           </Link>
-          <Link to="/auth" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
-            {ar.haveAccount}
-          </Link>
+          {session ? (
+            <span className="muted" style={{ fontSize: 13, padding: '6px 8px', alignSelf: 'center' }}>
+              {ar.signedInAs} <En>{session.email}</En>
+            </span>
+          ) : (
+            <Link to="/auth" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
+              {ar.haveAccount}
+            </Link>
+          )}
         </div>
       </Foot>
     </div>

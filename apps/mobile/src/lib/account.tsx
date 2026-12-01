@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
-import { AuthError, SESSION_KEY, freshSession, requestPasswordReset, signIn, signOut, signUp, syncProgress, type Session } from '@itaalam/core';
+import { AuthError, SESSION_KEY, freshSession, requestPasswordReset, signIn, signOut, signUp, syncProgress, type Session, type AppState as AppStateT } from '@itaalam/core';
 import { storage, useApp } from './store';
 import { supabase } from './sync';
 
@@ -9,7 +9,8 @@ interface AccountCtx {
   available: boolean;
   session: Session | null;
   status: Status;
-  login: (email: string, password: string) => Promise<void>;
+  /** Resolves to whether the (possibly downloaded) progress has finished onboarding. */
+  login: (email: string, password: string) => Promise<boolean>;
   register: (name: string, email: string, password: string) => Promise<'ok' | 'confirm'>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
@@ -36,8 +37,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     void storage.get(SESSION_KEY).then((raw) => raw && setSession(JSON.parse(raw) as Session));
   }, []);
   const run = useCallback(
-    async (s: Session, mode: 'login' | 'signup' | 'auto') => {
-      if (!supabase || busy.current) return;
+    async (s: Session, mode: 'login' | 'signup' | 'auto'): Promise<AppStateT | null> => {
+      if (!supabase || busy.current) return null;
       busy.current = true;
       setStatus('syncing');
       try {
@@ -47,12 +48,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         if (r.pulled) replace(r.state);
         else update(() => r.state, false);
         setStatus('synced');
+        return r.state;
       } catch (e) {
         setStatus('error');
         if (e instanceof AuthError && e.code === 'invalid') await save(null);
       } finally {
         busy.current = false;
       }
+      return null;
     },
     [replace, update, save],
   );
@@ -74,7 +77,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         if (!supabase) throw new AuthError('unknown');
         const s = await signIn(supabase, email, password, Date.now());
         await save(s);
-        await run(s, 'login');
+        const synced = await run(s, 'login');
+        return (synced ?? stateRef.current).profile.onboarded;
       },
       register: async (name, email, password) => {
         if (!supabase) throw new AuthError('unknown');

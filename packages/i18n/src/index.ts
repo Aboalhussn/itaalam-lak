@@ -314,6 +314,12 @@ export const ar = {
   // Account
   account: 'الحساب',
   login: 'تسجيل دخول',
+  welcomeBack: 'هلا بيك من جديد',
+  welcomeBackSub: 'سجّل دخول وكمّل من وين ما وگفت',
+  createAccount: 'سوّي حسابك',
+  createAccountSub: 'احفظ تقدمك وكمّل من أي تلفون أو من الموقع',
+  forgotSub: 'اكتب إيميلك ونرسلك رابط تغيّر بيه الرمز',
+  orContinue: 'أو كمّل بدون حساب',
   signup: 'حساب جديد',
   haveAccount: 'عندي حساب · سجّل دخول',
   email: 'الإيميل',

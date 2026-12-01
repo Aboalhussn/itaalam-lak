@@ -5,6 +5,7 @@ import ar, { formatTime } from '@itaalam/i18n';
 import { completeOnboarding, normalizeGroupCode } from '@itaalam/core';
 import { useApp } from '../src/lib/store';
 import { useColors } from '../src/lib/theme';
+import { useAccount } from '../src/lib/account';
 import { syncReminder } from '../src/lib/notify';
 import { Btn, Header, Input, Screen, T, Toggle } from '../src/ui/kit';
 
@@ -13,7 +14,8 @@ const TIMES = ['06:30', '07:00', '07:30', '08:00'];
 export default function Join() {
   const { state, update } = useApp();
   const { from } = useLocalSearchParams<{ from?: string }>();
-  const [name, setName] = useState(state.profile.name);
+  const { session } = useAccount();
+  const [name, setName] = useState(state.profile.name || session?.name || '');
   const [time, setTime] = useState(state.profile.reminderTime);
   const [code, setCode] = useState(state.profile.groupCode ?? '');
   const [err, setErr] = useState<{ name?: string; code?: string }>({});

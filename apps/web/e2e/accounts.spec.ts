@@ -41,11 +41,12 @@ test('sign up, cloud backup and the XP / days leaderboard', async ({ page }) => 
   await page.getByLabel('الإيميل').fill('ali@example.com');
   await page.getByLabel('الرمز السري').fill('secret12');
   await page.getByRole('button', { name: 'سوّي حساب' }).click();
-  await expect(page.getByRole('link', { name: 'يلا نبدي · اختبار المستوى' })).toBeVisible();
+  // A new learner goes straight to the placement test (not back to the welcome screen).
+  await expect(page.getByRole('button', { name: 'ما أعرف' })).toBeVisible();
   expect(uploads.length).toBeGreaterThan(0);
-
-  await page.getByRole('link', { name: 'عندي كود مجموعة أصدقائي' }).click();
-  await page.getByLabel('شسمك؟').fill('أبو الحسن');
+  for (let i = 0; i < 15; i++) await page.getByRole('button', { name: 'ما أعرف' }).click();
+  await page.getByRole('link', { name: 'كمّل' }).click();
+  await expect(page.getByLabel('شسمك؟')).toHaveValue('أبو الحسن'); // prefilled from the account
   await page.locator('input.en').fill('ITL-4821');
   await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
 

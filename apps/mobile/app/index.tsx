@@ -2,12 +2,14 @@ import { Redirect, router } from 'expo-router';
 import { View } from 'react-native';
 import ar from '@itaalam/i18n';
 import { useApp } from '../src/lib/store';
+import { useAccount } from '../src/lib/account';
 import { useColors } from '../src/lib/theme';
 import { Btn, Chip, E, LinkBtn, Mascot, Screen, T } from '../src/ui/kit';
 
 export default function Main() {
   const { state } = useApp();
   const c = useColors();
+  const { session } = useAccount();
   if (state.profile.onboarded) return <Redirect href="/home" />;
   return (
     <Screen
@@ -17,7 +19,11 @@ export default function Main() {
           <Btn title={ar.startPlacement} onPress={() => router.push('/placement')} />
           <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
             <LinkBtn title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
-            <LinkBtn title={ar.haveAccount} onPress={() => router.push('/auth')} />
+            {session ? (
+              <T size={13} muted center style={{ paddingVertical: 12 }}>{`${ar.signedInAs} \u2066${session.email}\u2069`}</T>
+            ) : (
+              <LinkBtn title={ar.haveAccount} onPress={() => router.push('/auth')} />
+            )}
           </View>
         </>
       }

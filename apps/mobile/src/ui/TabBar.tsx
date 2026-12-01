@@ -23,16 +23,25 @@ export function TabBar() {
     <View
       accessibilityRole="tablist"
       accessibilityLabel={ar.navLabel}
-      style={{ position: 'absolute', left: 16, right: 16, bottom: 16 + insets.bottom * 0.5, height: 70, borderRadius: 35, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: c.card, borderWidth: 1.5, borderColor: c.line, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}
+      style={{ position: 'absolute', left: 16, right: 16, bottom: 16 + insets.bottom * 0.5, height: 72, borderRadius: 35, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: c.card, borderWidth: 1.5, borderColor: c.line, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}
     >
       {TABS.map((t) => {
         const on = path.startsWith(t.href);
         return (
-          <Pressable key={t.href} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={ar.nav[t.key]} onPress={() => !on && router.replace(t.href)} style={{ width: 62, minHeight: 44, alignItems: 'center', gap: 3 }}>
-            <View style={{ width: 48, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent' }}>
-              <Icon name={t.icon} size={21} color={on ? c.onPrimary : c.muted} />
+          <Pressable
+            key={t.href}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={ar.nav[t.key]}
+            onPress={() => !on && router.replace(t.href)}
+            style={({ pressed }) => ({ width: 64, minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed && !on ? 0.6 : 1 })}
+          >
+            {/* Soft pill + accent dot instead of a solid block: easier on the eye on small screens. */}
+            <View style={{ width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.tint : 'transparent' }}>
+              <Icon name={t.icon} size={21} stroke={on ? 2.4 : 2} color={on ? c.link : c.muted} />
             </View>
-            <T d w={600} size={11} center color={on ? c.link : c.muted} style={{ lineHeight: 15 }}>{ar.nav[t.key]}</T>
+            <T d w={on ? 700 : 600} size={11} center color={on ? c.link : c.muted} style={{ lineHeight: 15 }}>{ar.nav[t.key]}</T>
+            <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: on ? c.accent : 'transparent' }} />
           </Pressable>
         );
       })}
