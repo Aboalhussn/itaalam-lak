@@ -51,10 +51,13 @@ adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 step launch 25
 tap_text "عندي كود مجموعة" && step join 6
-adb shell input tap 540 700; adb shell input text "Ali" ; adb shell input keyevent 111
+tap_text "android.widget.EditText" && adb shell input text "Ali" && adb shell input keyevent 111
 tap_text "ثبّت وابدي" && step home 10
+# Must really be on Home now (daily lesson card + animated streak flame).
+tap_text "درس اليوم" >/dev/null || { echo "::error::Home screen did not appear after Join"; exit 1; }
 tap_text "حسابي" && step profile 6
 tap_text "المنافسة" && step leaderboard 6
+tap_text "اليوم" && step home-again 4
 adb shell input keyevent 3   # leave the app (background): icon sync must not crash it
 sleep 5
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
