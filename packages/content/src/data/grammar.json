@@ -1,0 +1,650 @@
+[
+ {
+  "id": "g-a1-01",
+  "level": "A1",
+  "order": 1,
+  "title": "The verb \"to be\"",
+  "explainAr": "فعل to be يعني «يكون». ويا I نستخدم am، ويا he/she/it نستخدم is، وويا you/we/they نستخدم are.",
+  "explainEn": "Use am with I, is with he, she and it, and are with you, we and they.",
+  "table": [
+   {
+    "subject": "I",
+    "form": "[am] / I'm"
+   },
+   {
+    "subject": "He / She / It",
+    "form": "[is] / he's"
+   },
+   {
+    "subject": "You / We / They",
+    "form": "[are] / we're"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *am* a student.",
+    "ar": "آني طالب."
+   },
+   {
+    "en": "She *is* at work.",
+    "ar": "هي بالشغل."
+   },
+   {
+    "en": "We *are* from Iraq.",
+    "ar": "احنا من العراق."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "My brother ___ a doctor.",
+    "options": [
+     "am",
+     "is",
+     "are"
+    ],
+    "answer": "is",
+    "ar": "أخوي طبيب.",
+    "why": "My brother = he، فنستخدم is."
+   },
+   {
+    "prompt": "They ___ in the kitchen.",
+    "options": [
+     "is",
+     "am",
+     "are"
+    ],
+    "answer": "are",
+    "ar": "هم بالمطبخ.",
+    "why": "ويا they دائماً are."
+   },
+   {
+    "prompt": "I ___ tired today.",
+    "options": [
+     "am",
+     "is",
+     "are"
+    ],
+    "answer": "am",
+    "ar": "آني تعبان اليوم.",
+    "why": "ويا I بس am."
+   },
+   {
+    "prompt": "The weather ___ hot.",
+    "options": [
+     "are",
+     "is",
+     "am"
+    ],
+    "answer": "is",
+    "ar": "الجو حار.",
+    "why": "The weather = it، فنستخدم is."
+   }
+  ]
+ },
+ {
+  "id": "g-a1-02",
+  "level": "A1",
+  "order": 2,
+  "title": "Present Simple",
+  "explainAr": "نستخدمه للعادات والأشياء اللي تصير كل يوم أو دائماً صحيحة.",
+  "explainEn": "We use it for habits and things that are always true.",
+  "table": [
+   {
+    "subject": "I / You / We / They",
+    "form": "work"
+   },
+   {
+    "subject": "He / She / It",
+    "form": "work[s]"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *wake* up at 7.",
+    "ar": "أگعد الساعة 7."
+   },
+   {
+    "en": "She *works* in a bank.",
+    "ar": "هي تشتغل بمصرف."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "She ___ to work by bus.",
+    "options": [
+     "go",
+     "goes",
+     "going"
+    ],
+    "answer": "goes",
+    "ar": "هي تروح للشغل بالباص.",
+    "why": "ويا she نضيف es للفعل go: goes."
+   },
+   {
+    "prompt": "They ___ tea every morning.",
+    "options": [
+     "drinks",
+     "drink",
+     "drinking"
+    ],
+    "answer": "drink",
+    "ar": "هم يشربون چاي كل صبح.",
+    "why": "ويا they الفعل يبقى بدون s."
+   },
+   {
+    "prompt": "My father ___ the news every day.",
+    "options": [
+     "read",
+     "reads",
+     "reading"
+    ],
+    "answer": "reads",
+    "ar": "أبوي يقرا الأخبار كل يوم.",
+    "why": "My father = he، فنضيف s."
+   },
+   {
+    "prompt": "I ___ in Baghdad.",
+    "options": [
+     "live",
+     "lives",
+     "living"
+    ],
+    "answer": "live",
+    "ar": "آني ساكن ببغداد.",
+    "why": "ويا I الفعل بدون s."
+   },
+   {
+    "prompt": "He ___ coffee at night.",
+    "options": [
+     "don't drink",
+     "doesn't drink",
+     "doesn't drinks"
+    ],
+    "answer": "doesn't drink",
+    "ar": "هو ما يشرب قهوة بالليل.",
+    "why": "النفي ويا he يكون doesn't + الفعل بدون s."
+   }
+  ]
+ },
+ {
+  "id": "g-a1-03",
+  "level": "A1",
+  "order": 3,
+  "title": "Present Continuous",
+  "explainAr": "نستخدمه لشي دا يصير هسه، بهاللحظة: am/is/are + الفعل ويا ing.",
+  "explainEn": "Use am/is/are + verb-ing for things happening now.",
+  "table": [
+   {
+    "subject": "I",
+    "form": "am work[ing]"
+   },
+   {
+    "subject": "He / She / It",
+    "form": "is work[ing]"
+   },
+   {
+    "subject": "You / We / They",
+    "form": "are work[ing]"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *am cooking* dinner now.",
+    "ar": "آني دا أطبخ العشا هسه."
+   },
+   {
+    "en": "They *are watching* TV.",
+    "ar": "هم دا يشوفون تلفزيون."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "Look! It ___.",
+    "options": [
+     "rains",
+     "is raining",
+     "rain"
+    ],
+    "answer": "is raining",
+    "ar": "شوف! دا تمطر.",
+    "why": "Look يعني الشي دا يصير هسه، فنستخدم is + ing."
+   },
+   {
+    "prompt": "We ___ for the bus now.",
+    "options": [
+     "are waiting",
+     "waits",
+     "is waiting"
+    ],
+    "answer": "are waiting",
+    "ar": "احنا دا ننتظر الباص هسه.",
+    "why": "ويا we نستخدم are + ing."
+   },
+   {
+    "prompt": "My sister ___ on the phone right now.",
+    "options": [
+     "talk",
+     "is talking",
+     "are talking"
+    ],
+    "answer": "is talking",
+    "ar": "أختي دا تحچي بالتلفون هسه.",
+    "why": "right now = هسه، وويا she نستخدم is."
+   }
+  ]
+ },
+ {
+  "id": "g-a1-04",
+  "level": "A1",
+  "order": 4,
+  "title": "can / can't",
+  "explainAr": "can يعني «يكدر». بعدها الفعل يجي بدون to وبدون s، ويا كل الضمائر.",
+  "explainEn": "Use can + base verb for ability and requests. It is the same for all subjects.",
+  "table": [
+   {
+    "subject": "I / You / He / She / We / They",
+    "form": "[can] swim"
+   },
+   {
+    "subject": "Negative",
+    "form": "[can't] swim"
+   },
+   {
+    "subject": "Question",
+    "form": "[Can] you swim?"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *can* speak a little English.",
+    "ar": "أكدر أحچي شوية إنكليزي."
+   },
+   {
+    "en": "*Can* you help me?",
+    "ar": "تكدر تساعدني؟"
+   },
+   {
+    "en": "He *can't* drive.",
+    "ar": "هو ما يعرف يسوق."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "She can ___ very fast.",
+    "options": [
+     "types",
+     "type",
+     "to type"
+    ],
+    "answer": "type",
+    "ar": "هي تكدر تطبع كلش بسرعة.",
+    "why": "بعد can الفعل يجي بدون s وبدون to."
+   },
+   {
+    "prompt": "___ I use your pen?",
+    "options": [
+     "Can",
+     "Am",
+     "Do"
+    ],
+    "answer": "Can",
+    "ar": "أكدر أستخدم قلمك؟",
+    "why": "للطلب نبدي السؤال بـ Can."
+   },
+   {
+    "prompt": "My grandmother ___ use a computer.",
+    "options": [
+     "can't",
+     "don't can",
+     "isn't can"
+    ],
+    "answer": "can't",
+    "ar": "جدتي ما تعرف تستخدم الحاسبة.",
+    "why": "النفي هو can't مباشرة."
+   }
+  ]
+ },
+ {
+  "id": "g-a2-01",
+  "level": "A2",
+  "order": 1,
+  "title": "Past Simple",
+  "explainAr": "نستخدمه لشي صار وخلص بالماضي (yesterday, last week, ago). الأفعال المنتظمة ناخذ ed، والشاذة إلها شكل خاص: go → went.",
+  "explainEn": "Use it for finished actions in the past. Regular verbs add -ed; irregular verbs change (go → went).",
+  "table": [
+   {
+    "subject": "Regular",
+    "form": "work → work[ed]"
+   },
+   {
+    "subject": "Irregular",
+    "form": "go → [went], eat → [ate]"
+   },
+   {
+    "subject": "Negative",
+    "form": "didn't + [go]"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *worked* late yesterday.",
+    "ar": "اشتغلت لحد وكت متأخر البارحة."
+   },
+   {
+    "en": "We *went* to Erbil last week.",
+    "ar": "رحنا لأربيل الأسبوع الفات."
+   },
+   {
+    "en": "She *didn't call* me.",
+    "ar": "هي ما اتصلت بيه."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "He ___ to the gym yesterday.",
+    "options": [
+     "go",
+     "went",
+     "goes",
+     "going"
+    ],
+    "answer": "went",
+    "ar": "هو راح للنادي البارحة.",
+    "why": "yesterday يعني الكلام بالماضي، فنستخدم Past Simple: go → went"
+   },
+   {
+    "prompt": "I ___ my keys last night.",
+    "options": [
+     "lose",
+     "lost",
+     "loses"
+    ],
+    "answer": "lost",
+    "ar": "ضيّعت مفاتيحي البارحة بالليل.",
+    "why": "last night ماضي، وlose فعل شاذ: lost."
+   },
+   {
+    "prompt": "We ___ the meeting two days ago.",
+    "options": [
+     "cancel",
+     "cancelled",
+     "cancels"
+    ],
+    "answer": "cancelled",
+    "ar": "لغينا الاجتماع قبل يومين.",
+    "why": "ago تدل على الماضي، cancel فعل منتظم ناخذ ed."
+   },
+   {
+    "prompt": "She didn't ___ the file.",
+    "options": [
+     "sent",
+     "send",
+     "sends"
+    ],
+    "answer": "send",
+    "ar": "هي ما دزت الملف.",
+    "why": "بعد didn't الفعل يرجع لأصله بدون ed."
+   },
+   {
+    "prompt": "___ you finish the report?",
+    "options": [
+     "Did",
+     "Do",
+     "Were"
+    ],
+    "answer": "Did",
+    "ar": "خلّصت التقرير؟",
+    "why": "سؤال الماضي يبدي بـ Did."
+   }
+  ]
+ },
+ {
+  "id": "g-a2-02",
+  "level": "A2",
+  "order": 2,
+  "title": "Comparatives",
+  "explainAr": "للمقارنة بين شيئين: الصفة القصيرة ناخذ er + than، والطويلة نحط قبلها more. good و bad شاذة: better، worse.",
+  "explainEn": "Short adjectives add -er + than; long adjectives use more + adjective + than. Good → better, bad → worse.",
+  "table": [
+   {
+    "subject": "Short",
+    "form": "cheap → cheap[er] than"
+   },
+   {
+    "subject": "Long",
+    "form": "[more] expensive than"
+   },
+   {
+    "subject": "Irregular",
+    "form": "good → [better], bad → [worse]"
+   }
+  ],
+  "examples": [
+   {
+    "en": "The bus is *cheaper than* a taxi.",
+    "ar": "الباص أرخص من التكسي."
+   },
+   {
+    "en": "This phone is *more expensive than* that one.",
+    "ar": "هالتلفون أغلى من ذاك."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "Basra is ___ than Erbil in summer.",
+    "options": [
+     "hot",
+     "hotter",
+     "more hot"
+    ],
+    "answer": "hotter",
+    "ar": "البصرة أحر من أربيل بالصيف.",
+    "why": "hot صفة قصيرة: نضاعف t ونضيف er."
+   },
+   {
+    "prompt": "This laptop is ___ than my old one.",
+    "options": [
+     "more fast",
+     "faster",
+     "fastest"
+    ],
+    "answer": "faster",
+    "ar": "هاللابتوب أسرع من القديم مالتي.",
+    "why": "fast قصيرة، فناخذ er."
+   },
+   {
+    "prompt": "English is ___ than I thought.",
+    "options": [
+     "more easy",
+     "easier",
+     "easyer"
+    ],
+    "answer": "easier",
+    "ar": "الإنكليزي أسهل مما چنت أتصور.",
+    "why": "easy تنتهي بـ y، نبدلها i ونضيف er."
+   },
+   {
+    "prompt": "His new job is ___ than the old one.",
+    "options": [
+     "interestinger",
+     "more interesting",
+     "most interesting"
+    ],
+    "answer": "more interesting",
+    "ar": "شغلته الجديدة أحلى من القديمة.",
+    "why": "interesting صفة طويلة، فنستخدم more."
+   },
+   {
+    "prompt": "Today is ___ than yesterday.",
+    "options": [
+     "better",
+     "gooder",
+     "more good"
+    ],
+    "answer": "better",
+    "ar": "اليوم أحسن من البارحة.",
+    "why": "good شاذة: better."
+   }
+  ]
+ },
+ {
+  "id": "g-a2-03",
+  "level": "A2",
+  "order": 3,
+  "title": "Future: going to",
+  "explainAr": "نستخدم am/is/are + going to + الفعل للخطط اللي قررناها من قبل.",
+  "explainEn": "Use am/is/are + going to + verb for plans you have already decided.",
+  "table": [
+   {
+    "subject": "I",
+    "form": "[am going to] travel"
+   },
+   {
+    "subject": "He / She / It",
+    "form": "[is going to] travel"
+   },
+   {
+    "subject": "You / We / They",
+    "form": "[are going to] travel"
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *am going to* visit my aunt on Friday.",
+    "ar": "راح أزور خالتي يوم الجمعة."
+   },
+   {
+    "en": "They *are going to* buy a new car.",
+    "ar": "هم ناويين يشترون سيارة جديدة."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "We ___ going to watch the match tonight.",
+    "options": [
+     "is",
+     "are",
+     "am"
+    ],
+    "answer": "are",
+    "ar": "راح نشوف المباراة الليلة.",
+    "why": "ويا we نستخدم are going to."
+   },
+   {
+    "prompt": "She is going to ___ for a new job.",
+    "options": [
+     "apply",
+     "applies",
+     "applying"
+    ],
+    "answer": "apply",
+    "ar": "هي ناوية تقدّم على شغلة جديدة.",
+    "why": "بعد going to الفعل يجي بأصله."
+   },
+   {
+    "prompt": "I ___ going to cook tonight.",
+    "options": [
+     "am",
+     "is",
+     "are"
+    ],
+    "answer": "am",
+    "ar": "راح أطبخ الليلة.",
+    "why": "ويا I نستخدم am."
+   },
+   {
+    "prompt": "Look at the clouds! It ___ rain.",
+    "options": [
+     "is going to",
+     "going to",
+     "are going to"
+    ],
+    "answer": "is going to",
+    "ar": "شوف الغيوم! راح تمطر.",
+    "why": "ويا it نستخدم is going to، وما نحذف is."
+   }
+  ]
+ },
+ {
+  "id": "g-a2-04",
+  "level": "A2",
+  "order": 4,
+  "title": "much / many / a lot of",
+  "explainAr": "many ويا الأشياء اللي تنحسب (books, people)، و much ويا اللي ما تنحسب (money, time, water). a lot of تمشي ويا الاثنين.",
+  "explainEn": "Use many with countable nouns, much with uncountable nouns, and a lot of with both.",
+  "table": [
+   {
+    "subject": "Countable",
+    "form": "[many] people"
+   },
+   {
+    "subject": "Uncountable",
+    "form": "[much] time"
+   },
+   {
+    "subject": "Both",
+    "form": "[a lot of] money / friends"
+   }
+  ],
+  "examples": [
+   {
+    "en": "We don't have *much* time.",
+    "ar": "ما عدنا هواية وكت."
+   },
+   {
+    "en": "How *many* brothers do you have?",
+    "ar": "كم أخ عندك؟"
+   },
+   {
+    "en": "She has *a lot of* friends.",
+    "ar": "عندها هواية أصدقاء."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "How ___ money do you need?",
+    "options": [
+     "many",
+     "much",
+     "a lot"
+    ],
+    "answer": "much",
+    "ar": "شكد فلوس تحتاج؟",
+    "why": "money ما تنحسب، فنستخدم much."
+   },
+   {
+    "prompt": "There are ___ people at the market.",
+    "options": [
+     "much",
+     "a lot of",
+     "a lot"
+    ],
+    "answer": "a lot of",
+    "ar": "اكو هواية ناس بالسوق.",
+    "why": "a lot of تمشي ويا people."
+   },
+   {
+    "prompt": "How ___ emails did you send?",
+    "options": [
+     "much",
+     "many",
+     "any"
+    ],
+    "answer": "many",
+    "ar": "كم إيميل دزيت؟",
+    "why": "emails تنحسب، فنستخدم many."
+   },
+   {
+    "prompt": "I don't drink ___ coffee.",
+    "options": [
+     "many",
+     "much",
+     "a few"
+    ],
+    "answer": "much",
+    "ar": "ما أشرب هواية قهوة.",
+    "why": "coffee ما تنحسب، فنستخدم much."
+   }
+  ]
+ }
+]

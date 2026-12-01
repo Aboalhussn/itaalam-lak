@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "s-a1-001",
+  "en": "Good morning! How are you today?",
+  "ar": "صباح الخير! شلونك اليوم؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-001",
+   "a1-036"
+  ]
+ },
+ {
+  "id": "s-a1-002",
+  "en": "I'm fine, thank you.",
+  "ar": "آني زين، شكراً.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-106",
+   "a1-115"
+  ]
+ },
+ {
+  "id": "s-a1-003",
+  "en": "What's your name?",
+  "ar": "شنو اسمك؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-110"
+  ]
+ },
+ {
+  "id": "s-a1-004",
+  "en": "My name is Ali.",
+  "ar": "اسمي علي.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-110"
+  ]
+ },
+ {
+  "id": "s-a1-005",
+  "en": "Nice to meet you.",
+  "ar": "تشرفنا.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-117",
+   "a1-118"
+  ]
+ },
+ {
+  "id": "s-a1-006",
+  "en": "Where are you from?",
+  "ar": "إنت منين؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-121",
+   "a1-122"
+  ]
+ },
+ {
+  "id": "s-a1-007",
+  "en": "I'm from Baghdad.",
+  "ar": "آني من بغداد.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-121"
+  ]
+ },
+ {
+  "id": "s-a1-008",
+  "en": "Do you speak English?",
+  "ar": "تحچي إنكليزي؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-112"
+  ]
+ },
+ {
+  "id": "s-a1-009",
+  "en": "I speak a little English.",
+  "ar": "أحچي شوية إنكليزي.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-112"
+  ]
+ },
+ {
+  "id": "s-a1-010",
+  "en": "Can you say that again, please?",
+  "ar": "تكدر تعيدها مرة ثانية رجاءً؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-107",
+   "a1-114"
+  ]
+ },
+ {
+  "id": "s-a1-011",
+  "en": "Sorry, I don't understand.",
+  "ar": "آسف، ما فهمت.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-108",
+   "a1-111"
+  ]
+ },
+ {
+  "id": "s-a1-012",
+  "en": "See you tomorrow!",
+  "ar": "أشوفك باچر!",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-037",
+   "a1-153"
+  ]
+ },
+ {
+  "id": "s-a1-013",
+  "en": "How much is this shirt?",
+  "ar": "بيش هالقميص؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-124"
+  ]
+ },
+ {
+  "id": "s-a1-014",
+  "en": "I'd like a cup of tea, please.",
+  "ar": "أريد كوب چاي، رجاءً.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-005",
+   "a1-107",
+   "a1-125"
+  ]
+ },
+ {
+  "id": "s-a1-015",
+  "en": "Can I have some water, please?",
+  "ar": "ممكن شوية ماي رجاءً؟",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-003",
+   "a1-107"
+  ]
+ },
+ {
+  "id": "s-a1-016",
+  "en": "I wake up at six every day.",
+  "ar": "أگعد الساعة ستة كل يوم.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-031"
+  ]
+ },
+ {
+  "id": "s-a1-017",
+  "en": "I eat breakfast with my family.",
+  "ar": "آكل الريوگ ويا أهلي.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-002",
+   "a1-008",
+   "a1-028"
+  ]
+ },
+ {
+  "id": "s-a1-018",
+  "en": "I take the bus to work.",
+  "ar": "آخذ الباص للشغل.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-013",
+   "a1-051"
+  ]
+ },
+ {
+  "id": "s-a1-019",
+  "en": "The shop opens at nine.",
+  "ar": "المحل يفتح الساعة تسعة.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-015"
+  ]
+ },
+ {
+  "id": "s-a1-020",
+  "en": "We go to the market on Friday.",
+  "ar": "نروح للسوق يوم الجمعة.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-016",
+   "a1-151"
+  ]
+ },
+ {
+  "id": "s-a1-021",
+  "en": "My brother is ten years old.",
+  "ar": "أخوي عمره عشر سنين.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-009",
+   "a1-027"
+  ]
+ },
+ {
+  "id": "s-a1-022",
+  "en": "My sister is a teacher.",
+  "ar": "أختي معلمة.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-010",
+   "a1-056"
+  ]
+ },
+ {
+  "id": "s-a1-023",
+  "en": "Our house is near the river.",
+  "ar": "بيتنا قريب على الشط.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-007",
+   "a1-144"
+  ]
+ },
+ {
+  "id": "s-a1-024",
+  "en": "It's very hot today.",
+  "ar": "الجو كلش حار اليوم.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-022",
+   "a1-036"
+  ]
+ },
+ {
+  "id": "s-a1-025",
+  "en": "The weather is nice this morning.",
+  "ar": "الجو حلو هالصبح.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-001",
+   "a1-041",
+   "a1-117"
+  ]
+ },
+ {
+  "id": "s-a1-026",
+  "en": "I'm hungry. Let's eat.",
+  "ar": "آني جوعان. يلا ناكل.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-019",
+   "a1-028"
+  ]
+ },
+ {
+  "id": "s-a1-027",
+  "en": "He is tired after work.",
+  "ar": "هو تعبان بعد الشغل.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-020",
+   "a1-051"
+  ]
+ },
+ {
+  "id": "s-a1-028",
+  "en": "Dinner is ready!",
+  "ar": "العشا حاضر!",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-047"
+  ]
+ },
+ {
+  "id": "s-a1-029",
+  "en": "Please close the door.",
+  "ar": "رجاءً سد الباب.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-044",
+   "a1-097",
+   "a1-107"
+  ]
+ },
+ {
+  "id": "s-a1-030",
+  "en": "Wash your hands before lunch.",
+  "ar": "اغسل إيديك قبل الغدا.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-033",
+   "a1-048"
+  ]
+ },
+ {
+  "id": "s-a1-031",
+  "en": "I work in a hospital.",
+  "ar": "أشتغل بمستشفى.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-051"
+  ]
+ },
+ {
+  "id": "s-a1-032",
+  "en": "The meeting starts at ten.",
+  "ar": "الاجتماع يبدي الساعة عشرة.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-055"
+  ]
+ },
+ {
+  "id": "s-a1-033",
+  "en": "My boss is very kind.",
+  "ar": "مديري كلش طيب.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-054"
+  ]
+ },
+ {
+  "id": "s-a1-034",
+  "en": "I'm busy this morning.",
+  "ar": "آني مشغول هالصبح.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-001",
+   "a1-059"
+  ]
+ },
+ {
+  "id": "s-a1-035",
+  "en": "I finish work at four.",
+  "ar": "أخلص الشغل الساعة أربعة.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-051",
+   "a1-064"
+  ]
+ },
+ {
+  "id": "s-a1-036",
+  "en": "Sorry, I'm late.",
+  "ar": "آسف، تأخرت.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-073",
+   "a1-108"
+  ]
+ },
+ {
+  "id": "s-a1-037",
+  "en": "Can you help me, please?",
+  "ar": "تكدر تساعدني رجاءً؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-067",
+   "a1-107"
+  ]
+ },
+ {
+  "id": "s-a1-038",
+  "en": "Please write your name here.",
+  "ar": "رجاءً اكتب اسمك هنا.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-065",
+   "a1-107",
+   "a1-110"
+  ]
+ },
+ {
+  "id": "s-a1-039",
+  "en": "Tomorrow is my day off.",
+  "ar": "باچر يوم عطلتي.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-037",
+   "a1-076"
+  ]
+ },
+ {
+  "id": "s-a1-040",
+  "en": "She works for a big company.",
+  "ar": "هي تشتغل بشركة چبيرة.",
+  "level": "A1",
+  "topic": "work",
+  "wordIds": [
+   "a1-024",
+   "a1-074"
+  ]
+ },
+ {
+  "id": "s-a1-041",
+  "en": "My phone is in my bag.",
+  "ar": "تلفوني بجنطتي.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-080"
+  ]
+ },
+ {
+  "id": "s-a1-042",
+  "en": "The internet is slow today.",
+  "ar": "النت بطيء اليوم.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-036",
+   "a1-083",
+   "a1-103"
+  ]
+ },
+ {
+  "id": "s-a1-043",
+  "en": "Send me the photo, please.",
+  "ar": "دزلي الصورة رجاءً.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-086",
+   "a1-095",
+   "a1-107"
+  ]
+ },
+ {
+  "id": "s-a1-044",
+  "en": "Call me after work.",
+  "ar": "اتصل بيه بعد الشغل.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-051",
+   "a1-085"
+  ]
+ },
+ {
+  "id": "s-a1-045",
+  "en": "My battery is low.",
+  "ar": "بطاريتي قليلة.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-088"
+  ]
+ },
+ {
+  "id": "s-a1-046",
+  "en": "Click here to start.",
+  "ar": "اضغط هنا حتى تبدي.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-063",
+   "a1-104"
+  ]
+ },
+ {
+  "id": "s-a1-047",
+  "en": "I listen to music on the bus.",
+  "ar": "أسمع أغاني بالباص.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-013",
+   "a1-094"
+  ]
+ },
+ {
+  "id": "s-a1-048",
+  "en": "We watch TV after dinner.",
+  "ar": "نشوف تلفزيون بعد العشا.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-047",
+   "a1-099"
+  ]
+ },
+ {
+  "id": "s-a1-049",
+  "en": "This app helps me learn English.",
+  "ar": "هالتطبيق يساعدني أتعلم إنكليزي.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-091"
+  ]
+ },
+ {
+  "id": "s-a1-050",
+  "en": "Don't tell anyone your password.",
+  "ar": "لا تگول لأحد الباسوورد مالك.",
+  "level": "A1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-090",
+   "a1-128"
+  ]
+ },
+ {
+  "id": "s-a1-051",
+  "en": "I like football.",
+  "ar": "أحب كرة القدم.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-125"
+  ]
+ },
+ {
+  "id": "s-a1-052",
+  "en": "What's your favourite food?",
+  "ar": "شنو أكلتك المفضلة؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-018",
+   "a1-119"
+  ]
+ },
+ {
+  "id": "s-a1-053",
+  "en": "Where do you live?",
+  "ar": "وين تسكن؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-120",
+   "a1-122"
+  ]
+ },
+ {
+  "id": "s-a1-054",
+  "en": "Where is the bathroom?",
+  "ar": "وين الحمام؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-122"
+  ]
+ },
+ {
+  "id": "s-a1-055",
+  "en": "When is your birthday?",
+  "ar": "شوكت عيد ميلادك؟",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-123",
+   "a1-132"
+  ]
+ },
+ {
+  "id": "s-a1-056",
+  "en": "I want a glass of water.",
+  "ar": "أريد كلاص ماي.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-003",
+   "a1-126"
+  ]
+ },
+ {
+  "id": "s-a1-057",
+  "en": "We talk on the phone every night.",
+  "ar": "نسولف بالتلفون كل ليلة.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-080",
+   "a1-129",
+   "a1-146"
+  ]
+ },
+ {
+  "id": "s-a1-058",
+  "en": "Maybe I'll come later.",
+  "ar": "يمكن أجي بعدين.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-130",
+   "a1-152"
+  ]
+ },
+ {
+  "id": "s-a1-059",
+  "en": "My hobby is drawing.",
+  "ar": "هوايتي الرسم.",
+  "level": "A1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-133"
+  ]
+ },
+ {
+  "id": "s-a1-060",
+  "en": "Children play in the park.",
+  "ar": "الأطفال يلعبون بالحديقة.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-142"
+  ]
+ },
+ {
+  "id": "s-a1-061",
+  "en": "I go to bed at eleven.",
+  "ar": "أنام الساعة إحدعش.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-140",
+   "a1-151"
+  ]
+ },
+ {
+  "id": "s-a1-062",
+  "en": "The milk is in the fridge.",
+  "ar": "الحليب بالثلاجة.",
+  "level": "A1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-136",
+   "a1-139"
+  ]
+ },
+ {
+  "id": "s-a2-001",
+  "en": "Could you send me the file, please?",
+  "ar": "ممكن تدزلي الملف رجاءً؟",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-095",
+   "a1-107",
+   "a2-036"
+  ]
+ },
+ {
+  "id": "s-a2-002",
+  "en": "The deadline for the report is Friday.",
+  "ar": "آخر موعد لتسليم التقرير يوم الجمعة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-001",
+   "a2-007"
+  ]
+ },
+ {
+  "id": "s-a2-003",
+  "en": "I have a doctor's appointment at ten.",
+  "ar": "عندي موعد ويا الطبيب الساعة عشرة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-057",
+   "a2-002"
+  ]
+ },
+ {
+  "id": "s-a2-004",
+  "en": "Can I borrow your charger?",
+  "ar": "ممكن أستعير شاحنتك؟",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-089",
+   "a2-064"
+  ]
+ },
+ {
+  "id": "s-a2-005",
+  "en": "I usually wake up at seven.",
+  "ar": "عادةً أگعد الساعة سبعة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-031",
+   "a2-066"
+  ]
+ },
+ {
+  "id": "s-a2-006",
+  "en": "My commute takes forty minutes.",
+  "ar": "مشواري للشغل ياخذ أربعين دقيقة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-021"
+  ]
+ },
+ {
+  "id": "s-a2-007",
+  "en": "I have a job interview tomorrow.",
+  "ar": "عندي مقابلة شغل باچر.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-037",
+   "a1-052",
+   "a2-005"
+  ]
+ },
+ {
+  "id": "s-a2-008",
+  "en": "Thanks for your feedback.",
+  "ar": "شكراً على ملاحظاتك.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-010"
+  ]
+ },
+ {
+  "id": "s-a2-009",
+  "en": "Our team has five people.",
+  "ar": "فريقنا بيه خمس أشخاص.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-134",
+   "a2-011"
+  ]
+ },
+ {
+  "id": "s-a2-010",
+  "en": "My schedule is full this week.",
+  "ar": "جدولي مليان هالأسبوع.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-147",
+   "a2-013"
+  ]
+ },
+ {
+  "id": "s-a2-011",
+  "en": "I want to apply for this job.",
+  "ar": "أريد أقدّم على هالوظيفة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-052",
+   "a1-126",
+   "a2-015"
+  ]
+ },
+ {
+  "id": "s-a2-012",
+  "en": "Please sign the contract here.",
+  "ar": "رجاءً وقّع العقد هنا.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-107",
+   "a2-019",
+   "a2-020"
+  ]
+ },
+ {
+  "id": "s-a2-013",
+  "en": "Let's take a short break.",
+  "ar": "خلّ ناخذ استراحة قصيرة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-023"
+  ]
+ },
+ {
+  "id": "s-a2-014",
+  "en": "We need to discuss the plan.",
+  "ar": "لازم نناقش الخطة.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-025",
+   "a2-026"
+  ]
+ },
+ {
+  "id": "s-a2-015",
+  "en": "I want to improve my English.",
+  "ar": "أريد أحسّن إنكليزيتي.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-126",
+   "a2-028"
+  ]
+ },
+ {
+  "id": "s-a2-016",
+  "en": "Are you available on Sunday?",
+  "ar": "إنت فاضي يوم الأحد؟",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a2-032"
+  ]
+ },
+ {
+  "id": "s-a2-017",
+  "en": "Please remind me about the meeting.",
+  "ar": "رجاءً ذكّرني بالاجتماع.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-055",
+   "a1-107",
+   "a2-033"
+  ]
+ },
+ {
+  "id": "s-a2-018",
+  "en": "Download the file and open it.",
+  "ar": "نزّل الملف وافتحه.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-096",
+   "a2-034",
+   "a2-036"
+  ]
+ },
+ {
+  "id": "s-a2-019",
+  "en": "Don't forget to save your work.",
+  "ar": "لا تنسى تحفظ شغلك.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-051",
+   "a2-038",
+   "a2-081"
+  ]
+ },
+ {
+  "id": "s-a2-020",
+  "en": "Update the app to the new version.",
+  "ar": "حدّث التطبيق للنسخة الجديدة.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-026",
+   "a1-091",
+   "a2-040"
+  ]
+ },
+ {
+  "id": "s-a2-021",
+  "en": "I can't connect to the Wi-Fi.",
+  "ar": "ما أكدر أتصل بالواي فاي.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a2-046"
+  ]
+ },
+ {
+  "id": "s-a2-022",
+  "en": "Log in with your email and password.",
+  "ar": "سجّل دخول بإيميلك والباسوورد.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-079",
+   "a1-090",
+   "a2-053"
+  ]
+ },
+ {
+  "id": "s-a2-023",
+  "en": "Take a screenshot and send it to me.",
+  "ar": "خذ لقطة شاشة ودزها إلي.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-095",
+   "a2-055"
+  ]
+ },
+ {
+  "id": "s-a2-024",
+  "en": "My phone has no storage left.",
+  "ar": "تلفوني ما بقت بيه مساحة.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-080",
+   "a2-056"
+  ]
+ },
+ {
+  "id": "s-a2-025",
+  "en": "I need to charge my phone.",
+  "ar": "لازم أشحن تلفوني.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-080",
+   "a2-045"
+  ]
+ },
+ {
+  "id": "s-a2-026",
+  "en": "The printer is out of paper.",
+  "ar": "الطابعة خلص بيها الورق.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-061",
+   "a2-050"
+  ]
+ },
+ {
+  "id": "s-a2-027",
+  "en": "Share the link with your friends.",
+  "ar": "شارك الرابط ويا أصدقائك.",
+  "level": "A2",
+  "topic": "tech",
+  "wordIds": [
+   "a2-044",
+   "a2-063"
+  ]
+ },
+ {
+  "id": "s-a2-028",
+  "en": "Can you lend me some money?",
+  "ar": "تكدر تسلفني شوية فلوس؟",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-017",
+   "a2-065"
+  ]
+ },
+ {
+  "id": "s-a2-029",
+  "en": "Sometimes I walk to work.",
+  "ar": "أحياناً أمشي للشغل.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-035",
+   "a1-051",
+   "a2-067"
+  ]
+ },
+ {
+  "id": "s-a2-030",
+  "en": "We often eat out on Friday.",
+  "ar": "هواية مرات ناكل برا يوم الجمعة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-028",
+   "a2-068"
+  ]
+ },
+ {
+  "id": "s-a2-031",
+  "en": "She felt worried about the exam.",
+  "ar": "حسّت نفسها قلقانة من الامتحان.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-069"
+  ]
+ },
+ {
+  "id": "s-a2-032",
+  "en": "The kids are excited about the trip.",
+  "ar": "الأطفال متحمسين للسفرة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-071",
+   "a2-086"
+  ]
+ },
+ {
+  "id": "s-a2-033",
+  "en": "The traffic is terrible this morning.",
+  "ar": "الزحمة فظيعة هالصبح.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-001",
+   "a2-074"
+  ]
+ },
+ {
+  "id": "s-a2-034",
+  "en": "Can we have the bill, please?",
+  "ar": "ممكن الفاتورة رجاءً؟",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-107",
+   "a2-076"
+  ]
+ },
+ {
+  "id": "s-a2-035",
+  "en": "Don't forget your keys.",
+  "ar": "لا تنسى مفاتيحك.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-081"
+  ]
+ },
+ {
+  "id": "s-a2-036",
+  "en": "I can't find my glasses.",
+  "ar": "ما دا ألگى منظرتي.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-084"
+  ]
+ },
+ {
+  "id": "s-a2-037",
+  "en": "We had a great trip to Erbil.",
+  "ar": "سفرتنا لأربيل چانت حلوة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-086"
+  ]
+ },
+ {
+  "id": "s-a2-038",
+  "en": "This box is too heavy for me.",
+  "ar": "هالكرتونة كلش ثگيلة عليّ.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-090"
+  ]
+ },
+ {
+  "id": "s-a2-039",
+  "en": "The market is crowded on Friday.",
+  "ar": "السوق مزدحم يوم الجمعة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-016",
+   "a2-093"
+  ]
+ },
+ {
+  "id": "s-a2-040",
+  "en": "Take this medicine after food.",
+  "ar": "اشرب هالدوا بعد الأكل.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-018",
+   "a2-096"
+  ]
+ },
+ {
+  "id": "s-a2-041",
+  "en": "Hurry up! The bus is coming.",
+  "ar": "استعجل! الباص جاي.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-013",
+   "a2-100"
+  ]
+ },
+ {
+  "id": "s-a2-042",
+  "en": "Please wait here for a moment.",
+  "ar": "رجاءً انتظر هنا شوية.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-107",
+   "a2-101"
+  ]
+ },
+ {
+  "id": "s-a2-043",
+  "en": "I have already eaten.",
+  "ar": "آني خلاص أكلت.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-104"
+  ]
+ },
+ {
+  "id": "s-a2-044",
+  "en": "He is still at work.",
+  "ar": "بعده بالشغل.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-051",
+   "a2-105"
+  ]
+ },
+ {
+  "id": "s-a2-045",
+  "en": "We don't have enough time.",
+  "ar": "ما عدنا وكت كافي.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-078",
+   "a2-106"
+  ]
+ },
+ {
+  "id": "s-a2-046",
+  "en": "The café is opposite the park.",
+  "ar": "الكافيه مقابل الحديقة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-142",
+   "a2-108"
+  ]
+ },
+ {
+  "id": "s-a2-047",
+  "en": "Actually, I prefer tea.",
+  "ar": "بالحقيقة، أفضّل الچاي.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-005",
+   "a2-109",
+   "a2-110"
+  ]
+ },
+ {
+  "id": "s-a2-048",
+  "en": "What do you suggest for dinner?",
+  "ar": "شنو تقترح للعشا؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-047",
+   "a2-111"
+  ]
+ },
+ {
+  "id": "s-a2-049",
+  "en": "I agree with you.",
+  "ar": "آني متفق وياك.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-112"
+  ]
+ },
+ {
+  "id": "s-a2-050",
+  "en": "Can you explain this word?",
+  "ar": "تكدر تشرحلي هالكلمة؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-115"
+  ]
+ },
+ {
+  "id": "s-a2-051",
+  "en": "What does this word mean?",
+  "ar": "شنو تعني هالكلمة؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-116"
+  ]
+ },
+ {
+  "id": "s-a2-052",
+  "en": "Could you repeat that, please?",
+  "ar": "ممكن تعيدها رجاءً؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-107",
+   "a2-117"
+  ]
+ },
+ {
+  "id": "s-a2-053",
+  "en": "In my opinion, it's a good idea.",
+  "ar": "برأيي، هي فكرة زينة.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-119",
+   "a2-120"
+  ]
+ },
+ {
+  "id": "s-a2-054",
+  "en": "I promise I'll call you tonight.",
+  "ar": "أوعدك أتصل بيك الليلة.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-085",
+   "a2-124"
+  ]
+ },
+ {
+  "id": "s-a2-055",
+  "en": "Congratulations on your new job!",
+  "ar": "مبروك الشغلة الجديدة!",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-026",
+   "a1-052",
+   "a2-126"
+  ]
+ },
+ {
+  "id": "s-a2-056",
+  "en": "Do you mind if I open the window?",
+  "ar": "تمانع إذا فتحت الشباچ؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-096",
+   "a2-129"
+  ]
+ },
+ {
+  "id": "s-a2-057",
+  "en": "It will probably rain tomorrow.",
+  "ar": "على الأغلب راح تمطر باچر.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-037",
+   "a2-131"
+  ]
+ },
+ {
+  "id": "s-a2-058",
+  "en": "Can you recommend a good restaurant?",
+  "ar": "تكدر تنصحني بمطعم زين؟",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-133"
+  ]
+ },
+ {
+  "id": "s-a2-059",
+  "en": "Let me introduce my friend Ahmed.",
+  "ar": "خلّيني أعرّفك على صديقي أحمد.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-011",
+   "a2-136"
+  ]
+ },
+ {
+  "id": "s-a2-060",
+  "en": "I get on well with my colleagues.",
+  "ar": "أتفاهم زين ويا زملائي.",
+  "level": "A2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-139"
+  ]
+ },
+ {
+  "id": "s-a2-061",
+  "en": "We had to cancel the meeting.",
+  "ar": "اضطرينا نلغي الاجتماع.",
+  "level": "A2",
+  "topic": "work",
+  "wordIds": [
+   "a1-055",
+   "a2-142"
+  ]
+ },
+ {
+  "id": "s-a2-062",
+  "en": "Is there a discount for students?",
+  "ar": "اكو خصم للطلاب؟",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-146"
+  ]
+ },
+ {
+  "id": "s-a2-063",
+  "en": "There is a long queue at the bank.",
+  "ar": "اكو سرة طويلة بالمصرف.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-147"
+  ]
+ },
+ {
+  "id": "s-a2-064",
+  "en": "Be careful, the floor is wet.",
+  "ar": "انتبه، الگاع مبلولة.",
+  "level": "A2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-151"
+  ]
+ }
+]

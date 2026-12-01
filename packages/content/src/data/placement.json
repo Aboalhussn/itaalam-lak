@@ -1,0 +1,632 @@
+[
+ {
+  "id": "p-a1-01",
+  "level": "A1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "She ___ coffee every morning.",
+  "options": [
+   "drink",
+   "drinks",
+   "drinking",
+   "drank"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-02",
+  "level": "A1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "I ___ a student.",
+  "options": [
+   "am",
+   "is",
+   "are",
+   "be"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-a1-03",
+  "level": "A1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "They ___ from Basra.",
+  "options": [
+   "is",
+   "am",
+   "are",
+   "be"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a1-04",
+  "level": "A1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "___ you speak English?",
+  "options": [
+   "Does",
+   "Do",
+   "Are",
+   "Is"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-05",
+  "level": "A1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "There ___ two cars outside.",
+  "options": [
+   "is",
+   "are",
+   "am",
+   "be"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-06",
+  "level": "A1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "breakfast",
+  "options": [
+   "عشا",
+   "ريوگ، فطور الصبح",
+   "غدا",
+   "حلويات"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-07",
+  "level": "A1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "tired",
+  "options": [
+   "تعبان",
+   "جوعان",
+   "فرحان",
+   "بردان"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-a1-08",
+  "level": "A1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "kitchen",
+  "options": [
+   "غرفة نوم",
+   "حمام",
+   "مطبخ",
+   "حديقة"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a1-09",
+  "level": "A1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "cheap",
+  "options": [
+   "غالي",
+   "رخيص",
+   "جديد",
+   "نظيف"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-10",
+  "level": "A1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "tomorrow",
+  "options": [
+   "البارحة",
+   "اليوم",
+   "باچر",
+   "هسه"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a1-11",
+  "level": "A1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Ali is a doctor. He works in a hospital in Baghdad. — Where does Ali work?",
+  "options": [
+   "In a school",
+   "In a bank",
+   "In a hospital",
+   "At home"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a1-12",
+  "level": "A1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Sara gets up at six. She drinks tea and goes to work by bus. — How does Sara go to work?",
+  "options": [
+   "By car",
+   "By bus",
+   "On foot",
+   "By taxi"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-13",
+  "level": "A1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The shop opens at nine and closes at five. — When does the shop close?",
+  "options": [
+   "At nine",
+   "At six",
+   "At five",
+   "At noon"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a1-14",
+  "level": "A1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "My brother has a new phone. It's black and very fast. — What colour is the phone?",
+  "options": [
+   "White",
+   "Black",
+   "Blue",
+   "Red"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a1-15",
+  "level": "A1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "It's very hot today, so we are staying at home. — Why are they at home?",
+  "options": [
+   "It's cold",
+   "It's hot",
+   "They are ill",
+   "It's late"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-01",
+  "level": "A2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "He ___ to the gym yesterday.",
+  "options": [
+   "go",
+   "goes",
+   "went",
+   "going"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a2-02",
+  "level": "A2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "This phone is ___ than my old one.",
+  "options": [
+   "cheap",
+   "cheaper",
+   "cheapest",
+   "more cheap"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-03",
+  "level": "A2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "We're going ___ our grandparents on Friday.",
+  "options": [
+   "visit",
+   "visiting",
+   "to visit",
+   "visited"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a2-04",
+  "level": "A2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "I don't have ___ time today.",
+  "options": [
+   "many",
+   "much",
+   "a few",
+   "lot"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-05",
+  "level": "A2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "While I ___ dinner, the phone rang.",
+  "options": [
+   "cooked",
+   "was cooking",
+   "am cooking",
+   "cook"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-06",
+  "level": "A2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "deadline",
+  "options": [
+   "خط أحمر",
+   "آخر موعد للتسليم",
+   "اجتماع",
+   "إجازة"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-07",
+  "level": "A2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "borrow",
+  "options": [
+   "يبيع",
+   "يستعير",
+   "يسلّف",
+   "يرجّع"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-08",
+  "level": "A2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "crowded",
+  "options": [
+   "فارغ",
+   "مزدحم",
+   "هادئ",
+   "نظيف"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-09",
+  "level": "A2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "salary",
+  "options": [
+   "إيجار",
+   "راتب",
+   "خصم",
+   "فاتورة"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-10",
+  "level": "A2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "available",
+  "options": [
+   "مشغول",
+   "فاضي، متوفر",
+   "متأخر",
+   "مريض"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-11",
+  "level": "A2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Omar missed the bus, so he took a taxi. He arrived ten minutes late. — Why did Omar take a taxi?",
+  "options": [
+   "He likes taxis",
+   "He missed the bus",
+   "The bus was full",
+   "It was raining"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-12",
+  "level": "A2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The meeting was planned for Monday, but the manager was ill, so they moved it to Wednesday. — When is the meeting now?",
+  "options": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Friday"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a2-13",
+  "level": "A2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Noor wants to improve her English, so she reads a short story every evening. — What does Noor do every evening?",
+  "options": [
+   "She watches films",
+   "She reads a story",
+   "She goes to class",
+   "She writes emails"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-a2-14",
+  "level": "A2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The new laptop is faster than the old one, but it is also heavier. — What is true about the new laptop?",
+  "options": [
+   "It's slower",
+   "It's lighter",
+   "It's heavier",
+   "It's cheaper"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-a2-15",
+  "level": "A2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Hassan forgot his charger at home, so he borrowed one from his colleague. — Whose charger did Hassan use?",
+  "options": [
+   "His own",
+   "His colleague's",
+   "His brother's",
+   "The shop's"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-01",
+  "level": "B1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "I have lived here ___ 2019.",
+  "options": [
+   "for",
+   "since",
+   "from",
+   "ago"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-02",
+  "level": "B1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "If it rains tomorrow, we ___ at home.",
+  "options": [
+   "stay",
+   "will stay",
+   "would stay",
+   "stayed"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-03",
+  "level": "B1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "The report ___ by the manager yesterday.",
+  "options": [
+   "wrote",
+   "was written",
+   "has written",
+   "is writing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-04",
+  "level": "B1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Have you ever ___ to Turkey?",
+  "options": [
+   "went",
+   "go",
+   "been",
+   "being"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-b1-05",
+  "level": "B1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "She asked me where I ___.",
+  "options": [
+   "work",
+   "worked",
+   "am working",
+   "works"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-06",
+  "level": "B1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "reliable",
+  "options": [
+   "يعتمد عليه",
+   "غالي",
+   "متعب",
+   "قديم"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b1-07",
+  "level": "B1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "achieve",
+  "options": [
+   "يحقق",
+   "يأجّل",
+   "يرفض",
+   "ينسى"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b1-08",
+  "level": "B1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "opportunity",
+  "options": [
+   "مشكلة",
+   "فرصة",
+   "قرار",
+   "خطأ"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-09",
+  "level": "B1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "efficient",
+  "options": [
+   "كفوء، ما يضيّع وكت",
+   "كسلان",
+   "مشهور",
+   "عصبي"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b1-10",
+  "level": "B1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "postpone",
+  "options": [
+   "يلغي",
+   "يأجّل",
+   "يبدي",
+   "يكرر"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-11",
+  "level": "B1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Although the hotel was expensive, we stayed there because it was close to the conference. — Why did they stay at the hotel?",
+  "options": [
+   "It was cheap",
+   "It was near the conference",
+   "It had a pool",
+   "Friends recommended it"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-12",
+  "level": "B1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Lina had been working on the app for months before she finally released it last week. — When did Lina release the app?",
+  "options": [
+   "Months ago",
+   "Last week",
+   "Yesterday",
+   "Not yet"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-13",
+  "level": "B1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The company decided to let employees work from home twice a week, which most of them welcomed. — How did most employees feel?",
+  "options": [
+   "Angry",
+   "Worried",
+   "Happy about it",
+   "Bored"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-b1-14",
+  "level": "B1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "If I had known about the traffic, I would have left earlier. — What does the speaker mean?",
+  "options": [
+   "He left early",
+   "He did not know about the traffic",
+   "There was no traffic",
+   "He likes traffic"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b1-15",
+  "level": "B1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Despite feeling nervous, Karim gave a clear presentation and answered every question. — How was Karim's presentation?",
+  "options": [
+   "Confusing",
+   "Clear",
+   "Short",
+   "Cancelled"
+  ],
+  "answer": 1
+ }
+]

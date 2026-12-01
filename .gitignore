@@ -1,4 +1,13 @@
 node_modules/
 dist/
-android/app/build/
+android/
+ios/
+apps/mobile/android/
+apps/mobile/ios/
+.expo/
 .env
+.env.local
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
