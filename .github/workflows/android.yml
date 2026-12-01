@@ -79,7 +79,7 @@ jobs:
           name: launch-test
           path: |
             logcat.txt
-            launch.png
+            *.png
           retention-days: 7
 
   release:
