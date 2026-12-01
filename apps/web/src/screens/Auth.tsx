@@ -43,7 +43,7 @@ export default function Auth() {
   }, []);
 
   // Signed in with finished onboarding → Home; a brand-new learner → straight to the placement test.
-  const go = (onboarded: boolean) => nav(onboarded ? '/home' : '/placement', { replace: true });
+  const go = (onboarded: boolean) => nav(onboarded ? '/path' : '/placement', { replace: true });
   const switchMode = (m: Mode) => {
     setMode(m);
     setError(null);

@@ -11,6 +11,9 @@ async function onboard(page: Page) {
   await page.getByRole('link', { name: 'كمّل' }).click();
   await page.getByLabel('شسمك؟').fill('أبو الحسن');
   await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
+  // The stages path is the main page now; «اليوم» has the daily lesson.
+  await expect(page.locator('.path-bubble')).toBeVisible();
+  await page.getByRole('link', { name: 'اليوم' }).click();
   await expect(page.getByRole('heading', { name: 'أبو الحسن' })).toBeVisible();
 }
 
@@ -57,8 +60,9 @@ test('stories, tap-a-word, notebook and writing offline', async ({ page, context
   await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
   await page.getByRole('link', { name: 'دفتري' }).click();
   await expect(page.getByText('دفترك بعده فارغ')).toBeVisible();
-  await page.getByRole('link', { name: 'القصص' }).click();
-  await expect(page.getByText('قريت 0 من 24 قصة')).toBeVisible();
+  await page.getByRole('link', { name: 'اليوم' }).click();
+  await page.getByRole('link', { name: 'شوف كل القصص' }).click();
+  await expect(page.getByText('قريت 0 من 16 قصة')).toBeVisible();
   await page.getByRole('link', { name: /My New Phone/ }).click();
   await page.locator('button.word', { hasText: 'battery' }).first().click();
   await expect(page.getByText('بطارية')).toBeVisible();
@@ -72,7 +76,7 @@ test('stories, tap-a-word, notebook and writing offline', async ({ page, context
   }
   await expect(page.getByText('خلصت القصة!')).toBeVisible();
   await page.getByRole('link', { name: 'القصص' }).click();
-  await expect(page.getByText('قريت 1 من 24 قصة')).toBeVisible();
+  await expect(page.getByText('قريت 1 من 16 قصة')).toBeVisible();
   await page.getByRole('link', { name: 'دفتري' }).click();
   await expect(page.getByText('battery')).toBeVisible();
   await context.setOffline(true);

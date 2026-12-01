@@ -55,14 +55,18 @@ tap_text "android.widget.EditText" && adb shell input text "Ali" && adb shell in
 tap_text "ثبّت وابدي" && step home 10
 # Android asks for notification permission after Join; answer it like a user would.
 tap_text 'text="Allow"' && sleep 3
-# Must really be on Home now (daily lesson card + animated streak flame).
-tap_text "درس اليوم" >/dev/null || { echo "::error::Home screen did not appear after Join"; exit 1; }
+# Must really be on the stages path now (unit banner with the unit's word list).
+tap_text "كلمات الوحدة" >/dev/null || { echo "::error::Stages path did not appear after Join"; exit 1; }
+step path-guide 4
+adb shell input keyevent 4   # close the word list sheet
+tap_text 'content-desc="اليوم"' && step home 6
+tap_text "درس اليوم" >/dev/null || { echo "::error::Today screen did not open"; exit 1; }
 tap_text "حسابي" && step profile 6
 tap_text "المنافسة" && step leaderboard 6
-tap_text "اليوم" && step home-again 4
+tap_text 'content-desc="المراحل"' && step path-again 4
 adb shell input keyevent 3   # leave the app (background): icon sync must not crash it
 sleep 5
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 step relaunch 8
 report
-echo "App survived launch, onboarding, Home, Profile, leaderboard and background/foreground."
+echo "App survived launch, onboarding, stages path, Today, Profile, leaderboard and background/foreground."

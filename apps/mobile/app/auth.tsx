@@ -24,7 +24,7 @@ export default function Auth() {
   const [info, setInfo] = useState<string | null>(null);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   // Finished onboarding → Home; a brand-new learner → straight to the placement test.
-  const go = (onboarded: boolean) => router.replace(onboarded ? '/home' : '/placement');
+  const go = (onboarded: boolean) => router.replace(onboarded ? '/path' : '/placement');
   const switchMode = (m: Mode) => {
     setMode(m);
     setError(null);

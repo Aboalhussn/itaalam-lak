@@ -6,10 +6,9 @@ import { useColors } from '../lib/theme';
 import { Icon, type IconName } from './Icon';
 import { T } from './kit';
 
-const TABS: { href: '/home' | '/path' | '/stories' | '/notebook' | '/leaderboard' | '/profile'; key: keyof typeof ar.nav; icon: IconName }[] = [
-  { href: '/home', key: 'home', icon: 'home' },
+const TABS: { href: '/path' | '/home' | '/notebook' | '/leaderboard' | '/profile'; key: keyof typeof ar.nav; icon: IconName }[] = [
   { href: '/path', key: 'path', icon: 'path' },
-  { href: '/stories', key: 'stories', icon: 'book' },
+  { href: '/home', key: 'home', icon: 'home' },
   { href: '/notebook', key: 'notebook', icon: 'notebook' },
   { href: '/leaderboard', key: 'leaderboard', icon: 'trophy' },
   { href: '/profile', key: 'profile', icon: 'user' },

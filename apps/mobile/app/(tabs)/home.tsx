@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import ar from '@itaalam/i18n';
-import { dayKey, ensureSession, flameTier, levelFromXp, liveStreak, minutesOfDay, nextStory, stepSize, weekDays, weeklyUnlocked, type LessonStep } from '@itaalam/core';
+import { storiesDone, dayKey, ensureSession, flameTier, levelFromXp, liveStreak, minutesOfDay, nextStory, stepSize, weekDays, weeklyUnlocked, type LessonStep } from '@itaalam/core';
 import { grammarById } from '@itaalam/content';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { Btn, Card, Chip, IconBtn, Progress, Screen, T } from '../../src/ui/kit';
 import { Icon, type IconName } from '../../src/ui/Icon';
 import { StreakFlame } from '../../src/ui/StreakFlame';
+import { ArtView } from '../../src/ui/Art';
+import { PATH_DECOS } from '@itaalam/theme';
 
 function stepCount(step: LessonStep): string {
   const n = stepSize(step);
@@ -114,6 +116,16 @@ export default function Home() {
         </Card>
         {weeklyUnlocked(state) && <RowCard accent icon="star" title={ar.weeklyCardTitle} sub={ar.weeklyCardSub} onPress={() => router.push('/weekly')} />}
         {story && <RowCard enTitle icon="book" title={story.title} sub={ar.storyForRoad(story.minutes)} onPress={() => router.push(`/story/${story.id}`)} />}
+        <Pressable accessibilityRole="button" accessibilityLabel={ar.allStories} onPress={() => router.push('/stories')}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: c.hero, borderRadius: 24, paddingVertical: 14, paddingHorizontal: 16, opacity: pressed ? 0.9 : 1 })}>
+          <ArtView art={PATH_DECOS[1]!} width={64} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <T d w={800} size={17} color={c.onHero}>{ar.storiesCardTitle}</T>
+            <T size={13} color={c.onHeroMuted}>{ar.storiesCardSub(storiesDone(state), catalog.stories.length)}</T>
+            <View style={{ flexDirection: 'row', marginTop: 2 }}><Progress value={storiesDone(state) / Math.max(1, catalog.stories.length)} height={6} track={c.heroTrack} /></View>
+          </View>
+          <Icon name="chevronLeft" color={c.onHero} />
+        </Pressable>
         <RowCard icon="pencil" title={ar.writingCardTitle} sub={ar.writingCardSub} onPress={() => router.push('/writing')} />
       </View>
     </Screen>

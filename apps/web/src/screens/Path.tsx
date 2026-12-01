@@ -6,7 +6,9 @@ import { grammarById, storyById, wordById } from '@itaalam/content';
 import { useApp } from '../lib/store';
 import { speak } from '../lib/speech';
 import { playSfx } from '../lib/sfx';
-import { En, Mascot, Sheet, TabBar } from '../components/ui';
+import { En, Sheet, TabBar } from '../components/ui';
+import { ArtView } from '../components/Art';
+import { CHEST_CLOSED, CHEST_OPEN, PATH_DECOS } from '@itaalam/theme';
 import { Icon, type IconName } from '../components/Icon';
 import { Avatar } from '../components/Avatar';
 import { StreakFlame } from '../components/StreakFlame';
@@ -25,22 +27,6 @@ export function nodeTitle(n: PathNode): string {
 
 /** Level colours as CSS variables (theme tokens unitA1 / unitA1Lip …). */
 const unitVars = (level: string) => ({ '--face': `var(--unit${level})`, '--lip': `var(--unit${level}Lip)` }) as CSSProperties;
-
-function Chest({ size, open, locked }: { size: number; open: boolean; locked: boolean }) {
-  const face = locked ? 'var(--nodeLocked)' : 'var(--chest)';
-  const lip = locked ? 'var(--nodeLockedLip)' : 'var(--chestLip)';
-  const dark = locked ? 'var(--nodeLockedIcon)' : 'var(--chestDark)';
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      {open ? <path d="M10 22 L54 22 L58 8 L14 8 Z" fill={lip} /> : <path d="M8 28 Q8 12 24 12 L40 12 Q56 12 56 28 Z" fill={face} />}
-      <rect x={8} y={28} width={48} height={26} rx={5} fill={face} />
-      <rect x={8} y={44} width={48} height={10} rx={4} fill={lip} />
-      <rect x={14} y={open ? 8 : 12} width={6} height={open ? 46 : 42} fill={lip} />
-      <rect x={44} y={open ? 8 : 12} width={6} height={open ? 46 : 42} fill={lip} />
-      <rect x={27} y={30} width={10} height={12} rx={3} fill={dark} />
-    </svg>
-  );
-}
 
 function Ring({ size, value }: { size: number; value: number }) {
   const r = size / 2 - 5;
@@ -61,7 +47,7 @@ function PathButton({ n, onPick, cur }: { n: PathNode; onPick: () => void; cur?:
       <div className="path-slot">
         {current && <span className="path-bubble d" style={{ color: 'var(--chestDark)' }}>{ar.startBubble}</span>}
         <button ref={cur} className={`path-chest ${n.status}`} aria-label={label} onClick={onPick}>
-          <Chest size={84} open={n.done} locked={n.status === 'locked'} />
+          <ArtView art={n.done ? CHEST_OPEN : CHEST_CLOSED} width={92} locked={n.status === 'locked'} />
         </button>
       </div>
     );
@@ -121,7 +107,7 @@ export default function Path() {
           <StreakFlame tier={flameTier(state.progress.streak, today)} size={30} />
         </span>
       </header>
-      {units.map((u) => {
+      {units.map((u, ui) => {
         const locked = u.nodes.every((n) => n.status === 'locked');
         const phase = u.index % 2 === 0 ? 0 : 4;
         const decoRight = OFFSETS[(phase + 2) % OFFSETS.length]! < 0;
@@ -138,8 +124,8 @@ export default function Path() {
             </div>
             <div className="path-body" style={{ height: u.nodes.length * ROW + 30 }}>
               {u.nodes.length > 2 && (
-                <div className="path-deco" style={{ top: ROW * 0.6, [decoRight ? 'right' : 'left']: 22, opacity: locked ? 0.3 : 1 }} aria-hidden="true">
-                  <Mascot flip={decoRight} style={{ height: 150 }} />
+                <div className="path-deco" style={{ top: ROW * 0.9, [decoRight ? 'right' : 'left']: 22, opacity: locked ? 0.45 : 1 }} aria-hidden="true">
+                  <ArtView art={PATH_DECOS[ui % PATH_DECOS.length]!} width={104} />
                 </div>
               )}
               {u.nodes.map((n, i) => (
@@ -182,7 +168,7 @@ export default function Path() {
       {reward !== null && (
         <Sheet label={ar.chestOpened} onClose={() => setReward(null)}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }} role="status">
-            <Chest size={110} open locked={false} />
+            <ArtView art={CHEST_OPEN} width={130} />
             <h2 className="d" style={{ fontSize: 22, fontWeight: 800 }}>{ar.chestOpened}</h2>
             <p className="d" style={{ fontSize: 16, fontWeight: 600, color: 'var(--link)' }}>{ar.chestReward(reward)}</p>
           </div>

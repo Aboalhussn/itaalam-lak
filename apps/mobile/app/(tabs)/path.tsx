@@ -2,17 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import ar from '@itaalam/i18n';
 import { CHECKPOINT_PASS, buildPath, dayKey, flameTier, liveStreak, nodeProgress, openChest, startPathLesson, type Level, type PathNode, type PathUnit } from '@itaalam/core';
 import { grammarById, storyById, wordById } from '@itaalam/content';
-import type { Palette } from '@itaalam/theme';
+import { CHEST_CLOSED, CHEST_OPEN, PATH_DECOS, type Palette } from '@itaalam/theme';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { useSpeak } from '../../src/lib/speech';
 import { playSfx } from '../../src/lib/sfx';
-import { Btn, Mascot, Sheet, T } from '../../src/ui/kit';
+import { Btn, Sheet, T } from '../../src/ui/kit';
+import { ArtView } from '../../src/ui/Art';
 import { Icon, type IconName } from '../../src/ui/Icon';
 import { Avatar } from '../../src/ui/Avatar';
 import { StreakFlame } from '../../src/ui/StreakFlame';
@@ -36,24 +37,6 @@ export function nodeTitle(n: PathNode): string {
   if (n.kind === 'story') return `${ar.nodeStory} · ${storyById.get(n.storyId ?? '')?.title ?? ''}`;
   if (n.kind === 'chest') return ar.chestTitle;
   return `${ar.nodeTest} ⁦${n.level}⁩`;
-}
-
-/** Treasure chest drawn in code (open once collected). */
-function Chest({ size, open, face, lip, dark }: { size: number; open: boolean; face: string; lip: string; dark: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
-      {open ? (
-        <Path d="M10 22 L54 22 L58 8 L14 8 Z" fill={lip} />
-      ) : (
-        <Path d="M8 28 Q8 12 24 12 L40 12 Q56 12 56 28 Z" fill={face} />
-      )}
-      <Rect x={8} y={28} width={48} height={26} rx={5} fill={face} />
-      <Rect x={8} y={44} width={48} height={10} rx={4} fill={lip} />
-      <Rect x={14} y={open ? 8 : 12} width={6} height={open ? 46 : 42} fill={lip} />
-      <Rect x={44} y={open ? 8 : 12} width={6} height={open ? 46 : 42} fill={lip} />
-      <Rect x={27} y={30} width={10} height={12} rx={3} fill={dark} />
-    </Svg>
-  );
 }
 
 /** The "ابدي" bubble that bobs above the current button. */
@@ -101,7 +84,7 @@ function PathButton({ n, onPress }: { n: PathNode; onPress: () => void }) {
     return (
       <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ opacity: n.done ? 0.75 : 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
         {cur && <StartBubble color={c.chestDark} />}
-        <Chest size={84} open={n.done} face={locked ? c.nodeLocked : c.chest} lip={locked ? c.nodeLockedLip : c.chestLip} dark={locked ? c.nodeLockedIcon : c.chestDark} />
+        <ArtView art={n.done ? CHEST_OPEN : CHEST_CLOSED} width={92} locked={locked} />
       </Pressable>
     );
   }
@@ -145,7 +128,7 @@ function UnitBanner({ u, onGuide }: { u: PathUnit; onGuide: () => void }) {
   );
 }
 
-function UnitBody({ u, start, onPick }: { u: PathUnit; start: number; onPick: (n: PathNode) => void }) {
+function UnitBody({ u, deco, onPick }: { u: PathUnit; deco: number; onPick: (n: PathNode) => void }) {
   const locked = u.nodes.every((n) => n.status === 'locked');
   const phase = u.index % 2 === 0 ? 0 : 4;
   // The mascot stands on the side the trail curves away from.
@@ -153,13 +136,13 @@ function UnitBody({ u, start, onPick }: { u: PathUnit; start: number; onPick: (n
   return (
     <View style={{ height: u.nodes.length * ROW + 30, marginTop: 56 }}>
       {u.nodes.length > 2 && (
-        <View pointerEvents="none" style={{ position: 'absolute', top: ROW * 0.6, [decoRight ? 'right' : 'left']: 22, opacity: locked ? 0.3 : 1 }}>
-          <Mascot flip={decoRight} style={{ height: 150 }} />
+        <View pointerEvents="none" style={{ position: 'absolute', top: ROW * 0.9, [decoRight ? 'right' : 'left']: 22, opacity: locked ? 0.45 : 1 }}>
+          <ArtView art={PATH_DECOS[deco % PATH_DECOS.length]!} width={104} />
         </View>
       )}
       {u.nodes.map((n, i) => (
         <View key={n.id} style={{ position: 'absolute', top: i * ROW, left: 0, right: 0, alignItems: 'center' }}>
-          <View style={{ transform: [{ translateX: OFFSETS[(start + phase + i) % OFFSETS.length]! }] }}>
+          <View style={{ transform: [{ translateX: OFFSETS[(phase + i) % OFFSETS.length]! }] }}>
             <PathButton n={n} onPress={() => onPick(n)} />
           </View>
         </View>
@@ -202,7 +185,7 @@ export default function PathScreen() {
   // ScrollView children: [banner, body] per unit; every banner sticks until the next one pushes it up.
   const children: React.ReactNode[] = [];
   const sticky: number[] = [];
-  units.forEach((u) => {
+  units.forEach((u, ui) => {
     sticky.push(children.length);
     children.push(<UnitBanner key={`${u.id}-b`} u={u} onGuide={() => setGuide(u)} />);
     children.push(
@@ -213,7 +196,7 @@ export default function PathScreen() {
           const y = e.nativeEvent.layout.y;
           setTimeout(() => scroll.current?.scrollTo({ y: Math.max(0, y - 160), animated: false }), 0);
         } : undefined}>
-        <UnitBody u={u} start={0} onPick={setPicked} />
+        <UnitBody u={u} deco={ui} onPick={setPicked} />
       </View>,
     );
   });
@@ -270,7 +253,7 @@ export default function PathScreen() {
 
       <Sheet visible={reward !== null} label={ar.chestOpened} onClose={() => setReward(null)}>
         <View style={{ alignItems: 'center', gap: 10, paddingVertical: 6 }}>
-          <Chest size={110} open face={c.chest} lip={c.chestLip} dark={c.chestDark} />
+          <ArtView art={CHEST_OPEN} width={130} />
           <T d w={800} size={22} center>{ar.chestOpened}</T>
           <T d w={600} size={16} center color={c.link}>{ar.chestReward(reward ?? 0)}</T>
         </View>

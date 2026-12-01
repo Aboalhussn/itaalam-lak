@@ -25,6 +25,8 @@ const extraLight = {
   onUnit: '#FFFFFF',
   nodeLocked: '#E4E2EE', nodeLockedLip: '#CBC8DA', nodeLockedIcon: '#A19DB8',
   chest: '#F5B83D', chestLip: '#B9821C', chestDark: '#7A5200',
+  chestWood: '#B8692F', chestWoodLip: '#7F431D', chestGlow: 'rgba(245,184,61,0.35)',
+  leaf: '#46A857', leafLip: '#2E7A3C', trunk: '#9A6235', trunkLip: '#6E4322', cloud: '#FFFFFF', cloudLip: '#DCD9EA', pageWhite: '#FFFDF7',
   pathDeco: 'rgba(11,5,88,0.08)',
 };
 const extraDark: typeof extraLight = {
@@ -38,6 +40,8 @@ const extraDark: typeof extraLight = {
   unitC2: '#E65A78', unitC2Lip: '#A0304A',
   nodeLocked: '#2C2850', nodeLockedLip: '#1C1838', nodeLockedIcon: '#5E5982',
   chestLip: '#9A6A12',
+  chestWood: '#A75E2A', chestWoodLip: '#6A3818', chestGlow: 'rgba(245,184,61,0.25)',
+  leaf: '#4FB862', leafLip: '#2C6E39', trunk: '#8A5730', trunkLip: '#5C381C', cloud: '#D9D6EE', cloudLip: '#A7A2C8', pageWhite: '#EDEAF7',
   pathDeco: 'rgba(255,255,255,0.06)',
 };
 
@@ -66,3 +70,4 @@ export function cssVars(scheme: Scheme): string {
     .join('');
 }
 export * from './flame';
+export * from './pathArt';

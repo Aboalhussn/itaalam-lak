@@ -87,7 +87,7 @@ export default function App() {
       <Sync />
       <div className="app">
         <Routes>
-          <Route path="/" element={state.profile.onboarded ? <Navigate to="/home" replace /> : <Main />} />
+          <Route path="/" element={state.profile.onboarded ? <Navigate to="/path" replace /> : <Main />} />
           <Route path="/placement" element={<Placement />} />
           <Route path="/placement/result" element={<PlacementResult />} />
           <Route path="/join" element={<Join />} />

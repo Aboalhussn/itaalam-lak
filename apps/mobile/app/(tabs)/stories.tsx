@@ -26,15 +26,15 @@ export default function Stories() {
   const filters: [Filter, string][] = [['all', ar.filterAll], ...levels.map((l) => [l, l] as [Filter, string]), ['done', ar.filterDone]];
   return (
     <Screen pad={110}>
-      <Header title={ar.stories} right={<IconBtn icon={searching ? 'close' : 'search'} label={ar.search} onPress={() => { setSearching(!searching); setQ(''); }} />} />
+      <Header title={ar.stories} onBack={() => (router.canGoBack() ? router.back() : router.replace('/home'))} right={<IconBtn icon={searching ? 'close' : 'search'} label={ar.search} onPress={() => { setSearching(!searching); setQ(''); }} />} />
       <View style={{ paddingTop: 18, paddingHorizontal: 20, gap: 12 }}>
         {searching && <Input en value={q} onChangeText={setQ} placeholder={ar.searchStories} autoFocus style={{ borderRadius: 999 }} />}
         <View style={{ backgroundColor: c.hero, borderRadius: 22, paddingVertical: 16, paddingHorizontal: 18, gap: 10 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <T d w={700} color={c.onHero}>{ar.readXofY(read, 24)}</T>
+            <T d w={700} color={c.onHero}>{ar.readXofY(read, catalog.stories.length)}</T>
             <T en w={700} color={c.accent}>A1 → C2</T>
           </View>
-          <View style={{ flexDirection: 'row' }}><Progress value={read / 24} height={8} track={c.heroTrack} /></View>
+          <View style={{ flexDirection: 'row' }}><Progress value={read / Math.max(1, catalog.stories.length)} height={8} track={c.heroTrack} /></View>
           <T size={12} color={c.onHeroMuted}>{ar.storiesHint}</T>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>

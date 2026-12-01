@@ -7,7 +7,6 @@ import { En, Header, TabBar } from '../../components/ui';
 import { Icon } from '../../components/Icon';
 
 type Filter = 'all' | Level | 'done';
-const TOTAL = 24;
 
 export default function Stories() {
   const { state, catalog } = useApp();
@@ -27,6 +26,7 @@ export default function Stories() {
     <div className="screen has-tabs">
       <Header
         title={ar.stories}
+        back="/home"
         right={
           <button className="ib ib-card" aria-label={ar.search} aria-expanded={searching} onClick={() => { setSearching(!searching); setQ(''); }}>
             <Icon name={searching ? 'close' : 'search'} />
@@ -39,11 +39,11 @@ export default function Stories() {
         )}
         <div className="hero" style={{ borderRadius: 22, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <p className="d" style={{ fontSize: 15, fontWeight: 700 }}>{ar.readXofY(read, TOTAL)}</p>
+            <p className="d" style={{ fontSize: 15, fontWeight: 700 }}>{ar.readXofY(read, catalog.stories.length)}</p>
             <En style={{ color: 'var(--accent)', fontWeight: 700 }}>A1 → C2</En>
           </div>
           <div style={{ height: 8, borderRadius: 4, background: 'var(--heroTrack)' }}>
-            <div style={{ width: `${(read / TOTAL) * 100}%`, height: '100%', borderRadius: 4, background: 'var(--accent)' }} />
+            <div style={{ width: `${(read / Math.max(1, catalog.stories.length)) * 100}%`, height: '100%', borderRadius: 4, background: 'var(--accent)' }} />
           </div>
           <p style={{ fontSize: 12, color: 'var(--onHeroMuted)' }}>{ar.storiesHint}</p>
         </div>

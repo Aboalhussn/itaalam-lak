@@ -129,9 +129,8 @@ export function Mascot({ flip, alt = '', style }: { flip?: boolean; alt?: string
 }
 
 const TABS: { to: string; key: keyof typeof ar.nav; icon: IconName }[] = [
-  { to: '/home', key: 'home', icon: 'home' },
   { to: '/path', key: 'path', icon: 'path' },
-  { to: '/stories', key: 'stories', icon: 'book' },
+  { to: '/home', key: 'home', icon: 'home' },
   { to: '/notebook', key: 'notebook', icon: 'notebook' },
   { to: '/leaderboard', key: 'leaderboard', icon: 'trophy' },
   { to: '/profile', key: 'profile', icon: 'user' },

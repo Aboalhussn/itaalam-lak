@@ -30,7 +30,7 @@ export default function Join() {
     if (e.name || e.code) return;
     update((s) => completeOnboarding(s, { name, reminderTime: time, groupCode: group }));
     void syncReminder(true, time);
-    router.replace('/home');
+    router.replace('/path');
   };
   return (
     <Screen foot={<Btn title={ar.saveAndStart} onPress={save} />}>

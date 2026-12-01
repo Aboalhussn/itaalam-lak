@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import ar from '@itaalam/i18n';
 import {
   dayKey,
+  storiesDone,
   flameTier,
   ensureSession,
   levelFromXp,
@@ -19,6 +20,8 @@ import { En, TabBar } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { StreakFlame } from '../components/StreakFlame';
 import { nextStory } from '@itaalam/core';
+import { PATH_DECOS } from '@itaalam/theme';
+import { ArtView } from '../components/Art';
 
 function stepCount(step: LessonStep) {
   const n = stepSize(step);
@@ -173,6 +176,17 @@ export default function Home() {
           </Link>
         )}
 
+        <Link to="/stories" className="hero stories-card" aria-label={ar.allStories}>
+          <ArtView art={PATH_DECOS[1]!} width={64} />
+          <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span className="d" style={{ fontSize: 17, fontWeight: 800 }}>{ar.storiesCardTitle}</span>
+            <span style={{ fontSize: 13, color: 'var(--onHeroMuted)' }}>{ar.storiesCardSub(storiesDone(state), catalog.stories.length)}</span>
+            <span className="progress" style={{ height: 6, background: 'var(--heroTrack)', marginTop: 2 }}>
+              <span style={{ display: 'block', height: '100%', width: `${Math.round((storiesDone(state) / Math.max(1, catalog.stories.length)) * 100)}%`, background: 'var(--accent)' }} />
+            </span>
+          </span>
+          <Icon name="chevronLeft" />
+        </Link>
         <Link to="/writing" className="row-card" style={{ borderRadius: 22 }}>
           <span style={{ width: 48, height: 48, borderRadius: 16, background: 'var(--tint)', color: 'var(--link)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="pencil" size={22} />

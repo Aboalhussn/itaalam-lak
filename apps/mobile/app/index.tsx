@@ -10,7 +10,7 @@ export default function Main() {
   const { state } = useApp();
   const c = useColors();
   const { session } = useAccount();
-  if (state.profile.onboarded) return <Redirect href="/home" />;
+  if (state.profile.onboarded) return <Redirect href="/path" />;
   return (
     <Screen
       pad={180}

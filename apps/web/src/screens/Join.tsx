@@ -31,7 +31,7 @@ export default function Join() {
     if (e.name || e.code) return;
     update((s) => completeOnboarding(s, { name, reminderTime: time, groupCode: group }));
     void askNotificationPermission();
-    nav('/home', { replace: true });
+    nav('/path', { replace: true });
   };
 
   return (
