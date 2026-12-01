@@ -146,8 +146,8 @@ test('stages path: start a word set and take a level test', async ({ page }) => 
   await page.getByLabel('شسمك؟').fill('Test');
   await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
   await page.getByRole('link', { name: 'المراحل' }).click();
-  await expect(page.getByText('إنت هنا')).toBeVisible();
-  await page.locator('.path-node.current').click();
+  await expect(page.locator('.path-bubble')).toBeVisible();
+  await page.locator('.path-btn.current').click();
   await page.getByRole('button', { name: 'ابدي', exact: true }).click();
   await expect(page.getByText('كلمة جديدة')).toBeVisible();
   // The A1 level test is open from the start (test out).

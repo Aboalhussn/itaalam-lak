@@ -12,7 +12,7 @@ const cache: Partial<Record<Sfx, HTMLAudioElement>> = {};
 export function playSfx(name: Sfx) {
   if (typeof Audio === 'undefined') return;
   try {
-    const a = (cache[name] ??= new Audio(URLS[name]));
+    const a = (cache[name] ??= Object.assign(new Audio(URLS[name]), { volume: 0.7 }));
     a.currentTime = 0;
     void a.play().catch(() => {});
   } catch {

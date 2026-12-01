@@ -64,3 +64,23 @@ describe('stages path', () => {
     expect(again.state.profile.level).toBe('A2');
   });
 });
+
+describe('path chests', () => {
+  it('every unit ends with a chest that opens once for XP when reached', async () => {
+    const { openChest, CHEST_XP } = await import('../src');
+    let s = fresh();
+    const units = buildPath(s, catalog);
+    expect(units.filter((u) => u.nodes.some((n) => n.kind === 'words')).every((u) => u.nodes.some((n) => n.kind === 'chest'))).toBe(true);
+    const chest = units[0]!.nodes.find((n) => n.kind === 'chest')!;
+    expect(openChest(s, catalog, chest.id, NOW)).toBe(null); // locked
+    for (const n of units[0]!.nodes) {
+      if (n.kind === 'words') for (const id of n.wordIds) s = learnWord(s, id, NOW);
+      if (n.kind === 'grammar') s = { ...s, progress: { ...s.progress, grammarDone: [...s.progress.grammarDone, n.grammarId!] } };
+      if (n.kind === 'story') s = { ...s, progress: { ...s.progress, stories: { ...s.progress.stories, [n.storyId!]: { progress: 1, done: true, quizCorrect: 4 } } } };
+    }
+    const xp = s.progress.xp;
+    const r = openChest(s, catalog, chest.id, NOW)!;
+    expect(r.state.progress.xp).toBe(xp + CHEST_XP);
+    expect(openChest(r.state, catalog, chest.id, NOW)).toBe(null);
+  });
+});

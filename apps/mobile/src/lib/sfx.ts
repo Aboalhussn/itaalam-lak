@@ -20,7 +20,12 @@ function player(name: Sfx): AudioPlayer | null {
       // Mix with other audio and respect the silent switch on iOS; effects are short.
       void setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => {});
     }
-    return (players[name] ??= createAudioPlayer(SOURCES[name]));
+    if (!players[name]) {
+      const p = createAudioPlayer(SOURCES[name]);
+      p.volume = 0.7;
+      players[name] = p;
+    }
+    return players[name]!;
   } catch {
     return null;
   }

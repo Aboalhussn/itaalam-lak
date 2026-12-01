@@ -206,6 +206,8 @@ export interface Progress {
   minutesTotal: number;
   /** Best level-test score (0–100) per CEFR level on the stages path. */
   checkpoints: Record<string, number>;
+  /** Chests opened on the stages path (node ids). */
+  chests: string[];
 }
 
 export interface SyncState {

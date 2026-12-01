@@ -4,14 +4,14 @@ import { dayKey } from './date';
 import { makeRng, shuffle } from './rng';
 import { buildQuiz, LESSON_COUNTS } from './lesson';
 import { clozeQuestion, grammarQuestion, listeningQuestion, meaningQuestion } from './generators';
-import { explainModeFor, nextLevel } from './gamification';
+import { addXp, explainModeFor, nextLevel } from './gamification';
 import { wordCount } from './text';
 
 /* The stages path (Duolingo-style): every CEFR level is a run of units; a unit is a few word sets,
    then the level's grammar lessons and stories spread along the way, and a level test at the end
    that really moves the learner to the next level. */
 
-export type PathNodeKind = 'words' | 'grammar' | 'story' | 'checkpoint';
+export type PathNodeKind = 'words' | 'grammar' | 'story' | 'chest' | 'checkpoint';
 export type PathNodeStatus = 'done' | 'current' | 'open' | 'locked';
 
 export interface PathNode {
@@ -42,6 +42,7 @@ export const PATH_SET_SIZE = 8;
 export const PATH_SETS_PER_UNIT = 4;
 export const CHECKPOINT_PASS = 75;
 export const CHECKPOINT_SIZE = 12;
+export const CHEST_XP = 20;
 
 const TOPIC_ORDER: Topic[] = ['daily', 'conversation', 'work', 'tech'];
 
@@ -51,10 +52,19 @@ function wordSets(words: Word[]): { topic: Topic; ids: string[] }[] {
     const ws = words.filter((w) => w.topic === topic).sort((a, b) => a.id.localeCompare(b.id));
     for (let i = 0; i < ws.length; i += PATH_SET_SIZE) sets.push({ topic, ids: ws.slice(i, i + PATH_SET_SIZE).map((w) => w.id) });
   }
-  // Interleave topics so a unit is not 6 sets of the same topic.
-  const byTopic = TOPIC_ORDER.map((t) => sets.filter((s) => s.topic === t));
-  const out: typeof sets = [];
-  for (let i = 0; out.length < sets.length; i++) for (const list of byTopic) if (list[i]) out.push(list[i]!);
+  return sets;
+}
+
+/** Group word sets into units of one topic each, rotating topics (daily, conversation, work, tech, daily…). */
+function unitSets(words: Word[]): { topic: Topic; sets: { topic: Topic; ids: string[] }[] }[] {
+  const queues = new Map(TOPIC_ORDER.map((t) => [t, wordSets(words).filter((s) => s.topic === t)]));
+  const out: { topic: Topic; sets: { topic: Topic; ids: string[] }[] }[] = [];
+  for (let u = 0; [...queues.values()].some((q) => q.length); u++) {
+    const order = [...TOPIC_ORDER.slice(u % TOPIC_ORDER.length), ...TOPIC_ORDER.slice(0, u % TOPIC_ORDER.length)];
+    const topic = order.find((t) => queues.get(t)!.length)!;
+    const sets = queues.get(topic)!.splice(0, PATH_SETS_PER_UNIT);
+    out.push({ topic, sets });
+  }
   return out;
 }
 
@@ -65,14 +75,14 @@ export function buildPath(state: AppState, catalog: Catalog): PathUnit[] {
   const levelIdx = LEVELS.indexOf(state.profile.level);
   const units: PathUnit[] = [];
   for (const level of LEVELS) {
-    const sets = wordSets(catalog.words.filter((w) => w.level === level));
+    const groups = unitSets(catalog.words.filter((w) => w.level === level));
     const grammar = catalog.grammar.filter((g) => g.level === level).sort((a, b) => a.order - b.order);
     const stories = catalog.stories.filter((s) => s.level === level);
-    const unitCount = Math.max(1, Math.ceil(sets.length / PATH_SETS_PER_UNIT), grammar.length ? Math.ceil(grammar.length / 2) : 0);
+    const unitCount = Math.max(1, groups.length, grammar.length ? Math.ceil(grammar.length / 2) : 0);
     for (let u = 0; u < unitCount; u++) {
       const nodes: PathNode[] = [];
       const base = { level, unit: u, wordIds: [] as string[], grammarId: null, storyId: null, learned: 0, done: false, status: 'locked' as PathNodeStatus };
-      const mySets = sets.slice(u * PATH_SETS_PER_UNIT, (u + 1) * PATH_SETS_PER_UNIT);
+      const mySets = groups[u]?.sets ?? [];
       const myGrammar = grammar.filter((_, i) => Math.floor((i * unitCount) / grammar.length) === u);
       const myStories = stories.filter((_, i) => Math.floor((i * unitCount) / stories.length) === u);
       mySets.forEach((s, i) => {
@@ -88,11 +98,13 @@ export function buildPath(state: AppState, catalog: Catalog): PathUnit[] {
         nodes.push({ ...base, id: `${level}-${u}-g-${g.id}`, kind: 'grammar', topic: null, grammarId: g.id, done: state.progress.grammarDone.includes(g.id) });
       for (const st of myStories)
         nodes.push({ ...base, id: `${level}-${u}-s-${st.id}`, kind: 'story', topic: null, storyId: st.id, done: !!state.progress.stories[st.id]?.done });
+      // A reward chest closes every unit.
+      if (nodes.length) nodes.push({ ...base, id: `${level}-${u}-chest`, kind: 'chest', topic: null, done: state.progress.chests.includes(`${level}-${u}-chest`) });
       if (u === unitCount - 1) {
         const passed = LEVELS.indexOf(level) < levelIdx || (state.progress.checkpoints[level] ?? 0) >= CHECKPOINT_PASS;
         nodes.push({ ...base, id: `${level}-test`, kind: 'checkpoint', topic: null, done: passed });
       }
-      if (nodes.length) units.push({ id: `${level}-${u}`, level, index: u, topic: mySets[0]?.topic ?? 'daily', nodes });
+      if (nodes.length) units.push({ id: `${level}-${u}`, level, index: u, topic: groups[u]?.topic ?? TOPIC_ORDER[u % TOPIC_ORDER.length]!, nodes });
     }
   }
   // Statuses: levels below yours are open for practice; from your level on, the first unfinished
@@ -126,6 +138,20 @@ export function currentPathNode(units: PathUnit[]): PathNode | null {
 export function levelPathProgress(units: PathUnit[], level: Level): number {
   const nodes = units.filter((u) => u.level === level).flatMap((u) => u.nodes);
   return nodes.length ? nodes.filter((n) => n.done).length / nodes.length : 0;
+}
+
+/** Open a reached chest: +CHEST_XP once. Returns null when it is locked or already open. */
+export function openChest(state: AppState, catalog: Catalog, nodeId: string, now: number): { state: AppState; xp: number } | null {
+  const node = findPathNode(buildPath(state, catalog), nodeId);
+  if (!node || node.kind !== 'chest' || node.done || node.status === 'locked') return null;
+  const progress = addXp({ ...state.progress, chests: [...state.progress.chests, nodeId] }, CHEST_XP, dayKey(now));
+  return { state: { ...state, progress }, xp: CHEST_XP };
+}
+
+/** Share of a unit done, 0..1 (for the ring around the current button). */
+export function nodeProgress(node: PathNode): number {
+  if (node.done) return 1;
+  return node.kind === 'words' && node.wordIds.length ? node.learned / node.wordIds.length : 0;
 }
 
 /** A short lesson for one node (words or grammar). Stories open the reader; tests use buildCheckpoint. */
