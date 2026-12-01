@@ -66,6 +66,7 @@ export function QuestionPrompt({ q }: { q: QuizQuestion }) {
 
 /** One multiple-choice question with instant feedback. */
 export function QuestionCard({ q, onAnswer, onNext, xp = 10 }: { q: QuizQuestion; onAnswer: (chosen: number) => void; onNext: () => void; xp?: number }) {
+  const { say } = useSpeak();
   const [chosen, setChosen] = useState<number | null>(null);
   useEffect(() => {
     setChosen(null);
@@ -89,6 +90,7 @@ export function QuestionCard({ q, onAnswer, onNext, xp = 10 }: { q: QuizQuestion
             state={stateOf(i)}
             disabled={answered}
             onClick={() => {
+              if (q.optionsLang === 'en') say(o, 0.9);
               setChosen(i);
               onAnswer(i);
             }}

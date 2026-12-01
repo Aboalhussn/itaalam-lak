@@ -17,7 +17,7 @@ import { XP, addXp, awardBadges, completeDay, liveStreak, maybePromote } from '.
 import { buildDailyLesson, stepSize } from './lesson';
 import { uuid } from './rng';
 
-export const DEFAULT_SETTINGS: Settings = { dynamicIcon: true, lessonMinutes: 15, explainMode: 'auto', accent: 'en-US', theme: 'system' };
+export const DEFAULT_SETTINGS: Settings = { dynamicIcon: true, soundEffects: true, voiceId: null, lessonMinutes: 15, explainMode: 'auto', accent: 'en-US', theme: 'system' };
 
 export function createInitialState(now: number, deviceId: string = uuid()): AppState {
   return {
@@ -29,6 +29,8 @@ export function createInitialState(now: number, deviceId: string = uuid()): AppS
       placementCorrect: 0,
       placementTotal: 0,
       reminderTime: '07:00',
+      age: null,
+      photo: null,
       reminderOn: true,
       groupCode: null,
       createdAt: now,

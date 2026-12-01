@@ -7,6 +7,7 @@ import { useApp } from '../../lib/store';
 import { useColors } from '../../lib/theme';
 import { useSpeak } from '../../lib/speech';
 import { Btn, Feedback, IconBtn, Input, LinkBtn, T } from '../../ui/kit';
+import { Tr } from '../../ui/Translation';
 
 export default function Listening({ sentenceId, seed, onNext, setFoot, setOverlay }: { sentenceId: string; seed: string; onNext: () => void; setFoot: (n: React.ReactNode) => void; setOverlay: (n: React.ReactNode) => void }) {
   const { catalog, update } = useApp();
@@ -28,7 +29,7 @@ export default function Listening({ sentenceId, seed, onNext, setFoot, setOverla
       setOverlay(
         <Feedback ok={result} title={result ? ar.correct : ar.wrong} extra={`+${result ? XP.listeningCorrect : XP.listeningTry} XP`} onNext={onNext}>
           <T en w={600} size={16} color={result ? c.success : c.alert}>{sentence.en}</T>
-          <T size={14} color={result ? c.success : c.alert}>{sentence.ar}</T>
+          <Tr text={sentence.ar} color={result ? c.success : c.alert} />
         </Feedback>,
       );
       return;
@@ -44,7 +45,7 @@ export default function Listening({ sentenceId, seed, onNext, setFoot, setOverla
   }, [result, canCheck, typing, typed, placed, c]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chip = (label: string, on: boolean, onPress: () => void, key: string) => (
-    <Pressable key={key} accessibilityRole="button" onPress={() => result === null && onPress()}
+    <Pressable key={key} accessibilityRole="button" onPress={() => { if (result !== null) return; say(label, 0.9); onPress(); }}
       style={{ height: 46, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: on ? c.tint : c.card, borderWidth: 1.5, borderColor: on ? c.primary : c.line, borderBottomWidth: on ? 1.5 : 4 }}>
       <T en w={600} size={16}>{label}</T>
     </Pressable>

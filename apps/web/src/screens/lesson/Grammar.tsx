@@ -6,10 +6,13 @@ import { useApp } from '../../lib/store';
 import { useSpeak } from '../../lib/useSpeak';
 import { Foot, Rich, SmallChip } from '../../components/ui';
 import { Icon } from '../../components/Icon';
+import { Tr } from '../../components/Translation';
+import { useSfx } from '../../lib/sfx';
 
 export default function Grammar({ lessonId, exercises, seed, onNext }: { lessonId: string; exercises: number[]; seed: string; onNext: () => void }) {
   const { state, update } = useApp();
   const { say } = useSpeak();
+  const sfx = useSfx();
   const lesson = grammarById.get(lessonId);
   const mode = explainModeFor(state);
   const [showAr, setShowAr] = useState(false);
@@ -72,7 +75,7 @@ export default function Grammar({ lessonId, exercises, seed, onNext }: { lessonI
           {lesson.examples.map((e) => (
             <button key={e.en} onClick={() => say(e.en.replace(/\*/g, ''))} style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textAlign: 'inherit', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 2 }}>
               <span className="en" lang="en" style={{ fontSize: 15, textAlign: 'left', width: '100%' }}><Rich text={e.en} /></span>
-              <span className="muted" style={{ fontSize: 13 }}>{e.ar}</span>
+              <Tr text={e.ar} style={{ fontSize: 13 }} />
             </button>
           ))}
         </div>
@@ -108,7 +111,7 @@ export default function Grammar({ lessonId, exercises, seed, onNext }: { lessonI
               </p>
               <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {shuffled[k]!.map((o) => (
-                  <button key={o} className="chip en chip-toggle" onClick={() => setAnswers(answers.map((x, j) => (j === k ? o : x)))}>
+                  <button key={o} className="chip en chip-toggle" onClick={() => { sfx(o === ex.answer ? 'correct' : 'wrong'); setAnswers(answers.map((x, j) => (j === k ? o : x))); }}>
                     {o}
                   </button>
                 ))}

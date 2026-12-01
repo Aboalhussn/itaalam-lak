@@ -8,6 +8,7 @@ import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { useSpeak } from '../../src/lib/speech';
 import { Btn, Chip, FONTS, Foot, Header, IconBtn, Progress, Sheet, T } from '../../src/ui/kit';
+import { Tr } from '../../src/ui/Translation';
 
 const SIZES = [16, 18, 21];
 
@@ -92,7 +93,7 @@ export default function StoryReader() {
             {word && <T en size={13} muted>{`${word.ipa} · ${word.pos}`}</T>}
           </View>
         </View>
-        <T d w={700} size={20}>{word?.ar ?? ar.noMeaning}</T>
+        {word?.ar ? <Tr kind="meaning" d w={700} size={20} color={c.text} text={word.ar} /> : <T d w={700} size={20}>{ar.noMeaning}</T>}
         {word && (
           <Btn title={inBook || added ? ar.addedToNotebook : ar.addToNotebook} icon={inBook || added ? 'check' : 'plus'} kind={inBook || added ? 'ghost' : 'primary'} disabled={inBook || added}
             onPress={() => { update((s) => addStoryWord(s, catalog, word, story.id, Date.now())); setAdded(true); }} />

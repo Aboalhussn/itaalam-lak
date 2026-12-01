@@ -9,13 +9,18 @@ import { createInitialState, eraseState, exportBackup, importBackup, leaveGroup,
 import { storage, useApp } from '../src/lib/store';
 import { useColors } from '../src/lib/theme';
 import { syncReminder } from '../src/lib/notify';
+import { englishVoices, type VoiceInfo } from '../src/lib/speech';
+import { playSfx } from '../src/lib/sfx';
+import * as Speech from 'expo-speech';
+import * as IntentLauncher from 'expo-intent-launcher';
+import { Platform } from 'react-native';
+import { TimePicker } from '../src/ui/TimePicker';
 import { supabase } from '../src/lib/sync';
 import { useAccount } from '../src/lib/account';
 import { Btn, Card, Header, Input, Option, Screen, Sheet, T } from '../src/ui/kit';
 import { Icon, type IconName } from '../src/ui/Icon';
 
-type Picker = { title: string; options: { value: string; label: string; en?: boolean }[]; value: string; onPick: (v: string) => void } | null;
-const TIMES = ['05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00'];
+type Picker = { title: string; help?: string; options: { value: string; label: string; en?: boolean; sub?: string }[]; value: string; onPick: (v: string) => void; keepOpen?: boolean; extra?: ReactNode } | null;
 
 function Row({ icon, label, value, onPress, danger, right }: { icon: IconName; label: string; value?: string; onPress?: () => void; danger?: boolean; right?: ReactNode }) {
   const c = useColors();
@@ -60,6 +65,28 @@ export default function Settings() {
   const [eraseText, setEraseText] = useState('');
   const [leaving, setLeaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [timeOpen, setTimeOpen] = useState(false);
+  const [voices, setVoices] = useState<VoiceInfo[] | null>(null);
+  const preview = (voice?: string) => {
+    void Speech.stop();
+    Speech.speak(ar.voicePreview, { language: state.settings.accent, ...(voice ? { voice } : {}), rate: 0.95 });
+  };
+  const openVoices = async () => {
+    const list = voices ?? (await englishVoices(state.settings.accent));
+    setVoices(list);
+    setPicker({
+      title: ar.voice, value: state.settings.voiceId ?? '', keepOpen: true,
+      options: [{ value: '', label: ar.voiceAuto }, ...list.slice(0, 24).map((v) => ({ value: v.id, label: v.name, en: true, sub: `${v.language} · ${ar.voiceQuality[v.quality] ?? v.quality}` }))],
+      onPick: (v) => { set({ voiceId: v || null }); preview(v || undefined); },
+      extra: Platform.OS === 'android' ? (
+        <>
+          <T size={13} muted>{ar.betterVoicesHelp}</T>
+          <Btn title={ar.betterVoices} kind="ghost" icon="download" onPress={() => void IntentLauncher.startActivityAsync('com.android.settings.TTS_SETTINGS').catch(() => {})} />
+        </>
+      ) : undefined,
+    });
+  };
+  const voiceName = state.settings.voiceId ? (voices?.find((v) => v.id === state.settings.voiceId)?.name ?? ar.voice) : ar.voiceAuto;
   const set = (p: Partial<S>) => update((s) => updateSettings(s, p));
   const t = formatTime(state.profile.reminderTime);
   const doExport = async () => {
@@ -119,18 +146,14 @@ export default function Settings() {
                   update((s) => updateProfile(s, { reminderOn: on && ok }));
                 }} />
             } />,
-            <Row key="t" icon="clock" label={ar.reminderTimeRow} value={`⁦${t.time}⁩ ${t.period}`} onPress={() => setPicker({
-              title: ar.reminderTimeRow, value: state.profile.reminderTime,
-              options: TIMES.map((v) => { const f = formatTime(v); return { value: v, label: `${f.time} ${f.period}`, en: true }; }),
-              onPick: (v) => { update((s) => updateProfile(s, { reminderTime: v })); void syncReminder(state.profile.reminderOn, v); },
-            })} />,
+            <Row key="t" icon="clock" label={ar.reminderTimeRow} value={`⁦${t.time}⁩ ${t.period}`} onPress={() => setTimeOpen(true)} />,
             <Row key="i" icon="moon" label={ar.dynamicIcon} right={
               <Switch accessibilityLabel={ar.dynamicIcon} value={state.settings.dynamicIcon} trackColor={{ true: c.primary, false: c.line }} thumbColor={c.onPrimary}
                 onValueChange={(on) => set({ dynamicIcon: on })} />
             } />,
             <Row key="e" icon="globe" label={ar.explainLang} value={ar.explainModes[state.settings.explainMode]} onPress={() => setPicker({
               title: ar.explainLang, value: state.settings.explainMode,
-              options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]! })),
+              options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]!, sub: ar.explainModeHelp[v] })),
               onPick: (v) => set({ explainMode: v as S['explainMode'] }),
             })} />,
           ]}
@@ -142,6 +165,11 @@ export default function Settings() {
               options: (['en-US', 'en-GB'] as Accent[]).map((v) => ({ value: v, label: ar.accents[v]! })),
               onPick: (v) => set({ accent: v as Accent }),
             })} />,
+            <Row key="v" icon="speaker" label={ar.voice} value={voiceName} onPress={() => void openVoices()} />,
+            <Row key="s" icon="bolt" label={ar.soundEffects} right={
+              <Switch accessibilityLabel={ar.soundEffects} value={state.settings.soundEffects} trackColor={{ true: c.primary, false: c.line }} thumbColor={c.onPrimary}
+                onValueChange={(on) => { set({ soundEffects: on }); if (on) playSfx('correct'); }} />
+            } />,
             <Row key="m" icon="moon" label={ar.theme} value={ar.themes[state.settings.theme]} onPress={() => setPicker({
               title: ar.theme, value: state.settings.theme,
               options: (['system', 'light', 'dark'] as ThemePref[]).map((v) => ({ value: v, label: ar.themes[v]! })),
@@ -163,9 +191,19 @@ export default function Settings() {
       <Sheet visible={!!picker} label={picker?.title ?? ''} onClose={() => setPicker(null)}>
         <T d w={700} size={20}>{picker?.title ?? ''}</T>
         <View style={{ gap: 10 }}>
-          {picker?.options.map((o) => <Option key={o.value} en={o.en} label={o.label} state={o.value === picker.value ? 'selected' : 'idle'} onPress={() => { picker.onPick(o.value); setPicker(null); }} />)}
+          {picker?.options.map((o) => (
+            <View key={o.value} style={{ gap: 4 }}>
+              <Option en={o.en} label={o.label} state={o.value === picker.value ? 'selected' : 'idle'} onPress={() => { picker.onPick(o.value); if (picker.keepOpen) setPicker({ ...picker, value: o.value }); else setPicker(null); }} />
+              {o.sub && <T size={12} muted style={{ paddingHorizontal: 8 }}>{o.sub}</T>}
+            </View>
+          ))}
         </View>
+        {picker?.extra}
       </Sheet>
+      <TimePicker visible={timeOpen} value={state.profile.reminderTime} onClose={() => setTimeOpen(false)} onPick={(v) => {
+        update((s) => updateProfile(s, { reminderTime: v }));
+        void syncReminder(state.profile.reminderOn, v);
+      }} />
       <Sheet visible={leaving} label={ar.leaveGroup} onClose={() => setLeaving(false)}>
         <T d w={700} size={20}>{ar.leaveGroup}</T>
         <T en muted>{state.profile.groupCode ?? ''}</T>

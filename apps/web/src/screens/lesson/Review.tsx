@@ -6,6 +6,7 @@ import { useApp } from '../../lib/store';
 import { useSpeak } from '../../lib/useSpeak';
 import { BoldWord, SmallChip } from '../../components/ui';
 import { Icon } from '../../components/Icon';
+import { Tr } from '../../components/Translation';
 
 const GRADE_STYLE: Record<Grade, { bg: string; fg: string }> = {
   again: { bg: 'var(--alertBg)', fg: 'var(--alert)' },
@@ -84,8 +85,8 @@ export default function Review({ cardId, onNext }: { cardId: string; onNext: () 
                   {isGrammar ? view.exEn : <BoldWord text={view.exEn} word={view.en} />}
                 </p>
               )}
-              {view.exAr && <p className="muted" style={{ fontSize: 14, textAlign: 'center' }}>{view.exAr}</p>}
-              {'why' in view && view.why && <p className="muted" style={{ fontSize: 13, textAlign: 'center', lineHeight: 1.6 }}>{view.why}</p>}
+              {view.exAr && <Tr text={view.exAr} style={{ textAlign: 'center' }} />}
+              {'why' in view && view.why && <Tr text={view.why} style={{ fontSize: 13, textAlign: 'center', lineHeight: 1.6 }} />}
             </>
           ) : (
             <button className="btn btn-ghost" style={{ height: 52 }} onClick={() => setShown(true)} autoFocus>

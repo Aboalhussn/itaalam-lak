@@ -7,6 +7,7 @@ import { useApp } from '../../lib/store';
 import { useColors } from '../../lib/theme';
 import { useSpeak } from '../../lib/speech';
 import { Btn, Card, Chip, IconBtn, T } from '../../ui/kit';
+import { Tr } from '../../ui/Translation';
 
 export function cardView(state: AppState, cardId: string) {
   const card = state.cards[cardId];
@@ -68,8 +69,8 @@ export default function Review({ cardId, onNext, setFoot }: { cardId: string; on
           <>
             <T d={!isG} en={isG} center w={700} size={view.ar ? 26 : 16} muted={!view.ar}>{view.ar || ar.untranslated}</T>
             {!!view.exEn && <T en center size={16}>{view.exEn}</T>}
-            {!!view.exAr && <T center size={14} muted>{view.exAr}</T>}
-            {!!view.why && <T center size={13} muted>{view.why}</T>}
+            {!!view.exAr && <Tr center text={view.exAr} />}
+            {!!view.why && <Tr center size={13} text={view.why} />}
           </>
         ) : (
           <Btn title={ar.showMeaning} kind="ghost" onPress={() => setShown(true)} style={{ alignSelf: 'stretch' }} />

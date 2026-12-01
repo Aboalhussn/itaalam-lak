@@ -7,6 +7,7 @@ import { useApp } from '../../lib/store';
 import { speak, stopSpeaking } from '../../lib/speech';
 import { En, Foot, Header, Sheet, SmallChip } from '../../components/ui';
 import { Icon } from '../../components/Icon';
+import { Tr } from '../../components/Translation';
 
 const SIZES = [16, 18, 21];
 
@@ -149,7 +150,7 @@ export default function StoryReader() {
               {word && <p className="en" style={{ fontSize: 13, color: 'var(--muted)' }}>{`${word.ipa} · ${word.pos}`}</p>}
             </div>
           </div>
-          <p className="d" style={{ fontSize: 20, fontWeight: 700 }}>{word?.ar ?? ar.noMeaning}</p>
+          {word?.ar ? <Tr kind="meaning" className="d" style={{ fontSize: 20, fontWeight: 700 }} text={word.ar} /> : <p className="d" style={{ fontSize: 20, fontWeight: 700 }}>{ar.noMeaning}</p>}
           {word && (
             <button
               className={`btn ${inBook || added ? 'btn-ghost' : 'btn-primary'}`}

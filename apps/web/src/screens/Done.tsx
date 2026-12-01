@@ -7,9 +7,11 @@ import { En, Foot, Mascot } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { StreakFlame } from '../components/StreakFlame';
 import { Celebration } from '../components/Celebration';
+import { useSfxOnMount } from '../lib/sfx';
 
 export default function Done() {
   const { state, catalog, update } = useApp();
+  useSfxOnMount('complete');
   const s = state.session;
   if (!s || !s.done) return <Navigate to="/home" replace />;
   const today = dayKey(Date.now());

@@ -16,13 +16,16 @@ import {
   type ThemePref,
 } from '@itaalam/core';
 import { storage, useApp } from '../lib/store';
-import { askNotificationPermission, scheduleWebReminder } from '../lib/notify';
+import { askNotificationPermission } from '../lib/notify';
 import { supabase } from '../lib/sync';
 import { useAccount } from '../lib/account';
 import { En, Header, Option, Sheet } from '../components/ui';
 import { Icon, type IconName } from '../components/Icon';
+import { TimePicker } from '../components/TimePicker';
+import { playSfx } from '../lib/sfx';
+import { englishVoices, setPreferredVoice, speak } from '../lib/speech';
 
-type Picker = { title: string; options: { value: string; label: string }[]; value: string; onPick: (v: string) => void } | null;
+type Picker = { title: string; options: { value: string; label: string; sub?: string; en?: boolean }[]; value: string; onPick: (v: string) => void; keepOpen?: boolean } | null;
 
 function Row({ icon, label, value, onClick, danger, children }: { icon: IconName; label: string; value?: ReactNode; onClick?: () => void; danger?: boolean; children?: ReactNode }) {
   const content = (
@@ -63,6 +66,18 @@ export default function Settings() {
   const account = useAccount();
   const nav = useNavigate();
   const [picker, setPicker] = useState<Picker>(null);
+  const voices = englishVoices(state.settings.accent);
+  const voiceLabel = (state.settings.voiceId && voices.find((v) => v.voiceURI === state.settings.voiceId)?.name) || ar.voiceAuto;
+  const openVoices = () =>
+    setPicker({
+      title: ar.voice, value: state.settings.voiceId ?? '', keepOpen: true,
+      options: [{ value: '', label: ar.voiceAuto }, ...voices.slice(0, 24).map((v) => ({ value: v.voiceURI, label: v.name, en: true, sub: v.lang }))],
+      onPick: (v) => {
+        set({ voiceId: v || null });
+        setPreferredVoice(v || null);
+        speak(ar.voicePreview, { accent: state.settings.accent, rate: 0.95 });
+      },
+    });
   const [erase, setErase] = useState(false);
   const [eraseText, setEraseText] = useState('');
   const [leaving, setLeaving] = useState(false);
@@ -143,7 +158,7 @@ export default function Settings() {
             <p key="in" className="muted" style={{ fontSize: 12, lineHeight: 1.6, padding: '0 14px 12px' }}>{ar.dynamicIconWebNote}</p>,
             <Row key="e" icon="globe" label={ar.explainLang} value={ar.explainModes[state.settings.explainMode]} onClick={() => setPicker({
               title: ar.explainLang, value: state.settings.explainMode,
-              options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]! })),
+              options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]!, sub: ar.explainModeHelp[v] })),
               onPick: (v) => set({ explainMode: v as S['explainMode'] }),
             })} />,
           ]}
@@ -155,6 +170,14 @@ export default function Settings() {
               options: (['en-US', 'en-GB'] as Accent[]).map((v) => ({ value: v, label: ar.accents[v]! })),
               onPick: (v) => set({ accent: v as Accent }),
             })} />,
+            <Row key="v" icon="speaker" label={ar.voice} value={voiceLabel} onClick={openVoices} />,
+            <Row key="s" icon="bolt" label={ar.soundEffects}>
+              <button role="switch" aria-checked={state.settings.soundEffects} aria-label={ar.soundEffects}
+                onClick={() => { const on = !state.settings.soundEffects; set({ soundEffects: on }); if (on) playSfx('correct'); }}
+                style={{ width: 52, height: 30, borderRadius: 15, border: 0, cursor: 'pointer', background: state.settings.soundEffects ? 'var(--primary)' : 'var(--line)', position: 'relative', flex: 'none' }}>
+                <span style={{ position: 'absolute', top: 3, [state.settings.soundEffects ? 'left' : 'right']: 3, width: 24, height: 24, borderRadius: '50%', background: 'var(--onPrimary)' }} />
+              </button>
+            </Row>,
             <Row key="m" icon="moon" label={ar.theme} value={ar.themes[state.settings.theme]} onClick={() => setPicker({
               title: ar.theme, value: state.settings.theme,
               options: (['system', 'light', 'dark'] as ThemePref[]).map((v) => ({ value: v, label: ar.themes[v]! })),
@@ -180,19 +203,15 @@ export default function Settings() {
           <h2 className="d" style={{ fontSize: 20, fontWeight: 700 }}>{picker.title}</h2>
           <div className="options">
             {picker.options.map((o) => (
-              <Option key={o.value} lang="ar" state={o.value === picker.value ? 'selected' : 'idle'} onClick={() => { picker.onPick(o.value); setPicker(null); }}>{o.label}</Option>
+              <div key={o.value} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <Option lang={o.en ? 'en' : 'ar'} state={o.value === picker.value ? 'selected' : 'idle'} onClick={() => { picker.onPick(o.value); if (picker.keepOpen) setPicker({ ...picker, value: o.value }); else setPicker(null); }}>{o.label}</Option>
+                {o.sub && <p className="muted" style={{ fontSize: 12, padding: '0 8px' }}>{o.sub}</p>}
+              </div>
             ))}
           </div>
         </Sheet>
       )}
-      {timeOpen && (
-        <Sheet label={ar.reminderTimeRow} onClose={() => setTimeOpen(false)}>
-          <h2 className="d" style={{ fontSize: 20, fontWeight: 700 }}>{ar.reminderTimeRow}</h2>
-          <input className="input en" type="time" dir="ltr" defaultValue={state.profile.reminderTime} aria-label={ar.reminderTimeRow}
-            onChange={(e) => e.target.value && update((s) => updateProfile(s, { reminderTime: e.target.value }))} />
-          <button className="btn btn-primary" onClick={() => { setTimeOpen(false); scheduleWebReminder(state); }}>{ar.save}</button>
-        </Sheet>
-      )}
+      {timeOpen && <TimePicker value={state.profile.reminderTime} onClose={() => setTimeOpen(false)} onPick={(v) => update((s) => updateProfile(s, { reminderTime: v }))} />}
       {leaving && (
         <Sheet label={ar.leaveGroup} onClose={() => setLeaving(false)}>
           <h2 className="d" style={{ fontSize: 20, fontWeight: 700 }}>{ar.leaveGroup}</h2>

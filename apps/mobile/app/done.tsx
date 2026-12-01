@@ -7,10 +7,12 @@ import { Celebration } from '../src/ui/Celebration';
 import { useApp } from '../src/lib/store';
 import { useColors } from '../src/lib/theme';
 import { Btn, Chip, Mascot, Screen, T } from '../src/ui/kit';
+import { useSfxOnMount } from '../src/lib/sfx';
 
 export default function Done() {
   const { state, catalog, update } = useApp();
   const c = useColors();
+  useSfxOnMount('complete');
   const s = state.session;
   if (!s || !s.done) return <Redirect href="/home" />;
   const streak = liveStreak(state.progress.streak, dayKey(Date.now()));

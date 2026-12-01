@@ -12,11 +12,28 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+let preferred: string | null = null;
+/** The learner's chosen voice (voiceURI), or null for the best available one. */
+export function setPreferredVoice(id: string | null) {
+  preferred = id;
+}
+
+/** Natural / enhanced voices sound much better than the robotic defaults. */
+function quality(v: SpeechSynthesisVoice): number {
+  const n = v.name.toLowerCase();
+  return (/natural|neural|premium|enhanced|online/.test(n) ? 3 : 0) + (/google/.test(n) ? 2 : 0) + (/siri|samantha|daniel|karen|moira/.test(n) ? 1 : 0);
+}
+
+/** English voices of this browser, best first for the accent. */
+export function englishVoices(accent: Accent): SpeechSynthesisVoice[] {
+  const voices = (voicesCache.length ? voicesCache : loadVoices()).filter((v) => v.lang.toLowerCase().startsWith('en'));
+  const score = (v: SpeechSynthesisVoice) => (v.lang.replace('_', '-') === accent ? 10 : 0) + quality(v);
+  return [...voices].sort((a, b) => score(b) - score(a));
+}
+
 function pickVoice(accent: Accent): SpeechSynthesisVoice | undefined {
-  const voices = voicesCache.length ? voicesCache : loadVoices();
-  const exact = voices.filter((v) => v.lang.replace('_', '-') === accent);
-  const local = exact.find((v) => v.localService) ?? exact[0];
-  return local ?? voices.find((v) => v.lang.startsWith('en'));
+  const list = englishVoices(accent);
+  return (preferred ? list.find((v) => v.voiceURI === preferred) : undefined) ?? list[0];
 }
 
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;

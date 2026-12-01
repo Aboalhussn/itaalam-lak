@@ -121,7 +121,10 @@ export interface Profile {
   level: Level;
   placementCorrect: number;
   placementTotal: number;
-  reminderTime: string; // HH:MM 24h, Asia/Baghdad
+  reminderTime: string; // HH:MM 24h, Asia/Baghdad (any hour, morning or evening)
+  age: number | null;
+  /** Small square photo as a data URI (kept on the device and in the cloud backup). */
+  photo: string | null;
   reminderOn: boolean;
   groupCode: string | null;
   createdAt: number;
@@ -131,6 +134,10 @@ export interface Profile {
 export interface Settings {
   /** Android: the app icon follows how long you've been away. Web: the tab favicon does. */
   dynamicIcon: boolean;
+  /** Correct / wrong / finish sound effects. */
+  soundEffects: boolean;
+  /** Text-to-speech voice id chosen in Settings (null = best available for the accent). */
+  voiceId: string | null;
   lessonMinutes: LessonMinutes;
   explainMode: 'auto' | ExplainMode;
   accent: Accent;

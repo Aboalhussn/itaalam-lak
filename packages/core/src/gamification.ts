@@ -141,10 +141,24 @@ export function maybePromote(state: AppState, catalog: Catalog): AppState {
   return { ...state, profile: { ...state.profile, level: next } };
 }
 
+/** Explanation language: fixed by the learner, or fading with the level (A1 Iraqi → A2 mixed → B1+ English). */
 export function explainModeFor(state: AppState): ExplainMode {
   const s = state.settings.explainMode;
   if (s !== 'auto') return s;
   return state.profile.level === 'A1' ? 'ar' : state.profile.level === 'A2' ? 'mixed' : 'en';
+}
+
+export type TranslationShow = 'show' | 'tap';
+/**
+ * Where Arabic translations appear (the UI chrome stays Iraqi Arabic):
+ * - ar: everything translated.
+ * - mixed: word meanings shown, sentence/example translations behind «اظهر الترجمة».
+ * - en: meanings and sentences in English first; Arabic only on tap. Quizzes avoid Arabic options.
+ */
+export function translationPolicy(mode: ExplainMode): { meaning: TranslationShow; sentence: TranslationShow } {
+  if (mode === 'ar') return { meaning: 'show', sentence: 'show' };
+  if (mode === 'mixed') return { meaning: 'show', sentence: 'tap' };
+  return { meaning: 'tap', sentence: 'tap' };
 }
 
 /* ---------- Weekly test unlock ---------- */

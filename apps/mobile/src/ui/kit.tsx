@@ -6,6 +6,7 @@ import ar from '@itaalam/i18n';
 import type { Palette } from '@itaalam/theme';
 import { useColors } from '../lib/theme';
 import { Icon, type IconName } from './Icon';
+import { useSfxOnMount } from '../lib/sfx';
 
 export const FONTS = {
   d400: 'Alexandria_400Regular',
@@ -233,6 +234,7 @@ export function Option({ label, state, onPress, disabled, en }: { label: string;
 
 export function Feedback({ ok, title, extra, children, onNext, nextLabel = ar.next }: { ok: boolean; title: string; extra?: string; children?: ReactNode; onNext: () => void; nextLabel?: string }) {
   const c = useColors();
+  useSfxOnMount(ok ? 'correct' : 'wrong');
   const insets = useSafeAreaInsets();
   const fg = ok ? c.success : c.alert;
   return (

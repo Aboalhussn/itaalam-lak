@@ -8,8 +8,9 @@ import { useColors } from '../src/lib/theme';
 import { useAccount } from '../src/lib/account';
 import { syncReminder } from '../src/lib/notify';
 import { Btn, Header, Input, Screen, T, Toggle } from '../src/ui/kit';
+import { TimePicker } from '../src/ui/TimePicker';
 
-const TIMES = ['06:30', '07:00', '07:30', '08:00'];
+const TIMES = ['07:00', '08:00', '20:00', '21:00'];
 
 export default function Join() {
   const { state, update } = useApp();
@@ -17,6 +18,7 @@ export default function Join() {
   const { session } = useAccount();
   const [name, setName] = useState(state.profile.name || session?.name || '');
   const [time, setTime] = useState(state.profile.reminderTime);
+  const [timeOpen, setTimeOpen] = useState(false);
   const [code, setCode] = useState(state.profile.groupCode ?? '');
   const [err, setErr] = useState<{ name?: string; code?: string }>({});
   const save = () => {
@@ -46,6 +48,11 @@ export default function Join() {
               const f = formatTime(t);
               return <Toggle key={t} en label={`${f.time} ${f.period}`} on={time === t} onPress={() => setTime(t)} />;
             })}
+            {(() => {
+              const custom = !TIMES.includes(time);
+              const f = formatTime(time);
+              return <Toggle label={custom ? `\u2066${f.time}\u2069 ${f.period}` : ar.otherTime} on={custom} onPress={() => setTimeOpen(true)} />;
+            })()}
           </View>
           <T size={13} muted>{ar.reminderHint}</T>
         </View>
@@ -56,6 +63,7 @@ export default function Join() {
           <T size={13} muted>{ar.groupPrivacy}</T>
         </View>
       </View>
+      <TimePicker visible={timeOpen} value={time} onClose={() => setTimeOpen(false)} onPick={setTime} />
     </Screen>
   );
 }

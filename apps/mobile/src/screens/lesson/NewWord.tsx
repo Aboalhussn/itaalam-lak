@@ -8,6 +8,7 @@ import { useColors } from '../../lib/theme';
 import { useSpeak } from '../../lib/speech';
 import { Btn, Card, Chip, IconBtn, T, bidi } from '../../ui/kit';
 import { Icon } from '../../ui/Icon';
+import { Tr } from '../../ui/Translation';
 import { Pressable } from 'react-native';
 
 export default function NewWord({ wordId, onNext, setFoot }: { wordId: string; onNext: () => void; setFoot: (n: React.ReactNode) => void }) {
@@ -37,10 +38,10 @@ export default function NewWord({ wordId, onNext, setFoot }: { wordId: string; o
             <T en size={14} muted>{`${w.ipa} · ${w.pos}`}</T>
           </View>
         </View>
-        <T d w={700} size={22}>{w.ar}</T>
+        <Tr kind="meaning" d w={700} size={22} color={c.text} text={w.ar} />
         <Pressable accessibilityRole="button" accessibilityLabel={`${ar.listen}: ${w.exampleEn}`} onPress={() => say(w.exampleEn)} style={{ backgroundColor: c.field, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 16, gap: 6 }}>
           <T en size={16}>{w.exampleEn}</T>
-          <T size={14} muted>{w.exampleAr}</T>
+          <Tr text={w.exampleAr} />
         </Pressable>
         {w.note && (
           <View style={{ backgroundColor: c.warnBg, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14 }}>

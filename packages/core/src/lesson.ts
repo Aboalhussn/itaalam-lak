@@ -4,6 +4,7 @@ import { dayStartMs, DAY_MS } from './date';
 import { dueCards } from './srs';
 import { type Rng, makeRng, pick, shuffle } from './rng';
 import { clozeQuestion, grammarQuestion, listeningQuestion, meaningQuestion } from './generators';
+import { explainModeFor } from './gamification';
 import { wordCount } from './text';
 
 export const LESSON_COUNTS: Record<LessonMinutes, { review: number; newWords: number; listening: number; speak: number; grammarEx: number; quiz: number }> = {
@@ -104,7 +105,8 @@ function buildQuiz(
   const lvl = LEVELS.indexOf(state.profile.level);
   const pool = catalog.words.filter((w) => LEVELS.indexOf(w.level) <= lvl + 1);
   const subjects = [...shuffle(newWords, rng), ...pick(learned, count, rng)];
-  const makers = [meaningQuestion, clozeQuestion, meaningQuestion, listeningQuestion];
+  // In English-only mode the quiz avoids Arabic answer options.
+  const makers = explainModeFor(state) === 'en' ? [clozeQuestion, listeningQuestion] : [meaningQuestion, clozeQuestion, meaningQuestion, listeningQuestion];
   const qs: QuizQuestion[] = [];
   const seen = new Set<string>();
   for (const w of subjects) {

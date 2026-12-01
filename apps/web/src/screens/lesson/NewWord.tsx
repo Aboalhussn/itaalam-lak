@@ -6,6 +6,7 @@ import { useApp } from '../../lib/store';
 import { useSpeak } from '../../lib/useSpeak';
 import { Bidi, BoldWord, En, Foot, SmallChip } from '../../components/ui';
 import { Icon } from '../../components/Icon';
+import { Tr } from '../../components/Translation';
 
 export default function NewWord({ wordId, onNext }: { wordId: string; onNext: () => void }) {
   const { update } = useApp();
@@ -41,12 +42,12 @@ export default function NewWord({ wordId, onNext }: { wordId: string; onNext: ()
               <p className="en" style={{ fontSize: 14, color: 'var(--muted)' }}>{`${w.ipa} · ${w.pos}`}</p>
             </div>
           </div>
-          <p className="d" style={{ fontSize: 22, fontWeight: 700 }}>{w.ar}</p>
+          <Tr kind="meaning" className="d" style={{ fontSize: 22, fontWeight: 700 }} text={w.ar} />
           <button className="field-box" style={{ border: 0, cursor: 'pointer', textAlign: 'inherit', color: 'inherit' }} onClick={() => say(w.exampleEn)} aria-label={`${ar.listen}: ${w.exampleEn}`}>
             <p className="en" lang="en" style={{ fontSize: 16, lineHeight: 1.6, textAlign: 'left', width: '100%' }}>
               <BoldWord text={w.exampleEn} word={w.en} />
             </p>
-            <p className="muted" style={{ fontSize: 14 }}>{w.exampleAr}</p>
+            <Tr text={w.exampleAr} />
           </button>
           {w.note && (
             <div style={{ background: 'var(--warnBg)', color: 'var(--warn)', borderRadius: 16, padding: '10px 14px', fontSize: 13, lineHeight: 1.6 }}>

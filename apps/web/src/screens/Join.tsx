@@ -4,10 +4,11 @@ import ar, { formatTime } from '@itaalam/i18n';
 import { completeOnboarding, normalizeGroupCode } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { askNotificationPermission } from '../lib/notify';
-import { Foot, Header } from '../components/ui';
+import { En, Foot, Header } from '../components/ui';
 import { useAccount } from '../lib/account';
+import { TimePicker } from '../components/TimePicker';
 
-const TIMES = ['06:30', '07:00', '07:30', '08:00'];
+const TIMES = ['07:00', '08:00', '20:00', '21:00'];
 
 export default function Join() {
   const { state, update } = useApp();
@@ -17,6 +18,7 @@ export default function Join() {
   const { session } = useAccount();
   const [name, setName] = useState(state.profile.name || session?.name || '');
   const [time, setTime] = useState(state.profile.reminderTime);
+  const [timeOpen, setTimeOpen] = useState(false);
   const [code, setCode] = useState(state.profile.groupCode ?? '');
   const [err, setErr] = useState<{ name?: string; code?: string }>({});
 
@@ -62,8 +64,12 @@ export default function Join() {
                 </button>
               );
             })}
+            <button className="chip chip-toggle d" style={{ height: 44, padding: '0 12px' }} aria-pressed={!TIMES.includes(time)} onClick={() => setTimeOpen(true)}>
+              {TIMES.includes(time) ? ar.otherTime : <><En>{formatTime(time).time}</En>&#160;{formatTime(time).period}</>}
+            </button>
           </div>
           <p className="muted" style={{ fontSize: 13 }}>{ar.reminderHint}</p>
+          {timeOpen && <TimePicker value={time} onClose={() => setTimeOpen(false)} onPick={setTime} />}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <label className="label">

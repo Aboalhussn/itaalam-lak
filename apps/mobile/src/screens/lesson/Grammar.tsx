@@ -7,6 +7,8 @@ import { useApp } from '../../lib/store';
 import { useColors } from '../../lib/theme';
 import { useSpeak } from '../../lib/speech';
 import { Btn, Card, Chip, LinkBtn, T, Toggle } from '../../ui/kit';
+import { Tr } from '../../ui/Translation';
+import { useSfx } from '../../lib/sfx';
 import { Icon } from '../../ui/Icon';
 
 /** `*bold*` / `[mark]` markup as nested Text. */
@@ -26,6 +28,7 @@ export default function Grammar({ lessonId, exercises, seed, onNext, setFoot }: 
   const { state, update } = useApp();
   const c = useColors();
   const { say } = useSpeak();
+  const sfx = useSfx();
   const lesson = grammarById.get(lessonId)!;
   const mode = explainModeFor(state);
   const [showAr, setShowAr] = useState(false);
@@ -60,7 +63,7 @@ export default function Grammar({ lessonId, exercises, seed, onNext, setFoot }: 
         {lesson.examples.map((e) => (
           <Pressable key={e.en} accessibilityRole="button" onPress={() => say(e.en.replace(/\*/g, ''))}>
             <RichT text={e.en} />
-            <T size={13} muted>{e.ar}</T>
+            <Tr size={13} text={e.ar} />
           </Pressable>
         ))}
       </View>
@@ -86,7 +89,7 @@ export default function Grammar({ lessonId, exercises, seed, onNext, setFoot }: 
           <Card key={k} radius={18} style={{ paddingVertical: 14, paddingHorizontal: 16, gap: 12 }}>
             <T en size={17}>{p0}<T en size={17} color={c.accent}>{'_____'}</T>{p1}</T>
             <View style={{ direction: 'ltr', flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {shuffled[k]!.map((o) => <Toggle key={o} en label={o} on={false} onPress={() => setAnswers(answers.map((x, j) => (j === k ? o : x)))} />)}
+              {shuffled[k]!.map((o) => <Toggle key={o} en label={o} on={false} onPress={() => { sfx(o === ex.answer ? 'correct' : 'wrong'); setAnswers(answers.map((x, j) => (j === k ? o : x))); }} />)}
             </View>
           </Card>
         );

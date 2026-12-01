@@ -4,6 +4,7 @@ import ar from '@itaalam/i18n';
 import { Icon, type IconName } from './Icon';
 import mascot from '@assets/mascot.png';
 import mascotFlip from '@assets/mascot-flip.png';
+import { useSfxOnMount } from '../lib/sfx';
 
 /** English inside Arabic UI: LTR-isolated. */
 export function En({ children, className = '', style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
@@ -159,6 +160,7 @@ export function Feedback({ ok, title, extra, children, onNext, nextLabel = ar.ne
   onNext: () => void;
   nextLabel?: string;
 }) {
+  useSfxOnMount(ok ? 'correct' : 'wrong');
   return (
     <div className={`feedback ${ok ? 'ok' : 'bad'}`} role="status" aria-live="polite">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

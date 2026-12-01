@@ -36,8 +36,8 @@ export function TabBar() {
             onPress={() => !on && router.replace(t.href)}
             style={({ pressed }) => ({ width: 64, minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed && !on ? 0.6 : 1 })}
           >
-            {/* Soft pill + accent dot instead of a solid block: easier on the eye on small screens. */}
-            <View style={{ width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.tint : 'transparent' }}>
+            {/* No background block on the active tab: colour, weight and a small dot mark it. */}
+            <View style={{ height: 30, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={t.icon} size={21} stroke={on ? 2.4 : 2} color={on ? c.link : c.muted} />
             </View>
             <T d w={on ? 700 : 600} size={11} center color={on ? c.link : c.muted} style={{ lineHeight: 15 }}>{ar.nav[t.key]}</T>

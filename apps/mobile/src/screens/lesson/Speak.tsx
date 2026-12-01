@@ -9,6 +9,7 @@ import { useApp } from '../../lib/store';
 import { useColors } from '../../lib/theme';
 import { offlineRecognitionStatus, useSpeak, type OfflineStatus } from '../../lib/speech';
 import { Btn, Card, IconBtn, LinkBtn, T, bidi } from '../../ui/kit';
+import { Tr } from '../../ui/Translation';
 import { Icon } from '../../ui/Icon';
 
 export default function Speak({ sentenceId, onNext, setFoot }: { sentenceId: string; onNext: () => void; setFoot: (n: React.ReactNode) => void }) {
@@ -70,7 +71,7 @@ export default function Speak({ sentenceId, onNext, setFoot }: { sentenceId: str
               : sentence.en}
           </T>
         </View>
-        <T size={14} muted>{sentence.ar}</T>
+        <Tr text={sentence.ar} />
       </Card>
       {offline === 'unsupported' ? (
         <View style={{ backgroundColor: c.warnBg, borderRadius: 20, padding: 16 }}>

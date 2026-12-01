@@ -7,6 +7,7 @@ import { useSpeak } from '../../lib/useSpeak';
 import { Feedback, Foot } from '../../components/ui';
 import { Icon } from '../../components/Icon';
 import { XP } from '@itaalam/core';
+import { Tr } from '../../components/Translation';
 
 export default function Listening({ sentenceId, seed, onNext }: { sentenceId: string; seed: string; onNext: () => void }) {
   const { catalog, update } = useApp();
@@ -68,7 +69,7 @@ export default function Listening({ sentenceId, seed, onNext }: { sentenceId: st
           <>
             <div className="dropzone" dir="ltr" aria-label={ar.listeningTitle}>
               {placed.map((ci, i) => (
-                <button key={`${ci}-${i}`} className="chip en listen-chip placed" onClick={() => result === null && setPlaced(placed.filter((_, j) => j !== i))}>
+                <button key={`${ci}-${i}`} className="chip en listen-chip placed" onClick={() => { if (result !== null) return; say(ex.chips[ci]!, 0.9); setPlaced(placed.filter((_, j) => j !== i)); }}>
                   {ex.chips[ci]}
                 </button>
               ))}
@@ -76,7 +77,7 @@ export default function Listening({ sentenceId, seed, onNext }: { sentenceId: st
             <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
               {ex.chips.map((c, i) =>
                 placed.includes(i) ? null : (
-                  <button key={`${c}-${i}`} className="chip en listen-chip" onClick={() => result === null && setPlaced([...placed, i])}>
+                  <button key={`${c}-${i}`} className="chip en listen-chip" onClick={() => { if (result !== null) return; say(c, 0.9); setPlaced([...placed, i]); }}>
                     {c}
                   </button>
                 ),
@@ -97,7 +98,7 @@ export default function Listening({ sentenceId, seed, onNext }: { sentenceId: st
       ) : (
         <Feedback ok={result} title={result ? ar.correct : ar.wrong} extra={<span className="en" style={{ fontWeight: 700 }}>{`+${result ? XP.listeningCorrect : XP.listeningTry} XP`}</span>} onNext={onNext}>
           <p className="en" lang="en" style={{ fontSize: 16, fontWeight: 600, textAlign: 'left' }}>{sentence.en}</p>
-          <p style={{ fontSize: 14 }}>{sentence.ar}</p>
+          <Tr className="" text={sentence.ar} />
         </Feedback>
       )}
     </>

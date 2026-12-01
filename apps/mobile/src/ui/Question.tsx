@@ -64,6 +64,7 @@ export function QuestionPrompt({ q }: { q: QuizQuestion }) {
 /** MCQ with instant feedback panel. Render inside a screen; the panel is absolutely positioned. */
 export function useQuestion(q: QuizQuestion, onAnswer: (i: number) => void, onNext: () => void, xp = 10) {
   const c = useColors();
+  const { say } = useSpeak();
   const [chosen, setChosen] = useState<number | null>(null);
   useEffect(() => {
     setChosen(null);
@@ -76,7 +77,7 @@ export function useQuestion(q: QuizQuestion, onAnswer: (i: number) => void, onNe
       <QuestionPrompt q={q} />
       <View style={{ gap: 10 }}>
         {q.options.map((o, i) => (
-          <Option key={`${q.id}-${i}`} label={o} en={q.optionsLang === 'en'} state={stateOf(i)} disabled={answered} onPress={() => { setChosen(i); onAnswer(i); }} />
+          <Option key={`${q.id}-${i}`} label={o} en={q.optionsLang === 'en'} state={stateOf(i)} disabled={answered} onPress={() => { if (q.optionsLang === 'en') say(o, 0.9); setChosen(i); onAnswer(i); }} />
         ))}
       </View>
     </>

@@ -7,6 +7,7 @@ import { useSpeak } from '../../lib/useSpeak';
 import { listenOnce, recognitionSupported } from '../../lib/speech';
 import { Bidi, Foot } from '../../components/ui';
 import { Icon } from '../../components/Icon';
+import { Tr } from '../../components/Translation';
 
 export default function Speak({ sentenceId, onNext }: { sentenceId: string; onNext: () => void }) {
   const { state, update } = useApp();
@@ -74,7 +75,7 @@ export default function Speak({ sentenceId, onNext }: { sentenceId: string; onNe
                 : sentence.en}
             </p>
           </div>
-          <p className="muted" style={{ fontSize: 14 }}>{sentence.ar}</p>
+          <Tr text={sentence.ar} />
         </div>
         {supported ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, paddingTop: 10 }}>

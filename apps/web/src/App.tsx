@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './lib/store';
 import { scheduleWebReminder } from './lib/notify';
+import { setPreferredVoice } from './lib/speech';
 import Main from './screens/Main';
 import Placement from './screens/Placement';
 import PlacementResult from './screens/PlacementResult';
@@ -63,6 +64,9 @@ function Reminders() {
   useEffect(() => {
     applyFavicon(state);
   }, [state.settings.dynamicIcon, state.progress.lessonDays.length, state.progress.streak.lastDay]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    setPreferredVoice(state.settings.voiceId);
+  }, [state.settings.voiceId]);
   useEffect(() => {
     scheduleWebReminder(state);
   }, [state.profile.reminderOn, state.profile.reminderTime, state.session?.done]); // eslint-disable-line react-hooks/exhaustive-deps
