@@ -53,6 +53,8 @@ step launch 25
 tap_text "عندي كود مجموعة" && step join 6
 tap_text "android.widget.EditText" && adb shell input text "Ali" && adb shell input keyevent 111
 tap_text "ثبّت وابدي" && step home 10
+# Android asks for notification permission after Join; answer it like a user would.
+tap_text 'text="Allow"' && sleep 3
 # Must really be on Home now (daily lesson card + animated streak flame).
 tap_text "درس اليوم" >/dev/null || { echo "::error::Home screen did not appear after Join"; exit 1; }
 tap_text "حسابي" && step profile 6

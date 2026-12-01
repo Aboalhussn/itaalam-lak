@@ -17,7 +17,7 @@ export default function Main() {
       foot={
         <>
           <Btn title={ar.startPlacement} onPress={() => router.push('/placement')} />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 8 }}>
             <LinkBtn size={13} title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
             {session ? (
               <T size={13} muted center style={{ paddingVertical: 12 }}>{`${ar.signedInAs} \u2066${session.email}\u2069`}</T>

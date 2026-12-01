@@ -39,7 +39,7 @@ export default function Main() {
         <Link className="btn btn-primary" to="/placement">
           {ar.startPlacement}
         </Link>
-        <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center', gap: 4 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 8 }}>
           <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 13, padding: '6px 4px', whiteSpace: 'nowrap' }}>
             {ar.haveGroupCode}
           </Link>
