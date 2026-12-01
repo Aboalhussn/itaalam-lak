@@ -20,6 +20,7 @@ import Settings from './screens/Settings';
 import WeeklyTest from './screens/WeeklyTest';
 import Leaderboard from './screens/Leaderboard';
 import { syncNow } from './lib/sync';
+import { applyFavicon } from './lib/favicon';
 import { AccountProvider } from './lib/account';
 import Auth, { ResetPassword } from './screens/Auth';
 import { recordAppOpen } from '@itaalam/core';
@@ -58,6 +59,10 @@ function Sync() {
 
 function Reminders() {
   const { state } = useApp();
+  // Favicon by days away: set at startup and whenever lessons or the setting change.
+  useEffect(() => {
+    applyFavicon(state);
+  }, [state.settings.dynamicIcon, state.progress.lessonDays.length, state.progress.streak.lastDay]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     scheduleWebReminder(state);
   }, [state.profile.reminderOn, state.profile.reminderTime, state.session?.done]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -128,6 +128,8 @@ export interface Profile {
 }
 
 export interface Settings {
+  /** Android: the app icon follows how long you've been away. Web: the tab favicon does. */
+  dynamicIcon: boolean;
   lessonMinutes: LessonMinutes;
   explainMode: 'auto' | ExplainMode;
   accent: Accent;
@@ -272,4 +274,8 @@ export interface LessonSession {
   wrong: WrongAnswer[];
   done: boolean;
   finishedAt: number | null;
+  /** Live streak before this lesson finished (for the tier-up celebration). */
+  streakBefore?: number;
+  /** The tier-up celebration was already shown. */
+  celebrated?: boolean;
 }

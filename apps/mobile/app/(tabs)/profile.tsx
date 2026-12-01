@@ -1,11 +1,12 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import ar from '@itaalam/i18n';
-import { BADGES, cefrProgress, dayKey, freezeAvailable, knownWordCount, levelFromXp, liveStreak, storiesDone, weekXpBars } from '@itaalam/core';
+import { BADGES, cefrProgress, flameTier, dayKey, freezeAvailable, knownWordCount, levelFromXp, liveStreak, storiesDone, weekXpBars } from '@itaalam/core';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { Card, Header, IconBtn, Progress, Screen, T } from '../../src/ui/kit';
 import { Icon, type IconName } from '../../src/ui/Icon';
+import { StreakFlame } from '../../src/ui/StreakFlame';
 
 export default function Profile() {
   const { state, catalog } = useApp();
@@ -36,12 +37,18 @@ export default function Profile() {
             {cefr.next && <T size={13} muted>{`${cefr.pct}% للـ⁦${cefr.next}⁩`}</T>}
           </View>
           <View style={{ flexDirection: 'row' }}><Progress value={cefr.pct / 100} /></View>
-          <T size={12} muted>{freezeAvailable(state.progress.streak, today) ? ar.freezeLeft : ar.freezeUsed}</T>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <StreakFlame tier={flameTier(state.progress.streak, today)} size={16} animate={false} />
+            <T size={12} muted style={{ flex: 1 }}>{freezeAvailable(state.progress.streak, today) ? ar.freezeLeft : ar.freezeUsed}</T>
+          </View>
         </Card>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {stats.map(([v, k]) => (
             <Card key={k} radius={20} style={{ width: '48%', flexGrow: 1, padding: 14, gap: 2 }}>
-              <T en w={800} size={22} style={{ textAlign: 'right' }}>{v}</T>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                {k === ar.streakDays && <StreakFlame tier={flameTier(state.progress.streak, today)} size={28} label={ar.days(liveStreak(state.progress.streak, today))} />}
+                <T en w={800} size={22} style={{ textAlign: 'right' }}>{v}</T>
+              </View>
               <T size={13} muted>{k}</T>
             </Card>
           ))}
@@ -64,7 +71,7 @@ export default function Profile() {
             return (
               <View key={b.id} style={{ width: '25%', alignItems: 'center', gap: 6, opacity: on ? 1 : 0.45 }} accessible accessibilityLabel={`${ar.badgeNames[b.id]}${on ? ' ✓' : ''}`}>
                 <View style={{ width: 56, height: 56, borderRadius: 20, backgroundColor: on ? c.accent : c.field, alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={b.icon as IconName} size={24} color={on ? c.onAccent : c.muted} />
+                  {b.icon === 'flame' ? <StreakFlame tier={on ? 2 : 0} size={30} animate={false} /> : <Icon name={b.icon as IconName} size={24} color={on ? c.onAccent : c.muted} />}
                 </View>
                 <T size={11} muted center style={{ lineHeight: 15 }}>{ar.badgeNames[b.id] ?? ''}</T>
               </View>

@@ -153,11 +153,12 @@ export function IconBtn({ icon, label, onPress, kind = 'card', size = 44, radius
   );
 }
 
-export function Chip({ children, tone = 'tint', small, icon, style }: { children: ReactNode; tone?: 'tint' | 'accent' | 'hero' | 'warn' | 'field'; small?: boolean; icon?: IconName; style?: StyleProp<ViewStyle> }) {
+export function Chip({ children, tone = 'tint', small, icon, lead, style }: { children: ReactNode; tone?: 'tint' | 'accent' | 'hero' | 'warn' | 'field'; small?: boolean; icon?: IconName; lead?: ReactNode; style?: StyleProp<ViewStyle> }) {
   const c = useColors();
   const m = { tint: [c.tint, c.link], accent: [c.accent, c.onAccent], hero: [c.heroOverlay, c.onHero], warn: [c.warnBg, c.warn], field: [c.field, c.muted] }[tone];
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, height: small ? 26 : 34, paddingHorizontal: small ? 10 : 14, borderRadius: 999, backgroundColor: m[0], alignSelf: 'flex-start' }, style]}>
+      {lead}
       {icon && <Icon name={icon} size={small ? 14 : 16} color={m[1]!} />}
       {typeof children === 'string' ? <T d w={600} size={small ? 12 : 13} color={m[1]}>{children}</T> : children}
     </View>

@@ -5,14 +5,15 @@
     "scheme": "itaalamlak",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "../../assets/brand/icon-states/icon-sunrise-1024.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F7F6FA",
     "android": {
       "package": "com.itaalamlak.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0B0558"
+        "foregroundImage": "../../assets/brand/icon-states/adaptive-foreground-sunrise-1024.png",
+        "backgroundColor": "#0B0558",
+        "monochromeImage": "../../assets/brand/adaptive-monochrome-1024.png"
       },
       "permissions": [
         "RECORD_AUDIO",
@@ -43,29 +44,59 @@
       ],
       "expo-sqlite",
       "expo-font",
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#0B0558",
-          "image": "./assets/icon.png",
-          "imageWidth": 200
-        }
-      ],
       "expo-status-bar",
       "expo-localization",
       "expo-sharing",
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/icon.png",
-          "color": "#0B0558"
-        }
-      ],
       [
         "expo-screen-orientation",
         {
           "initialOrientation": "PORTRAIT_UP"
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0558",
+          "image": "../../assets/brand/splash-icon-1024.png",
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "../../assets/brand/notification-icon-96.png",
+          "color": "#0B0558"
+        }
+      ],
+      "expo-background-task",
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Sunset",
+            "ios": "../../assets/brand/icon-states/icon-sunset-1024.png",
+            "android": {
+              "foregroundImage": "../../assets/brand/icon-states/adaptive-foreground-sunset-1024.png",
+              "backgroundColor": "#2B1A5E"
+            }
+          },
+          {
+            "name": "Moon",
+            "ios": "../../assets/brand/icon-states/icon-moon-1024.png",
+            "android": {
+              "foregroundImage": "../../assets/brand/icon-states/adaptive-foreground-moon-1024.png",
+              "backgroundColor": "#08043D"
+            }
+          },
+          {
+            "name": "Sleep",
+            "ios": "../../assets/brand/icon-states/icon-sleep-1024.png",
+            "android": {
+              "foregroundImage": "../../assets/brand/icon-states/adaptive-foreground-sleep-1024.png",
+              "backgroundColor": "#05032A"
+            }
+          }
+        ]
       ]
     ],
     "experiments": {

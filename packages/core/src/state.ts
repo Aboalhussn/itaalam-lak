@@ -13,11 +13,11 @@ import type {
 } from './models';
 import { dayKey, dayStartMs, addDays } from './date';
 import { type Grade, newCard, review } from './srs';
-import { XP, addXp, awardBadges, completeDay, maybePromote } from './gamification';
+import { XP, addXp, awardBadges, completeDay, liveStreak, maybePromote } from './gamification';
 import { buildDailyLesson, stepSize } from './lesson';
 import { uuid } from './rng';
 
-export const DEFAULT_SETTINGS: Settings = { lessonMinutes: 15, explainMode: 'auto', accent: 'en-US', theme: 'system' };
+export const DEFAULT_SETTINGS: Settings = { dynamicIcon: true, lessonMinutes: 15, explainMode: 'auto', accent: 'en-US', theme: 'system' };
 
 export function createInitialState(now: number, deviceId: string = uuid()): AppState {
   return {
@@ -205,11 +205,12 @@ export function finishLesson(state: AppState, catalog: Catalog, now: number): { 
   const s = state.session;
   if (!s || s.done) return { state, earned: [] };
   const today = dayKey(now);
+  const streakBefore = liveStreak(state.progress.streak, today);
   let next = gainXp(state, XP.lessonBonus, now);
   const minutes = Math.max(1, Math.round((now - s.startedAt) / 60000));
   next = {
     ...next,
-    session: { ...next.session!, done: true, finishedAt: now },
+    session: { ...next.session!, done: true, finishedAt: now, streakBefore },
     progress: {
       ...next.progress,
       streak: completeDay(next.progress.streak, today),

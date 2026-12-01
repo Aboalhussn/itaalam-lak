@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Share, View } from 'react-native';
 import { useNetworkState } from 'expo-network';
 import ar from '@itaalam/i18n';
-import { awardBadges, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
+import { awardBadges, tierForDays, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { supabase, syncNow } from '../../src/lib/sync';
 import { Btn, Card, Header, Input, Mascot, Screen, T } from '../../src/ui/kit';
 import { Icon } from '../../src/ui/Icon';
+import { StreakFlame } from '../../src/ui/StreakFlame';
 
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   const c = useColors();
@@ -100,7 +101,10 @@ export default function Leaderboard() {
                   <T d w={700} size={18} center color={c.onAccent}>{r.name.charAt(0)}</T>
                 </View>
                 <T w={600} size={14} center color={c.onHero}>{r.me ? ar.you : r.name}</T>
-                <T en={tab !== 'streak'} size={12} center color={c.onHeroMuted}>{unit(r)}</T>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={16} />}
+                  <T en={tab !== 'streak'} size={12} center color={c.onHeroMuted}>{unit(r)}</T>
+                </View>
                 <View style={{ alignSelf: 'stretch', height: h, borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: col, alignItems: 'center', paddingTop: 8 }}>
                   <T en w={800} size={20} center color={c.onAccent}>{String(r.rank)}</T>
                 </View>
@@ -120,7 +124,7 @@ export default function Leaderboard() {
             <T en w={800} muted style={{ width: 22 }}>{String(r.rank)}</T>
             <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.field, alignItems: 'center', justifyContent: 'center' }}><T d w={700} center>{r.name.charAt(0)}</T></View>
             <T w={600} style={{ flex: 1 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</T>
-            {tab === 'streak' && <Icon name="flame" size={16} color={c.warn} />}
+            {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={22} label={ar.days(r.xp)} />}
             <T en={tab !== 'streak'} w={700}>{unit(r)}</T>
           </Card>
         ))}

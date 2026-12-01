@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import ar from '@itaalam/i18n';
-import { BADGES, cefrProgress, dayKey, freezeAvailable, knownWordCount, levelFromXp, liveStreak, storiesDone, weekXpBars } from '@itaalam/core';
+import { BADGES, cefrProgress, flameTier, dayKey, freezeAvailable, knownWordCount, levelFromXp, liveStreak, storiesDone, weekXpBars } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { En, Header, TabBar } from '../components/ui';
 import { Icon, type IconName } from '../components/Icon';
+import { StreakFlame } from '../components/StreakFlame';
 
 export default function Profile() {
   const { state, catalog } = useApp();
@@ -39,13 +40,19 @@ export default function Profile() {
           </div>
           <div className="progress"><div style={{ width: `${cefr.pct}%` }} /></div>
           <p className="muted" style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Icon name="flame" size={14} />
+            <StreakFlame tier={flameTier(state.progress.streak, today)} size={16} animate={false} />
             {freezeAvailable(state.progress.streak, today) ? ar.freezeLeft : ar.freezeUsed}
           </p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
           {stats.map(([v, k]) => (
-            <div key={k} className="stat"><En className="v">{v}</En><span className="k">{k}</span></div>
+            <div key={k} className="stat">
+              <span className="v" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6 }}>
+                {k === ar.streakDays && <StreakFlame tier={flameTier(state.progress.streak, today)} size={28} label={ar.days(liveStreak(state.progress.streak, today))} />}
+                <En>{v}</En>
+              </span>
+              <span className="k">{k}</span>
+            </div>
           ))}
         </div>
         <div className="card" style={{ borderRadius: 22, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -66,7 +73,7 @@ export default function Profile() {
             return (
               <div key={b.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, opacity: on ? 1 : 0.45 }}>
                 <span style={{ width: 56, height: 56, borderRadius: 20, background: on ? 'var(--accent)' : 'var(--field)', color: on ? 'var(--onAccent)' : 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={b.icon as IconName} size={24} />
+                  {b.icon === 'flame' ? <StreakFlame tier={on ? 2 : 0} size={30} animate={false} /> : <Icon name={b.icon as IconName} size={24} />}
                 </span>
                 <span style={{ fontSize: 11, textAlign: 'center', color: 'var(--muted)' }}>{ar.badgeNames[b.id]}</span>
                 <span className="sr-only">{on ? '✓' : ar.locked}</span>

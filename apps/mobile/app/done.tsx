@@ -1,13 +1,15 @@
 import { View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import ar from '@itaalam/i18n';
-import { dayKey, liveStreak, nextStory } from '@itaalam/core';
+import { dayKey, flameTier, liveStreak, nextStory, tierForDays, tierUp } from '@itaalam/core';
+import { StreakFlame } from '../src/ui/StreakFlame';
+import { Celebration } from '../src/ui/Celebration';
 import { useApp } from '../src/lib/store';
 import { useColors } from '../src/lib/theme';
 import { Btn, Chip, Mascot, Screen, T } from '../src/ui/kit';
 
 export default function Done() {
-  const { state, catalog } = useApp();
+  const { state, catalog, update } = useApp();
   const c = useColors();
   const s = state.session;
   if (!s || !s.done) return <Redirect href="/home" />;
@@ -20,16 +22,25 @@ export default function Done() {
     [ar.minShort(Math.min(99, Math.max(1, Math.round(((s.finishedAt ?? Date.now()) - s.startedAt) / 60000)))), ar.lessonTime, false],
   ] as const;
   const story = nextStory(state, catalog);
+  const newTier = s.celebrated ? null : tierUp(s.streakBefore ?? streak, streak);
   return (
     <Screen pad={180} foot={<>
       {story && <Btn title={ar.readStory} kind="accent" icon="book" onPress={() => router.push(`/story/${story.id}`)} />}
       <Btn title={ar.backHome} kind="ghost" onPress={() => router.replace('/home')} />
     </>}>
+      {newTier !== null && (
+        <Celebration
+          from={tierForDays(s.streakBefore ?? 0)}
+          to={newTier}
+          days={streak}
+          onDone={() => update((x) => (x.session ? { ...x, session: { ...x.session, celebrated: true } } : x))}
+        />
+      )}
       <View style={{ height: 400, backgroundColor: c.hero, borderBottomLeftRadius: 40, borderBottomRightRadius: 40, overflow: 'hidden' }}>
         <View style={{ position: 'absolute', width: 260, height: 260, borderRadius: 130, backgroundColor: c.accent, left: -40, top: 120 }} />
         <Mascot style={{ position: 'absolute', left: 30, bottom: -40, height: 340 }} />
         <View style={{ position: 'absolute', right: 24, top: 90, width: 170, gap: 10 }}>
-          <Chip tone="accent" icon="flame">{ar.daysExcl(streak)}</Chip>
+          <Chip tone="accent" lead={<StreakFlame tier={flameTier(state.progress.streak, dayKey(Date.now()))} size={20} />}>{ar.daysExcl(streak)}</Chip>
           <T d w={800} size={30} color={c.onHero} style={{ lineHeight: 40 }}>{ar.doneTitle}</T>
           <T size={15} color={c.onHeroMuted}>{ar.donePraise}</T>
         </View>

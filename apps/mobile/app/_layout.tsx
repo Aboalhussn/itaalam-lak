@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { I18nManager } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -15,6 +15,7 @@ import {
 import { AppProvider, useApp } from '../src/lib/store';
 import { syncNow } from '../src/lib/sync';
 import { AccountProvider } from '../src/lib/account';
+import { onBackground, registerIconTask, scheduleSunsetWarning } from '../src/lib/appIcon';
 import { recordAppOpen } from '@itaalam/core';
 import { AppState as RNAppState } from 'react-native';
 import { useColors, useScheme } from '../src/lib/theme';
@@ -30,6 +31,20 @@ function Shell() {
   const c = useColors();
   const { state, update } = useApp();
   // Push queued leaderboard XP after progress changes and whenever the app comes to the foreground.
+  // App icon + sunset warning: only when the app goes to the background (switching the icon restarts the activity).
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  useEffect(() => {
+    void registerIconTask().catch(() => {});
+    const sub = RNAppState.addEventListener('change', (st) => {
+      if (st === 'background') void onBackground(stateRef.current);
+    });
+    return () => sub.remove();
+  }, []);
+  // A finished lesson moves the sunset warning to tomorrow evening (the icon goes back to sunrise on the next background).
+  useEffect(() => {
+    void scheduleSunsetWarning(state).catch(() => {});
+  }, [state.progress.lessonDays.length, state.profile.reminderOn]); // eslint-disable-line react-hooks/exhaustive-deps
   // Count today's open for the friends' streak board.
   useEffect(() => {
     update((s) => recordAppOpen(s, Date.now()));

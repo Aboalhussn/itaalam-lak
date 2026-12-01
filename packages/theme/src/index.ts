@@ -42,3 +42,4 @@ export function cssVars(scheme: Scheme): string {
     .map(([k, v]) => `--${k}:${v};`)
     .join('');
 }
+export * from './flame';

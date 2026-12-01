@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import ar from '@itaalam/i18n';
-import { awardBadges, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
+import { awardBadges, tierForDays, daysLeftInWeek, dayKey, fetchBoard, normalizeGroupCode, pendingSync, updateProfile, type BoardKind, type BoardRow } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { useOnline } from '../lib/hooks';
 import { supabase, syncNow } from '../lib/sync';
 import { En, ErrorState, Header, Mascot, TabBar } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { StreakFlame } from '../components/StreakFlame';
 
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
@@ -135,7 +136,10 @@ export default function Leaderboard() {
                       {r.name.charAt(0)}
                     </span>
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{r.me ? ar.you : r.name}</span>
-                    <span style={{ fontSize: 12, color: 'var(--onHeroMuted)' }}>{unit(r)}</span>
+                    <span style={{ fontSize: 12, color: 'var(--onHeroMuted)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                      {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={16} />}
+                      {unit(r)}
+                    </span>
                     <div style={{ width: '100%', height: p.h, borderRadius: '14px 14px 0 0', background: p.color, display: 'flex', justifyContent: 'center', paddingTop: 8 }}>
                       <En style={{ fontSize: 20, fontWeight: 800, color: 'var(--onAccent)' }}>{String(r.rank)}</En>
                     </div>
@@ -156,7 +160,7 @@ export default function Leaderboard() {
             <span className="d" style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }} aria-hidden="true">{r.name.charAt(0)}</span>
             <span style={{ flex: 1, fontSize: 15, fontWeight: 600 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</span>
             <span style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
-              {tab === 'streak' && <Icon name="flame" size={16} color="var(--warn)" />}
+              {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={22} label={ar.days(r.xp)} />}
               {unit(r)}
             </span>
           </div>

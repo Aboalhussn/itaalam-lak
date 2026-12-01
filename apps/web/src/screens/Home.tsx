@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import ar from '@itaalam/i18n';
 import {
   dayKey,
+  flameTier,
   ensureSession,
   levelFromXp,
   liveStreak,
@@ -16,6 +17,7 @@ import { useApp } from '../lib/store';
 import { useNow } from '../lib/hooks';
 import { En, TabBar } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { StreakFlame } from '../components/StreakFlame';
 import { nextStory } from '@itaalam/core';
 
 function stepCount(step: LessonStep) {
@@ -66,7 +68,7 @@ export default function Home() {
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <span className="chip chip-accent">
-            <Icon name="flame" size={16} />
+            <StreakFlame tier={flameTier(state.progress.streak, today)} size={20} />
             {ar.days(streak)}
           </span>
           <span className="chip chip-hero">

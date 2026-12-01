@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import ar from '@itaalam/i18n';
-import { dayKey, ensureSession, levelFromXp, liveStreak, minutesOfDay, nextStory, stepSize, weekDays, weeklyUnlocked, type LessonStep } from '@itaalam/core';
+import { dayKey, ensureSession, flameTier, levelFromXp, liveStreak, minutesOfDay, nextStory, stepSize, weekDays, weeklyUnlocked, type LessonStep } from '@itaalam/core';
 import { grammarById } from '@itaalam/content';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { Btn, Card, Chip, IconBtn, Progress, Screen, T } from '../../src/ui/kit';
 import { Icon, type IconName } from '../../src/ui/Icon';
+import { StreakFlame } from '../../src/ui/StreakFlame';
 
 function stepCount(step: LessonStep): string {
   const n = stepSize(step);
@@ -62,7 +63,7 @@ export default function Home() {
           <IconBtn icon="bell" kind="hero" label={ar.settings} onPress={() => router.push('/settings')} />
         </View>
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-          <Chip tone="accent" icon="flame">{ar.days(streak)}</Chip>
+          <Chip tone="accent" lead={<StreakFlame tier={flameTier(state.progress.streak, today)} size={20} />}>{ar.days(streak)}</Chip>
           <Chip tone="hero" icon="bolt"><T en w={600} size={13} color={c.onHero}>{`${state.progress.xp} XP`}</T></Chip>
           <Chip tone="hero">{`⁦${state.profile.level}⁩ · ${ar.levelN(levelFromXp(state.progress.xp))}`}</Chip>
         </View>

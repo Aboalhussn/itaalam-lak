@@ -150,6 +150,7 @@ export const ar = {
   finish: 'خلصت',
   // Done
   daysExcl: (n: number) => `${n} يوم!`,
+  tierUp: (n: number) => `نارك صارت أقوى! ${n} يوم`,
   doneTitle: 'خلصت درس اليوم',
   donePraise: 'عاشت إيدك، هيچ كل يوم',
   xpToday: 'نقاط اليوم',
@@ -361,6 +362,9 @@ export const ar = {
   offlinePack: 'نزّل حزمة الإنكليزي بدون نت',
   reminderTitle: 'اتعلم لك',
   reminderBody: 'صباح الخير! درس اليوم ينتظرك، 15 دقيقة بس',
+  sunsetWarning: 'الشمس راح تغيب… خلّص درسك حتى تبقى طالعة',
+  dynamicIcon: 'الأيكونة تتغير حسب غيابي',
+  dynamicIconWebNote: 'بالمتصفح تتغير أيكونة التبويب بس؛ أيكونة التطبيق المثبّت ما تتغير.',
 } as const;
 
 export type Strings = typeof ar;

@@ -124,6 +124,10 @@ export default function Settings() {
               options: TIMES.map((v) => { const f = formatTime(v); return { value: v, label: `${f.time} ${f.period}`, en: true }; }),
               onPick: (v) => { update((s) => updateProfile(s, { reminderTime: v })); void syncReminder(state.profile.reminderOn, v); },
             })} />,
+            <Row key="i" icon="moon" label={ar.dynamicIcon} right={
+              <Switch accessibilityLabel={ar.dynamicIcon} value={state.settings.dynamicIcon} trackColor={{ true: c.primary, false: c.line }} thumbColor={c.onPrimary}
+                onValueChange={(on) => set({ dynamicIcon: on })} />
+            } />,
             <Row key="e" icon="globe" label={ar.explainLang} value={ar.explainModes[state.settings.explainMode]} onPress={() => setPicker({
               title: ar.explainLang, value: state.settings.explainMode,
               options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]! })),

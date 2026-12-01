@@ -1,4 +1,4 @@
-import { dayKey, minutesOfDay, nextTimeOfDay, type AppState } from '@itaalam/core';
+import { SUNSET_WARNING_TIME, dayKey, minutesOfDay, nextTimeOfDay, sunsetIsNext, type AppState } from '@itaalam/core';
 import ar from '@itaalam/i18n';
 
 const KEY = 'itaalam.lastReminder';
@@ -11,8 +11,8 @@ export async function askNotificationPermission(): Promise<boolean> {
   return (await Notification.requestPermission()) === 'granted';
 }
 
-async function show() {
-  const opts: NotificationOptions = { body: ar.reminderBody, icon: 'icons/icon-192.png', tag: 'daily-reminder', lang: 'ar', dir: 'rtl' };
+async function show(body: string = ar.reminderBody) {
+  const opts: NotificationOptions = { body, icon: 'icons/icon-192.png', tag: 'daily-reminder', lang: 'ar', dir: 'rtl' };
   const reg = await navigator.serviceWorker?.getRegistration();
   if (reg) await reg.showNotification(ar.reminderTitle, opts);
   else new Notification(ar.reminderTitle, opts);
@@ -43,6 +43,24 @@ export function scheduleWebReminder(state: AppState) {
     }
     void show();
   }
-  const wait = Math.min(nextTimeOfDay(state.profile.reminderTime, now) - now, 2 ** 31 - 1);
+  // Evening warning on day 1 of absence: the icon is about to turn to sunset.
+  const SUNSET_KEY = 'itaalam.lastSunsetWarning';
+  const [sh = 20, sm = 0] = SUNSET_WARNING_TIME.split(':').map(Number);
+  let lastSunset: string | null = null;
+  try {
+    lastSunset = localStorage.getItem(SUNSET_KEY);
+  } catch {
+    /* ignore */
+  }
+  if (!done && sunsetIsNext(state.progress, now) && lastSunset !== today && minutesOfDay(now) >= sh * 60 + sm) {
+    try {
+      localStorage.setItem(SUNSET_KEY, today);
+    } catch {
+      /* ignore */
+    }
+    void show(ar.sunsetWarning);
+  }
+  const next = Math.min(nextTimeOfDay(state.profile.reminderTime, now), nextTimeOfDay(SUNSET_WARNING_TIME, now));
+  const wait = Math.min(next - now, 2 ** 31 - 1);
   timer = window.setTimeout(() => scheduleWebReminder(state), wait + 1000);
 }

@@ -133,6 +133,14 @@ export default function Settings() {
               </button>
             </Row>,
             <Row key="t" icon="clock" label={ar.reminderTimeRow} value={<><En>{t.time}</En>&#160;{t.period}</>} onClick={() => setTimeOpen(true)} />,
+            <Row key="i" icon="moon" label={ar.dynamicIcon}>
+              <button role="switch" aria-checked={state.settings.dynamicIcon} aria-label={ar.dynamicIcon}
+                onClick={() => set({ dynamicIcon: !state.settings.dynamicIcon })}
+                style={{ width: 52, height: 30, borderRadius: 15, border: 0, cursor: 'pointer', background: state.settings.dynamicIcon ? 'var(--primary)' : 'var(--line)', position: 'relative', flex: 'none' }}>
+                <span style={{ position: 'absolute', top: 3, [state.settings.dynamicIcon ? 'left' : 'right']: 3, width: 24, height: 24, borderRadius: '50%', background: 'var(--onPrimary)' }} />
+              </button>
+            </Row>,
+            <p key="in" className="muted" style={{ fontSize: 12, lineHeight: 1.6, padding: '0 14px 12px' }}>{ar.dynamicIconWebNote}</p>,
             <Row key="e" icon="globe" label={ar.explainLang} value={ar.explainModes[state.settings.explainMode]} onClick={() => setPicker({
               title: ar.explainLang, value: state.settings.explainMode,
               options: (['auto', 'ar', 'mixed', 'en'] as const).map((v) => ({ value: v, label: ar.explainModes[v]! })),

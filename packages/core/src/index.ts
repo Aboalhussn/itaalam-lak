@@ -16,3 +16,4 @@ export * from './notebook';
 export * from './writing';
 export * from './leaderboard';
 export * from './account';
+export * from './presence';

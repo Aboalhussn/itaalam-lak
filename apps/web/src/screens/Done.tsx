@@ -1,13 +1,15 @@
 import { Link, Navigate } from 'react-router-dom';
 import ar from '@itaalam/i18n';
-import { dayKey, liveStreak } from '@itaalam/core';
+import { dayKey, flameTier, liveStreak, tierForDays, tierUp } from '@itaalam/core';
 import { useApp } from '../lib/store';
 import { nextStory } from '@itaalam/core';
 import { En, Foot, Mascot } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { StreakFlame } from '../components/StreakFlame';
+import { Celebration } from '../components/Celebration';
 
 export default function Done() {
-  const { state, catalog } = useApp();
+  const { state, catalog, update } = useApp();
   const s = state.session;
   if (!s || !s.done) return <Navigate to="/home" replace />;
   const today = dayKey(Date.now());
@@ -17,6 +19,7 @@ export default function Done() {
   const acc = s.total ? Math.round((s.correct / s.total) * 100) : 100;
   const minutes = Math.max(1, Math.round(((s.finishedAt ?? Date.now()) - s.startedAt) / 60000));
   const story = nextStory(state, catalog);
+  const newTier = s.celebrated ? null : tierUp(s.streakBefore ?? streak, streak);
   const stats = [
     { v: <En>{`+${s.xp} XP`}</En>, k: ar.xpToday },
     { v: <En>{String(newCount)}</En>, k: ar.newWords },
@@ -25,12 +28,20 @@ export default function Done() {
   ];
   return (
     <div className="screen has-foot2">
+      {newTier !== null && (
+        <Celebration
+          from={tierForDays(s.streakBefore ?? 0)}
+          to={newTier}
+          days={streak}
+          onDone={() => update((x) => (x.session ? { ...x, session: { ...x.session, celebrated: true } } : x))}
+        />
+      )}
       <div className="hero" style={{ borderRadius: '0 0 40px 40px', height: 400, position: 'relative', overflow: 'hidden', flex: 'none' }}>
         <div style={{ position: 'absolute', width: 260, height: 260, borderRadius: '50%', background: 'var(--accent)', left: -40, top: 120 }} />
         <Mascot style={{ position: 'absolute', left: 30, bottom: -40, height: 340 }} />
         <div style={{ position: 'absolute', right: 24, top: 90, width: 170, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span className="chip chip-accent" style={{ alignSelf: 'flex-start' }}>
-            <Icon name="flame" size={16} />
+            <StreakFlame tier={flameTier(state.progress.streak, today)} size={20} />
             {ar.daysExcl(streak)}
           </span>
           <h1 className="d" style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.35 }}>{ar.doneTitle}</h1>
