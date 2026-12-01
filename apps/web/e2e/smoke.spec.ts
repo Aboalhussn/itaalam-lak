@@ -100,3 +100,24 @@ test('profile, settings, leaderboard not connected and erase with «امسح»',
   await erase.click();
   await expect(page.getByRole('link', { name: 'يلا نبدي · اختبار المستوى' })).toBeVisible();
 });
+
+test('import a word file into the notebook, with and without Arabic', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'عندي كود مجموعة أصدقائي' }).click();
+  await page.getByLabel('شسمك؟').fill('Test');
+  await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
+  await page.getByRole('link', { name: 'دفتري' }).click();
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'words.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('1. borrow\n2. serendipity\n3. commute, التنقل اليومي\nmeticulous\n'),
+  });
+  await expect(page.getByText('انضافت 4 كلمات لدفترك')).toBeVisible();
+  await page.getByRole('button', { name: 'كمّل' }).click();
+  await expect(page.getByText('serendipity')).toBeVisible();
+  await expect(page.getByText('يستعير')).toBeVisible(); // meaning filled from the app's dictionary
+  await page.getByRole('button', { name: /بدون ترجمة/ }).first().click();
+  await page.getByRole('textbox', { name: 'المعنى' }).fill('دقيق جداً');
+  await page.getByRole('button', { name: 'حفظ' }).click();
+  await expect(page.getByText('دقيق جداً')).toBeVisible();
+});

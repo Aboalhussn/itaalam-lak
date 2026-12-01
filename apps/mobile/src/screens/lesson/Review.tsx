@@ -66,7 +66,7 @@ export default function Review({ cardId, onNext, setFoot }: { cardId: string; on
         <View style={{ alignSelf: 'stretch', height: 1.5, backgroundColor: c.line, marginVertical: 6 }} />
         {shown ? (
           <>
-            <T d={!isG} en={isG} center w={700} size={26}>{view.ar}</T>
+            <T d={!isG} en={isG} center w={700} size={view.ar ? 26 : 16} muted={!view.ar}>{view.ar || ar.untranslated}</T>
             {!!view.exEn && <T en center size={16}>{view.exEn}</T>}
             {!!view.exAr && <T center size={14} muted>{view.exAr}</T>}
             {!!view.why && <T center size={13} muted>{view.why}</T>}

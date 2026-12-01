@@ -78,7 +78,7 @@ export default function Review({ cardId, onNext }: { cardId: string; onNext: () 
           <div style={{ width: '100%', height: 1.5, background: 'var(--line)', margin: '6px 0' }} />
           {shown ? (
             <>
-              <p className={isGrammar ? 'en' : 'd'} style={{ fontSize: 26, fontWeight: 700, textAlign: 'center' }}>{view.ar}</p>
+              <p className={isGrammar ? 'en' : 'd'} style={{ fontSize: view.ar ? 26 : 16, fontWeight: 700, textAlign: 'center', color: view.ar ? undefined : 'var(--muted)' }}>{view.ar || ar.untranslated}</p>
               {view.exEn && (
                 <p className="en" lang="en" style={{ fontSize: 16, lineHeight: 1.6, textAlign: 'center' }}>
                   {isGrammar ? view.exEn : <BoldWord text={view.exEn} word={view.en} />}
