@@ -113,11 +113,13 @@ test('import a word file into the notebook, with and without Arabic', async ({ p
     buffer: Buffer.from('1. borrow\n2. serendipity\n3. commute, التنقل اليومي\nmeticulous\n'),
   });
   await expect(page.getByText('انضافت 4 كلمات لدفترك')).toBeVisible();
+  await expect(page.getByText('2 لكينالها معنى من قاموس التطبيق')).toBeVisible();
   await page.getByRole('button', { name: 'كمّل' }).click();
   await expect(page.getByText('serendipity')).toBeVisible();
   await expect(page.getByText('يستعير')).toBeVisible(); // meaning filled from the app's dictionary
   await page.getByRole('button', { name: /بدون ترجمة/ }).first().click();
   await page.getByRole('textbox', { name: 'المعنى' }).fill('دقيق جداً');
   await page.getByRole('button', { name: 'حفظ' }).click();
-  await expect(page.getByText('دقيق جداً')).toBeVisible();
+  await expect(page.getByText('دقيق جداً', { exact: true })).toBeVisible();
+  await expect(page.getByText('دقيق جداً بالتفاصيل')).toBeVisible(); // meticulous: meaning from the C1 dictionary
 });
