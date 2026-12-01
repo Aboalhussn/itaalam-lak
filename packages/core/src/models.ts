@@ -204,6 +204,8 @@ export interface Progress {
   badges: Record<string, number>;
   lessonsCompleted: number;
   minutesTotal: number;
+  /** Best level-test score (0–100) per CEFR level on the stages path. */
+  checkpoints: Record<string, number>;
 }
 
 export interface SyncState {
@@ -284,6 +286,8 @@ export interface LessonSession {
   finishedAt: number | null;
   /** Live streak before this lesson finished (for the tier-up celebration). */
   streakBefore?: number;
+  /** Started from a node on the stages path (not the daily plan). */
+  pathNodeId?: string;
   /** The tier-up celebration was already shown. */
   celebrated?: boolean;
 }

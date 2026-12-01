@@ -139,3 +139,21 @@ test('import a word file into the notebook, with and without Arabic', async ({ p
   await expect(page.getByText('دقيق جداً', { exact: true })).toBeVisible();
   await expect(page.getByText('دقيق جداً بالتفاصيل')).toBeVisible(); // meticulous: meaning from the C1 dictionary
 });
+
+test('stages path: start a word set and take a level test', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'عندي كود مجموعة أصدقائي' }).click();
+  await page.getByLabel('شسمك؟').fill('Test');
+  await page.getByRole('button', { name: 'ثبّت وابدي' }).click();
+  await page.getByRole('link', { name: 'المراحل' }).click();
+  await expect(page.getByText('إنت هنا')).toBeVisible();
+  await page.locator('.path-node.current').click();
+  await page.getByRole('button', { name: 'ابدي', exact: true }).click();
+  await expect(page.getByText('كلمة جديدة')).toBeVisible();
+  // The A1 level test is open from the start (test out).
+  await page.goto('./#/path');
+  await page.getByRole('button', { name: /اختبار المستوى.*A1/ }).click();
+  await page.getByRole('button', { name: 'ابدي الاختبار' }).click();
+  await page.getByRole('button', { name: 'ابدي الاختبار' }).click();
+  await expect(page.getByText('1 / 12')).toBeVisible();
+});

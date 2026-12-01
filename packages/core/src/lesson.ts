@@ -92,7 +92,7 @@ export function buildDailyLesson(state: AppState, catalog: Catalog, date: string
   return { date, minutes, steps };
 }
 
-function buildQuiz(
+export function buildQuiz(
   state: AppState,
   catalog: Catalog,
   newWords: Word[],

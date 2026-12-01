@@ -54,6 +54,7 @@ export function createInitialState(now: number, deviceId: string = uuid()): AppS
       badges: {},
       lessonsCompleted: 0,
       minutesTotal: 0,
+      checkpoints: {},
     },
     session: null,
     sync: { pushed: {}, lastSyncAt: null },

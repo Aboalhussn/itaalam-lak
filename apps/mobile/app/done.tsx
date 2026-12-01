@@ -27,7 +27,8 @@ export default function Done() {
   const newTier = s.celebrated ? null : tierUp(s.streakBefore ?? streak, streak);
   return (
     <Screen pad={180} foot={<>
-      {story && <Btn title={ar.readStory} kind="accent" icon="book" onPress={() => router.push(`/story/${story.id}`)} />}
+      {s.pathNodeId && <Btn title={ar.backToPath} icon="path" onPress={() => router.replace('/path')} />}
+      {story && !s.pathNodeId && <Btn title={ar.readStory} kind="accent" icon="book" onPress={() => router.push(`/story/${story.id}`)} />}
       <Btn title={ar.backHome} kind="ghost" onPress={() => router.replace('/home')} />
     </>}>
       {newTier !== null && (

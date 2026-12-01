@@ -59,7 +59,13 @@ export default function Done() {
         ))}
       </div>
       <Foot>
-        {story && (
+        {s.pathNodeId && (
+          <Link className="btn btn-primary" to="/path">
+            <Icon name="path" />
+            {ar.backToPath}
+          </Link>
+        )}
+        {story && !s.pathNodeId && (
           <Link className="btn btn-accent" to={`/stories/${story.id}`}>
             <Icon name="book" />
             {ar.readStory}

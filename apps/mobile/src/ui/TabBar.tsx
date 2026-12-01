@@ -6,8 +6,9 @@ import { useColors } from '../lib/theme';
 import { Icon, type IconName } from './Icon';
 import { T } from './kit';
 
-const TABS: { href: '/home' | '/stories' | '/notebook' | '/leaderboard' | '/profile'; key: keyof typeof ar.nav; icon: IconName }[] = [
+const TABS: { href: '/home' | '/path' | '/stories' | '/notebook' | '/leaderboard' | '/profile'; key: keyof typeof ar.nav; icon: IconName }[] = [
   { href: '/home', key: 'home', icon: 'home' },
+  { href: '/path', key: 'path', icon: 'path' },
   { href: '/stories', key: 'stories', icon: 'book' },
   { href: '/notebook', key: 'notebook', icon: 'notebook' },
   { href: '/leaderboard', key: 'leaderboard', icon: 'trophy' },
@@ -23,7 +24,7 @@ export function TabBar() {
     <View
       accessibilityRole="tablist"
       accessibilityLabel={ar.navLabel}
-      style={{ position: 'absolute', left: 16, right: 16, bottom: 16 + insets.bottom * 0.5, height: 72, borderRadius: 35, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: c.card, borderWidth: 1.5, borderColor: c.line, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}
+      style={{ position: 'absolute', left: 12, right: 12, bottom: 16 + insets.bottom * 0.5, height: 72, borderRadius: 35, paddingHorizontal: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: c.card, borderWidth: 1.5, borderColor: c.line, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}
     >
       {TABS.map((t) => {
         const on = path.startsWith(t.href);
@@ -34,7 +35,7 @@ export function TabBar() {
             accessibilityState={{ selected: on }}
             accessibilityLabel={ar.nav[t.key]}
             onPress={() => !on && router.replace(t.href)}
-            style={({ pressed }) => ({ width: 64, minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed && !on ? 0.6 : 1 })}
+            style={({ pressed }) => ({ flex: 1, minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed && !on ? 0.6 : 1 })}
           >
             {/* No background block on the active tab: colour, weight and a small dot mark it. */}
             <View style={{ height: 30, alignItems: 'center', justifyContent: 'center' }}>

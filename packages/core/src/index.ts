@@ -18,3 +18,4 @@ export * from './leaderboard';
 export * from './account';
 export * from './presence';
 export * from './importWords';
+export * from './path';
