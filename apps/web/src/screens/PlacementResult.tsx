@@ -23,12 +23,12 @@ export default function PlacementResult() {
       </div>
       <div className="body" style={{ paddingTop: 24 }}>
         {editing && <p className="d" style={{ fontSize: 14, fontWeight: 600, textAlign: 'center' }}>{ar.pickLevel}</p>}
-        <div style={{ display: 'flex', flexDirection: 'row-reverse', gap: 8 }} role={editing ? 'radiogroup' : undefined}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, direction: 'ltr' }} role={editing ? 'radiogroup' : undefined}>
           {LEVELS.map((l) => {
             const on = l === level;
             const style = {
-              flex: 1,
               borderRadius: 18,
+              direction: 'rtl' as const,
               padding: '12px 6px',
               textAlign: 'center' as const,
               background: on ? 'var(--accent)' : 'var(--card)',

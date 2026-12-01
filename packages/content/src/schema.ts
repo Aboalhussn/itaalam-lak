@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const level = z.enum(['A1', 'A2', 'B1']);
+export const level = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 export const topic = z.enum(['daily', 'work', 'tech', 'conversation']);
 export const pos = z.enum(['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'conjunction', 'determiner', 'phrase', 'number', 'interjection']);
 
@@ -13,7 +13,7 @@ const english = z
 const ipa = z.string().regex(/^\/[^/]+\/$/, 'IPA must be wrapped in slashes');
 
 export const wordSchema = z.object({
-  id: z.string().regex(/^(a1|a2|b1)-\d{3}$/),
+  id: z.string().regex(/^(a1|a2|b1|b2|c1|c2)-\d{3}$/),
   en: english,
   ipa,
   pos,
@@ -26,7 +26,7 @@ export const wordSchema = z.object({
 });
 
 export const sentenceSchema = z.object({
-  id: z.string().regex(/^s-(a1|a2|b1)-\d{3}$/),
+  id: z.string().regex(/^s-(a1|a2|b1|b2|c1|c2)-\d{3}$/),
   en: english,
   ar: arabic,
   level,
@@ -35,7 +35,7 @@ export const sentenceSchema = z.object({
 });
 
 export const grammarSchema = z.object({
-  id: z.string().regex(/^g-(a1|a2|b1)-\d{2}$/),
+  id: z.string().regex(/^g-(a1|a2|b1|b2|c1|c2)-\d{2}$/),
   level,
   order: z.number().int().positive(),
   title: english,
@@ -71,7 +71,7 @@ export const storySchema = z.object({
 });
 
 export const placementSchema = z.object({
-  id: z.string().regex(/^p-(a1|a2|b1)-\d{2}$/),
+  id: z.string().regex(/^p-(a1|a2|b1|b2|c1|c2)-\d{2}$/),
   level,
   skill: z.enum(['vocab', 'grammar', 'reading']),
   instructionAr: arabic,

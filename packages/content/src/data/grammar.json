@@ -646,5 +646,604 @@
     "why": "coffee ما تنحسب، فنستخدم much."
    }
   ]
+ },
+ {
+  "id": "g-b2-01",
+  "level": "B2",
+  "order": 1,
+  "title": "Third conditional",
+  "explainAr": "نستخدمه للحچي عن ماضي ما صار وشنو چان راح يصير: If + had + التصريف الثالث، would have + التصريف الثالث.",
+  "explainEn": "Use it for imagined past situations and their results: if + past perfect, would have + past participle.",
+  "table": [
+   {
+    "subject": "If clause",
+    "form": "If I [had known]"
+   },
+   {
+    "subject": "Result",
+    "form": "I [would have] come"
+   },
+   {
+    "subject": "Negative",
+    "form": "If she [hadn't] missed the bus"
+   }
+  ],
+  "examples": [
+   {
+    "en": "If I *had studied*, I *would have passed*.",
+    "ar": "لو چنت دارس، چان نجحت."
+   },
+   {
+    "en": "We *wouldn't have been* late if we *had left* earlier.",
+    "ar": "ما چان تأخرنا لو طلعنا وكت."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "If he ___ the email, he would have replied.",
+    "options": [
+     "saw",
+     "had seen",
+     "has seen"
+    ],
+    "answer": "had seen",
+    "ar": "لو شاف الإيميل چان رد.",
+    "why": "جملة if بالشرط الثالث تاخذ had + التصريف الثالث."
+   },
+   {
+    "prompt": "She would have won if she ___ harder.",
+    "options": [
+     "had trained",
+     "trained",
+     "would train"
+    ],
+    "answer": "had trained",
+    "ar": "چان فازت لو تدربت أكثر.",
+    "why": "بعد if نستخدم had + التصريف الثالث، مو would."
+   },
+   {
+    "prompt": "If we had known, we ___ you.",
+    "options": [
+     "would help",
+     "would have helped",
+     "had helped"
+    ],
+    "answer": "would have helped",
+    "ar": "لو چنا ندري چان ساعدناك.",
+    "why": "النتيجة: would have + التصريف الثالث."
+   }
+  ]
+ },
+ {
+  "id": "g-b2-02",
+  "level": "B2",
+  "order": 2,
+  "title": "Reported speech",
+  "explainAr": "لما ننقل حچي واحد، الزمن يرجع خطوة للماضي: is → was، will → would، can → could.",
+  "explainEn": "When reporting what someone said, tenses usually move one step back: is → was, will → would, can → could.",
+  "table": [
+   {
+    "subject": "\"I am tired.\"",
+    "form": "He said he [was] tired."
+   },
+   {
+    "subject": "\"I will call.\"",
+    "form": "She said she [would] call."
+   },
+   {
+    "subject": "\"I can swim.\"",
+    "form": "He said he [could] swim."
+   }
+  ],
+  "examples": [
+   {
+    "en": "She said she *was* busy.",
+    "ar": "گالت إنها مشغولة."
+   },
+   {
+    "en": "He told me he *would* help.",
+    "ar": "گالي راح يساعد."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "\"I live in Basra.\" → He said he ___ in Basra.",
+    "options": [
+     "lives",
+     "lived",
+     "has lived"
+    ],
+    "answer": "lived",
+    "ar": "گال إنه ساكن بالبصرة.",
+    "why": "present simple يصير past simple بالحچي المنقول."
+   },
+   {
+    "prompt": "\"We will finish today.\" → They said they ___ finish that day.",
+    "options": [
+     "will",
+     "would",
+     "can"
+    ],
+    "answer": "would",
+    "ar": "گالوا راح يخلصون ذاك اليوم.",
+    "why": "will تصير would."
+   },
+   {
+    "prompt": "\"I can drive.\" → She said she ___ drive.",
+    "options": [
+     "could",
+     "can",
+     "may"
+    ],
+    "answer": "could",
+    "ar": "گالت تعرف تسوق.",
+    "why": "can تصير could."
+   }
+  ]
+ },
+ {
+  "id": "g-b2-03",
+  "level": "B2",
+  "order": 3,
+  "title": "Passive with modals",
+  "explainAr": "المبني للمجهول ويا أفعال مثل must و should و can: modal + be + التصريف الثالث.",
+  "explainEn": "Passive with modal verbs: modal + be + past participle (must be done, can be used).",
+  "table": [
+   {
+    "subject": "Present",
+    "form": "It [must be] done today."
+   },
+   {
+    "subject": "Possibility",
+    "form": "It [can be] used offline."
+   },
+   {
+    "subject": "Past",
+    "form": "It [should have been] checked."
+   }
+  ],
+  "examples": [
+   {
+    "en": "The form *must be signed* by a manager.",
+    "ar": "الاستمارة لازم تنوقّع من مدير."
+   },
+   {
+    "en": "The app *can be used* without internet.",
+    "ar": "التطبيق ينستخدم بدون نت."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "The report ___ by Friday.",
+    "options": [
+     "must finish",
+     "must be finished",
+     "must finished"
+    ],
+    "answer": "must be finished",
+    "ar": "التقرير لازم يخلص قبل الجمعة.",
+    "why": "التقرير ما يخلّص نفسه، فنستخدم must be + التصريف الثالث."
+   },
+   {
+    "prompt": "These files ___ deleted.",
+    "options": [
+     "should not be",
+     "should not",
+     "not should be"
+    ],
+    "answer": "should not be",
+    "ar": "هالملفات ما المفروض تنمسح.",
+    "why": "النفي: should not be + التصريف الثالث."
+   },
+   {
+    "prompt": "The problem ___ fixed earlier.",
+    "options": [
+     "should have been",
+     "should be",
+     "should had been"
+    ],
+    "answer": "should have been",
+    "ar": "المشكلة چان المفروض تتصلح من قبل.",
+    "why": "للماضي: should have been + التصريف الثالث."
+   }
+  ]
+ },
+ {
+  "id": "g-c1-01",
+  "level": "C1",
+  "order": 1,
+  "title": "Inversion for emphasis",
+  "explainAr": "بالأسلوب الرسمي، بعد كلمات نفي مثل never و rarely و not only، نقلب الفعل المساعد قبل الفاعل.",
+  "explainEn": "After negative adverbials such as never, rarely, not only and under no circumstances, the auxiliary comes before the subject.",
+  "table": [
+   {
+    "subject": "Never",
+    "form": "Never [have I] seen…"
+   },
+   {
+    "subject": "Not only",
+    "form": "Not only [did she] win…"
+   },
+   {
+    "subject": "Under no circumstances",
+    "form": "Under no circumstances [should you]…"
+   }
+  ],
+  "examples": [
+   {
+    "en": "*Never have I seen* such a mess.",
+    "ar": "عمري ما شفت هيچ فوضى."
+   },
+   {
+    "en": "*Not only did he* apologize, but he also paid.",
+    "ar": "مو بس اعتذر، دفع هم."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "Rarely ___ such a good offer.",
+    "options": [
+     "we see",
+     "do we see",
+     "we do see"
+    ],
+    "answer": "do we see",
+    "ar": "نادراً نشوف عرض هلگد زين.",
+    "why": "بعد Rarely نقلب: do + الفاعل."
+   },
+   {
+    "prompt": "Not only ___ late, but she also forgot the keys.",
+    "options": [
+     "she was",
+     "was she",
+     "she is"
+    ],
+    "answer": "was she",
+    "ar": "مو بس تأخرت، نست المفاتيح هم.",
+    "why": "بعد Not only الفعل المساعد يجي قبل الفاعل."
+   },
+   {
+    "prompt": "Under no circumstances ___ open this door.",
+    "options": [
+     "you should",
+     "should you",
+     "you must"
+    ],
+    "answer": "should you",
+    "ar": "بأي ظرف لا تفتح هالباب.",
+    "why": "Under no circumstances + should + الفاعل."
+   }
+  ]
+ },
+ {
+  "id": "g-c1-02",
+  "level": "C1",
+  "order": 2,
+  "title": "Mixed conditionals",
+  "explainAr": "نخلط زمن الشرط ويا زمن النتيجة: شرط بالماضي ونتيجة هسه، أو حالة دائمة وتأثيرها على الماضي.",
+  "explainEn": "Mix a past condition with a present result (or a present fact with a past result).",
+  "table": [
+   {
+    "subject": "Past → present",
+    "form": "If I [had taken] the job, I [would be] rich now."
+   },
+   {
+    "subject": "Present → past",
+    "form": "If I [were] braver, I [would have] spoken."
+   }
+  ],
+  "examples": [
+   {
+    "en": "If I *had studied* medicine, I *would be* a doctor now.",
+    "ar": "لو درست طب چان هسه طبيب."
+   },
+   {
+    "en": "If he *weren't* so shy, he *would have asked* her.",
+    "ar": "لو مو خجول هلگد چان سألها."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "If I had saved more, I ___ a car now.",
+    "options": [
+     "would have",
+     "would have had",
+     "had"
+    ],
+    "answer": "would have",
+    "ar": "لو جمعت فلوس أكثر چان عندي سيارة هسه.",
+    "why": "الشرط ماضي بس النتيجة هسه: would + الفعل."
+   },
+   {
+    "prompt": "If she ___ more organized, she would have finished on time.",
+    "options": [
+     "were",
+     "had",
+     "is"
+    ],
+    "answer": "were",
+    "ar": "لو چانت منظمة أكثر چان خلصت على الوكت.",
+    "why": "صفة دائمة: if + were، والنتيجة بالماضي."
+   },
+   {
+    "prompt": "If we hadn't missed the flight, we ___ in Istanbul now.",
+    "options": [
+     "would be",
+     "would have been",
+     "will be"
+    ],
+    "answer": "would be",
+    "ar": "لو ما فاتتنا الطيارة چنا هسه بإسطنبول.",
+    "why": "النتيجة هسه: would be."
+   }
+  ]
+ },
+ {
+  "id": "g-c1-03",
+  "level": "C1",
+  "order": 3,
+  "title": "Cleft sentences",
+  "explainAr": "نستخدم It is … that أو What … is حتى نركّز على جزء من الجملة.",
+  "explainEn": "Use it-clefts (It was … that) and wh-clefts (What I need is …) to focus on one part of the sentence.",
+  "table": [
+   {
+    "subject": "It-cleft",
+    "form": "[It was] Ali [who] called."
+   },
+   {
+    "subject": "Wh-cleft",
+    "form": "[What] I need [is] time."
+   },
+   {
+    "subject": "All",
+    "form": "[All] we want [is] peace."
+   }
+  ],
+  "examples": [
+   {
+    "en": "*It was* the price *that* surprised me.",
+    "ar": "السعر هو اللي فاجأني."
+   },
+   {
+    "en": "*What* we need *is* a better plan.",
+    "ar": "اللي نحتاجه هو خطة أحسن."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "___ I really want is a holiday.",
+    "options": [
+     "What",
+     "That",
+     "Which"
+    ],
+    "answer": "What",
+    "ar": "اللي أريده فعلاً هو عطلة.",
+    "why": "wh-cleft يبدي بـ What."
+   },
+   {
+    "prompt": "It was my brother ___ broke the window.",
+    "options": [
+     "who",
+     "which",
+     "what"
+    ],
+    "answer": "who",
+    "ar": "أخوي هو اللي كسر الشباچ.",
+    "why": "ويا الأشخاص نستخدم who بعد It was."
+   },
+   {
+    "prompt": "It is the noise ___ I cannot stand.",
+    "options": [
+     "that",
+     "what",
+     "who"
+    ],
+    "answer": "that",
+    "ar": "الضجة هي اللي ما أتحملها.",
+    "why": "ويا الأشياء نستخدم that."
+   }
+  ]
+ },
+ {
+  "id": "g-c2-01",
+  "level": "C2",
+  "order": 1,
+  "title": "Subjunctive in formal English",
+  "explainAr": "بالأسلوب الرسمي بعد insist و recommend و it is essential، الفعل يجي بأصله لكل الفاعلين.",
+  "explainEn": "After verbs like insist, recommend and suggest, and after \"it is essential that\", formal English uses the base form for all subjects.",
+  "table": [
+   {
+    "subject": "Verb + that",
+    "form": "They insisted that he [leave]."
+   },
+   {
+    "subject": "It is + adjective",
+    "form": "It is vital that she [be] informed."
+   },
+   {
+    "subject": "Negative",
+    "form": "We recommend that it [not be] used."
+   }
+  ],
+  "examples": [
+   {
+    "en": "The doctor recommended that he *rest* for a week.",
+    "ar": "الطبيب نصح إنه يرتاح أسبوع."
+   },
+   {
+    "en": "It is essential that every member *be* present.",
+    "ar": "ضروري كل عضو يكون حاضر."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "The board insisted that the CEO ___.",
+    "options": [
+     "resigns",
+     "resign",
+     "resigned"
+    ],
+    "answer": "resign",
+    "ar": "المجلس أصر إن المدير التنفيذي يستقيل.",
+    "why": "بعد insist that الفعل بأصله بدون s."
+   },
+   {
+    "prompt": "It is crucial that the data ___ checked.",
+    "options": [
+     "be",
+     "is",
+     "will be"
+    ],
+    "answer": "be",
+    "ar": "ضروري البيانات تنفحص.",
+    "why": "بعد It is crucial that نستخدم be."
+   },
+   {
+    "prompt": "We suggest that he ___ the contract yet.",
+    "options": [
+     "not sign",
+     "doesn't sign",
+     "not signs"
+    ],
+    "answer": "not sign",
+    "ar": "نقترح ما يوقّع العقد بعد.",
+    "why": "النفي بالأسلوب هذا: not + الفعل بأصله."
+   }
+  ]
+ },
+ {
+  "id": "g-c2-02",
+  "level": "C2",
+  "order": 2,
+  "title": "Advanced inversion: conditionals",
+  "explainAr": "بالأسلوب الأدبي والرسمي نشيل if ونقلب: Had I known / Were she to / Should you need.",
+  "explainEn": "In formal English, if can be dropped by inverting: Had I known…, Were she to…, Should you need…",
+  "table": [
+   {
+    "subject": "Third conditional",
+    "form": "[Had I] known, I would have helped."
+   },
+   {
+    "subject": "Unreal future",
+    "form": "[Were he to] resign, …"
+   },
+   {
+    "subject": "Polite possibility",
+    "form": "[Should you] need help, call me."
+   }
+  ],
+  "examples": [
+   {
+    "en": "*Had we* left earlier, we would have caught the train.",
+    "ar": "لو طلعنا وكت چان لحگنا القطار."
+   },
+   {
+    "en": "*Should you* have any questions, please contact us.",
+    "ar": "إذا عندك أي سؤال، رجاءً تواصل ويانا."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "___ I known about the strike, I would have stayed home.",
+    "options": [
+     "Had",
+     "If",
+     "Were"
+    ],
+    "answer": "Had",
+    "ar": "لو دريت بالإضراب چان بقيت بالبيت.",
+    "why": "تعني نفس If I had known، بس بأسلوب رسمي."
+   },
+   {
+    "prompt": "___ you require assistance, our staff are available.",
+    "options": [
+     "Should",
+     "Would",
+     "Had"
+    ],
+    "answer": "Should",
+    "ar": "إذا تحتاج مساعدة، موظفينا موجودين.",
+    "why": "Should you = If you (أسلوب مهذب رسمي)."
+   },
+   {
+    "prompt": "Were the company ___ its prices, sales would fall.",
+    "options": [
+     "raise",
+     "to raise",
+     "raising"
+    ],
+    "answer": "to raise",
+    "ar": "لو الشركة ترفع أسعارها، المبيعات راح تنزل.",
+    "why": "Were + الفاعل + to + الفعل."
+   }
+  ]
+ },
+ {
+  "id": "g-c2-03",
+  "level": "C2",
+  "order": 3,
+  "title": "Concession: however much, adjective + as",
+  "explainAr": "للتعبير عن «مهما» بأسلوب متقدم: however + صفة، أو صفة + as/though + فاعل + فعل.",
+  "explainEn": "Advanced concession: however + adjective/adverb, or adjective + as/though + subject + verb.",
+  "table": [
+   {
+    "subject": "however",
+    "form": "[However hard] I try, …"
+   },
+   {
+    "subject": "adjective + as",
+    "form": "[Strange as] it may seem, …"
+   },
+   {
+    "subject": "much as",
+    "form": "[Much as] I like him, …"
+   }
+  ],
+  "examples": [
+   {
+    "en": "*However tired* you are, finish the report.",
+    "ar": "مهما چنت تعبان، خلّص التقرير."
+   },
+   {
+    "en": "*Surprising as* it may seem, he declined.",
+    "ar": "رغم إنها تبين غريبة، رفض."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "___ hard she tried, she couldn't open the jar.",
+    "options": [
+     "However",
+     "Whatever",
+     "Although"
+    ],
+    "answer": "However",
+    "ar": "مهما حاولت، ما گدرت تفتح القوطية.",
+    "why": "however + صفة/ظرف = مهما."
+   },
+   {
+    "prompt": "___ as it may sound, the plan worked.",
+    "options": [
+     "Strange",
+     "Strangely",
+     "Stranger"
+    ],
+    "answer": "Strange",
+    "ar": "رغم إنها تبين غريبة، الخطة نجحت.",
+    "why": "صفة + as + it may seem/sound."
+   },
+   {
+    "prompt": "Much ___ I admire him, I disagree with his decision.",
+    "options": [
+     "as",
+     "though",
+     "like"
+    ],
+    "answer": "as",
+    "ar": "رغم إني معجب بيه، ما أتفق ويا قراره.",
+    "why": "Much as = رغم إن (للإعجاب أو الحب)."
+   }
+  ]
  }
 ]

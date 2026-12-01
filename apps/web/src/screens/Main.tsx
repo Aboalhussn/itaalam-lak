@@ -19,7 +19,7 @@ export default function Main() {
             {ar.appName}
           </h1>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--onHeroMuted)' }}>
-            إنكليزي كل صباح، 15 دقيقة بس، من <En>A1</En> لحد <En>B1</En>
+            إنكليزي كل صباح، 15 دقيقة بس، من <En>A1</En> لحد <En>C2</En>
           </p>
         </div>
       </div>
@@ -39,8 +39,8 @@ export default function Main() {
         <Link className="btn btn-primary" to="/placement">
           {ar.startPlacement}
         </Link>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 4, flexWrap: 'wrap' }}>
-          <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center', gap: 4 }}>
+          <Link to="/join?from=main" className="d link-btn" style={{ fontSize: 13, padding: '6px 4px', whiteSpace: 'nowrap' }}>
             {ar.haveGroupCode}
           </Link>
           {session ? (
@@ -48,7 +48,7 @@ export default function Main() {
               {ar.signedInAs} <En>{session.email}</En>
             </span>
           ) : (
-            <Link to="/auth" className="d link-btn" style={{ fontSize: 14, padding: '6px 8px' }}>
+            <Link to="/auth" className="d link-btn" style={{ fontSize: 13, padding: '6px 4px', whiteSpace: 'nowrap' }}>
               {ar.haveAccount}
             </Link>
           )}

@@ -57,7 +57,8 @@ export function validateCatalog(c: Catalog, opts: { requireFull?: boolean } = {}
   }
   for (const s of c.stories) {
     const words = wordCount(s.paragraphs.join(' '));
-    const [min, max] = s.level === 'A1' ? [120, 300] : s.level === 'A2' ? [250, 500] : [400, 800];
+    const RANGE = { A1: [120, 300], A2: [250, 500], B1: [400, 800], B2: [500, 1000], C1: [600, 1200], C2: [700, 1400] } as const;
+    const [min, max] = RANGE[s.level];
     if (words < min || words > max) errors.push(`story ${s.id} has ${words} words, expected ${min}-${max} for ${s.level}`);
     const text = s.paragraphs.join(' ').toLowerCase();
     for (const g of s.glossary) if (!text.includes(g.en.toLowerCase())) errors.push(`story ${s.id} glossary "${g.en}" not in text`);
@@ -70,7 +71,7 @@ export function validateCatalog(c: Catalog, opts: { requireFull?: boolean } = {}
     if (wordCount(b.paragraphs.join(' ')) < wordCount(a.paragraphs.join(' ')) - 20)
       errors.push(`story ${b.id} should not be much shorter than ${a.id}`);
   }
-  for (const level of ['A1', 'A2', 'B1'] as const) {
+  for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const) {
     const n = c.placement.filter((p) => p.level === level).length;
     if (n !== 15) errors.push(`placement needs 15 ${level} items, has ${n}`);
   }

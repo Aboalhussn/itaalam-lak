@@ -17,12 +17,12 @@ export default function Main() {
       foot={
         <>
           <Btn title={ar.startPlacement} onPress={() => router.push('/placement')} />
-          <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <LinkBtn title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' }}>
+            <LinkBtn size={13} title={ar.haveGroupCode} onPress={() => router.push({ pathname: '/join', params: { from: 'main' } })} />
             {session ? (
               <T size={13} muted center style={{ paddingVertical: 12 }}>{`${ar.signedInAs} \u2066${session.email}\u2069`}</T>
             ) : (
-              <LinkBtn title={ar.haveAccount} onPress={() => router.push('/auth')} />
+              <LinkBtn size={13} title={ar.haveAccount} onPress={() => router.push('/auth')} />
             )}
           </View>
         </>
@@ -38,7 +38,7 @@ export default function Main() {
           </Chip>
           <T d w={800} size={40} color={c.onHero} style={{ lineHeight: 50 }}>{ar.appName}</T>
           <T size={16} color={c.onHeroMuted} style={{ lineHeight: 27 }}>
-            إنكليزي كل صباح، 15 دقيقة بس، من <E>A1</E> لحد <E>B1</E>
+            إنكليزي كل صباح، 15 دقيقة بس، من <E>A1</E> لحد <E>C2</E>
           </T>
         </View>
       </View>

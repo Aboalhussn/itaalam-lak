@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import ar from '@itaalam/i18n';
-import { storiesDone, storyUnlocked, storyWordCount, type Story } from '@itaalam/core';
+import { LEVELS, storiesDone, type Level, storyUnlocked, storyWordCount, type Story } from '@itaalam/core';
 import { useApp } from '../../src/lib/store';
 import { useColors } from '../../src/lib/theme';
 import { Header, IconBtn, Input, Progress, Screen, T, Toggle } from '../../src/ui/kit';
 import { Icon } from '../../src/ui/Icon';
 
-type Filter = 'all' | 'A1' | 'A2' | 'B1' | 'done';
+type Filter = 'all' | Level | 'done';
 
 export default function Stories() {
   const { state, catalog } = useApp();
@@ -21,7 +21,9 @@ export default function Stories() {
     .sort((a, b) => a.order - b.order)
     .filter((s) => (filter === 'all' ? true : filter === 'done' ? state.progress.stories[s.id]?.done : s.level === filter))
     .filter((s) => !q.trim() || s.title.toLowerCase().includes(q.trim().toLowerCase()));
-  const filters: [Filter, string][] = [['all', ar.filterAll], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['done', ar.filterDone]];
+  // Only levels that have stories get a filter chip.
+  const levels = LEVELS.filter((l) => catalog.stories.some((s) => s.level === l));
+  const filters: [Filter, string][] = [['all', ar.filterAll], ...levels.map((l) => [l, l] as [Filter, string]), ['done', ar.filterDone]];
   return (
     <Screen pad={110}>
       <Header title={ar.stories} right={<IconBtn icon={searching ? 'close' : 'search'} label={ar.search} onPress={() => { setSearching(!searching); setQ(''); }} />} />
@@ -30,7 +32,7 @@ export default function Stories() {
         <View style={{ backgroundColor: c.hero, borderRadius: 22, paddingVertical: 16, paddingHorizontal: 18, gap: 10 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <T d w={700} color={c.onHero}>{ar.readXofY(read, 24)}</T>
-            <T en w={700} color={c.accent}>A1 → B1</T>
+            <T en w={700} color={c.accent}>A1 → C2</T>
           </View>
           <View style={{ flexDirection: 'row' }}><Progress value={read / 24} height={8} track={c.heroTrack} /></View>
           <T size={12} color={c.onHeroMuted}>{ar.storiesHint}</T>

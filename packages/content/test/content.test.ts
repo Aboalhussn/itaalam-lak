@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDailyLesson, buildWeeklyTest, createInitialState, ensureSession, LEVELS } from '@itaalam/core';
+import { answerPlacement, buildDailyLesson, buildWeeklyTest, createInitialState, ensureSession, LEVELS, makeRng, nextPlacementItem, placementResult, startPlacement } from '@itaalam/core';
 import { catalog } from '../src';
 import { validateCatalog } from '../src/validate';
 
@@ -14,7 +14,7 @@ describe('content', () => {
     expect(catalog.words.filter((w) => w.level !== 'B1').length).toBeGreaterThanOrEqual(300);
     expect(catalog.sentences.length).toBeGreaterThanOrEqual(120);
     expect(catalog.grammar.length).toBeGreaterThanOrEqual(8);
-    expect(catalog.placement).toHaveLength(45);
+    expect(catalog.placement).toHaveLength(90);
   });
   it('builds full lessons for every level and length', () => {
     for (const level of LEVELS) {
@@ -44,5 +44,20 @@ describe('content', () => {
     expect(qs.filter((q) => q.type === 'grammar')).toHaveLength(5);
     expect(qs.filter((q) => q.type === 'listening')).toHaveLength(4);
     expect(qs.filter((q) => q.type === 'reading')).toHaveLength(3);
+  });
+
+  it('placement reaches every level from A1 to C2', () => {
+    const run = (knows: (l: string) => boolean) => {
+      let st = startPlacement();
+      const rng = makeRng(1);
+      for (let item = nextPlacementItem(catalog.placement, st, rng); item; item = nextPlacementItem(catalog.placement, st, rng)) {
+        st = answerPlacement(st, item, knows(item.level));
+      }
+      return placementResult(st).level;
+    };
+    expect(run(() => true)).toBe('C2');
+    expect(run(() => false)).toBe('A1');
+    expect(run((l) => LEVELS.indexOf(l as never) <= LEVELS.indexOf('B2'))).toBe('B2');
+    for (const l of LEVELS) expect(catalog.words.some((w) => w.level === l)).toBe(true);
   });
 });

@@ -124,12 +124,12 @@ export function Btn({ title, onPress, kind = 'primary', disabled, icon, style }:
   );
 }
 
-export function LinkBtn({ title, onPress, icon }: { title: string; onPress: () => void; icon?: IconName }) {
+export function LinkBtn({ title, onPress, icon, size = 14 }: { title: string; onPress: () => void; icon?: IconName; size?: number }) {
   const c = useColors();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={{ alignSelf: 'center', minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, padding: 8 }}>
       {icon && <Icon name={icon} color={c.link} size={18} />}
-      <T d w={600} size={14} color={c.link}>{title}</T>
+      <T d w={600} size={size} color={c.link}>{title}</T>
     </Pressable>
   );
 }

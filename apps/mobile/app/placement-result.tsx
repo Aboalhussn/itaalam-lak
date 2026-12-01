@@ -24,12 +24,12 @@ export default function PlacementResult() {
       </View>
       <View style={{ paddingTop: 24, paddingHorizontal: 20, gap: 16 }}>
         {editing && <T d w={600} size={14} center>{ar.pickLevel}</T>}
-        <View style={{ flexDirection: 'row-reverse', gap: 8 }}>
+        <View style={{ direction: 'ltr', flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {LEVELS.map((l) => {
             const on = l === level;
             return (
               <Pressable key={l} disabled={!editing} accessibilityRole={editing ? 'button' : undefined} accessibilityState={{ selected: on }} onPress={() => update((s) => updateProfile(s, { level: l }))}
-                style={{ flex: 1, borderRadius: 18, paddingVertical: 12, alignItems: 'center', backgroundColor: on ? c.accent : c.card, borderWidth: 1.5, borderColor: on ? c.accent : c.line }}>
+                style={{ width: '31.5%', flexGrow: 1, borderRadius: 18, paddingVertical: 12, alignItems: 'center', backgroundColor: on ? c.accent : c.card, borderWidth: 1.5, borderColor: on ? c.accent : c.line }}>
                 <T en w={800} size={20} center color={on ? c.onAccent : c.muted}>{l}</T>
                 <T size={12} center color={on ? c.onAccent : c.muted}>{ar.levelNames[l]}</T>
               </Pressable>

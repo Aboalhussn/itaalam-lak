@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ar from '@itaalam/i18n';
-import { storiesDone, storyUnlocked, storyWordCount, type Story } from '@itaalam/core';
+import { LEVELS, storiesDone, type Level, storyUnlocked, storyWordCount, type Story } from '@itaalam/core';
 import { useApp } from '../../lib/store';
 import { En, Header, TabBar } from '../../components/ui';
 import { Icon } from '../../components/Icon';
 
-type Filter = 'all' | 'A1' | 'A2' | 'B1' | 'done';
+type Filter = 'all' | Level | 'done';
 const TOTAL = 24;
 
 export default function Stories() {
@@ -19,7 +19,9 @@ export default function Stories() {
     .sort((a, b) => a.order - b.order)
     .filter((s) => (filter === 'all' ? true : filter === 'done' ? state.progress.stories[s.id]?.done : s.level === filter))
     .filter((s) => !q.trim() || s.title.toLowerCase().includes(q.trim().toLowerCase()));
-  const filters: [Filter, string][] = [['all', ar.filterAll], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['done', ar.filterDone]];
+  // Only levels that have stories get a filter chip.
+  const levels = LEVELS.filter((l) => catalog.stories.some((s) => s.level === l));
+  const filters: [Filter, string][] = [['all', ar.filterAll], ...levels.map((l) => [l, l] as [Filter, string]), ['done', ar.filterDone]];
 
   return (
     <div className="screen has-tabs">
@@ -38,7 +40,7 @@ export default function Stories() {
         <div className="hero" style={{ borderRadius: 22, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <p className="d" style={{ fontSize: 15, fontWeight: 700 }}>{ar.readXofY(read, TOTAL)}</p>
-            <En style={{ color: 'var(--accent)', fontWeight: 700 }}>A1 → B1</En>
+            <En style={{ color: 'var(--accent)', fontWeight: 700 }}>A1 → C2</En>
           </div>
           <div style={{ height: 8, borderRadius: 4, background: 'var(--heroTrack)' }}>
             <div style={{ width: `${(read / TOTAL) * 100}%`, height: '100%', borderRadius: 4, background: 'var(--accent)' }} />

@@ -628,5 +628,635 @@
    "Cancelled"
   ],
   "answer": 1
+ },
+ {
+  "id": "p-b2-01",
+  "level": "B2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "If I had left earlier, I ___ the train.",
+  "options": [
+   "would catch",
+   "would have caught",
+   "had caught",
+   "will catch"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-02",
+  "level": "B2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "The new bridge ___ by the end of next year.",
+  "options": [
+   "will have been finished",
+   "will finish",
+   "has finished",
+   "is finishing"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-03",
+  "level": "B2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "She ___ for three hours when he finally called.",
+  "options": [
+   "waited",
+   "has waited",
+   "had been waiting",
+   "was waited"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p-b2-04",
+  "level": "B2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "I wish I ___ more time to travel.",
+  "options": [
+   "have",
+   "had",
+   "will have",
+   "am having"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-05",
+  "level": "B2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Not only ___ late, but he also forgot the report.",
+  "options": [
+   "he was",
+   "was he",
+   "he is",
+   "did he"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-06",
+  "level": "B2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "reluctant",
+  "options": [
+   "متردد، مو راغب",
+   "متحمس",
+   "مشهور",
+   "غاضب"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-07",
+  "level": "B2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "thorough",
+  "options": [
+   "دقيق وشامل",
+   "سريع",
+   "سطحي",
+   "مؤقت"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-08",
+  "level": "B2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "outcome",
+  "options": [
+   "نتيجة، حصيلة",
+   "مدخل",
+   "سبب",
+   "خطة"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-09",
+  "level": "B2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "feasible",
+  "options": [
+   "ممكن التنفيذ",
+   "مستحيل",
+   "مكلف",
+   "ممتع"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-10",
+  "level": "B2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "deteriorate",
+  "options": [
+   "يتدهور، يسوء",
+   "يتحسن",
+   "يتوقف",
+   "يتغير فجأة"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-b2-11",
+  "level": "B2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The proposal was rejected, not because it lacked merit, but because the budget had already been allocated. — Why was the proposal rejected?",
+  "options": [
+   "It was poorly written",
+   "The money was already committed",
+   "Nobody read it",
+   "It was too late"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-12",
+  "level": "B2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Had the engineers tested the software more thoroughly, the crash could have been avoided. — What does the sentence suggest?",
+  "options": [
+   "The software was tested well",
+   "More testing might have prevented the crash",
+   "The crash was impossible to avoid",
+   "The engineers were not involved"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-13",
+  "level": "B2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Although remote work boosts flexibility, some employees report feeling isolated from their teams. — What is a disadvantage mentioned?",
+  "options": [
+   "Less flexibility",
+   "Feeling isolated",
+   "Lower salaries",
+   "Longer commutes"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-14",
+  "level": "B2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The museum, which reopened last month after extensive renovation, now attracts twice as many visitors. — What happened to the museum?",
+  "options": [
+   "It closed permanently",
+   "It was renovated and is more popular",
+   "It moved to a new city",
+   "It lost visitors"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-b2-15",
+  "level": "B2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Customers are unlikely to complain unless the delay exceeds a week. — When will customers probably complain?",
+  "options": [
+   "After any delay",
+   "If the delay is longer than a week",
+   "Never",
+   "Only on weekends"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-01",
+  "level": "C1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Under no circumstances ___ leave the building during the test.",
+  "options": [
+   "you should",
+   "should you",
+   "you must",
+   "must"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-02",
+  "level": "C1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "___ the weather been better, we would have gone hiking.",
+  "options": [
+   "If",
+   "Had",
+   "Were",
+   "Should"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-03",
+  "level": "C1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "It's high time we ___ a decision.",
+  "options": [
+   "make",
+   "made",
+   "will make",
+   "have made"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-04",
+  "level": "C1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "The manager insisted that every report ___ checked twice.",
+  "options": [
+   "is",
+   "be",
+   "was",
+   "will be"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-05",
+  "level": "C1",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Little ___ that the meeting had been cancelled.",
+  "options": [
+   "did they know",
+   "they knew",
+   "they did know",
+   "knew they"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-06",
+  "level": "C1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "meticulous",
+  "options": [
+   "دقيق جداً بالتفاصيل",
+   "مهمل",
+   "متسرّع",
+   "كريم"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-07",
+  "level": "C1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "undermine",
+  "options": [
+   "يضعف، يقوّض",
+   "يدعم",
+   "يكشف",
+   "يؤجل"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-08",
+  "level": "C1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "ambiguous",
+  "options": [
+   "غامض، يحتمل أكثر من معنى",
+   "واضح",
+   "قديم",
+   "مزعج"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-09",
+  "level": "C1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "scrutiny",
+  "options": [
+   "تدقيق وفحص دقيق",
+   "موافقة",
+   "مكافأة",
+   "إهمال"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-10",
+  "level": "C1",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "compelling",
+  "options": [
+   "مقنع جداً",
+   "ممل",
+   "ضعيف",
+   "مؤقت"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c1-11",
+  "level": "C1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "While the study's findings are intriguing, its small sample size makes it difficult to draw firm conclusions. — What is the main weakness of the study?",
+  "options": [
+   "It is boring",
+   "Too few people took part",
+   "It was published late",
+   "It has no findings"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-12",
+  "level": "C1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The minister's remarks, though ostensibly conciliatory, did little to ease tensions. — How effective were the remarks?",
+  "options": [
+   "Very effective",
+   "They hardly reduced tension",
+   "They caused a war",
+   "Nobody heard them"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-13",
+  "level": "C1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Far from being a setback, the delay gave the team time to refine the design. — How does the writer see the delay?",
+  "options": [
+   "As a disaster",
+   "As something useful",
+   "As unfair",
+   "As permanent"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-14",
+  "level": "C1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Critics argue that the policy, however well-intentioned, disproportionately burdens low-income families. — What do critics say?",
+  "options": [
+   "The policy helps the poor most",
+   "The policy hurts low-income families more",
+   "The policy has no effect",
+   "The policy was badly intended"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c1-15",
+  "level": "C1",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "She turned down the offer, reasoning that a higher salary would not compensate for the loss of autonomy. — Why did she refuse?",
+  "options": [
+   "The salary was too low",
+   "She valued her independence more",
+   "She was moving abroad",
+   "The company was failing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-01",
+  "level": "C2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Were the board ___ the proposal, the project would collapse.",
+  "options": [
+   "reject",
+   "to reject",
+   "rejecting",
+   "rejected"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-02",
+  "level": "C2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Scarcely ___ the stage when the lights went out.",
+  "options": [
+   "she had reached",
+   "had she reached",
+   "she reached",
+   "did she reached"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-03",
+  "level": "C2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "The findings, ___ they may seem, are entirely consistent with earlier research.",
+  "options": [
+   "surprising as",
+   "as surprising",
+   "so surprising",
+   "however surprise"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-04",
+  "level": "C2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "Rarely ___ such a compelling argument been made in this chamber.",
+  "options": [
+   "has",
+   "had",
+   "was",
+   "did"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-05",
+  "level": "C2",
+  "skill": "grammar",
+  "instructionAr": "اختار الكلمة الصحيحة",
+  "prompt": "I'd sooner you ___ that to anyone else.",
+  "options": [
+   "didn't mention",
+   "don't mention",
+   "won't mention",
+   "haven't mentioned"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-06",
+  "level": "C2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "ubiquitous",
+  "options": [
+   "موجود بكل مكان",
+   "نادر",
+   "مخفي",
+   "قديم جداً"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-07",
+  "level": "C2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "ephemeral",
+  "options": [
+   "زائل، قصير العمر",
+   "دائم",
+   "ثقيل",
+   "مشهور"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-08",
+  "level": "C2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "obfuscate",
+  "options": [
+   "يعتّم، يتعمّد التعقيد",
+   "يوضّح",
+   "يبسّط",
+   "يترجم"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-09",
+  "level": "C2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "quintessential",
+  "options": [
+   "المثال الأوضح والأكمل",
+   "الأخير",
+   "الغريب",
+   "الثانوي"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-10",
+  "level": "C2",
+  "skill": "vocab",
+  "instructionAr": "شنو معنى الكلمة؟",
+  "prompt": "equivocal",
+  "options": [
+   "ملتبس، ما يعطي موقف واضح",
+   "حاسم",
+   "متحمس",
+   "مضحك"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p-c2-11",
+  "level": "C2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "His prose, at once lucid and laconic, eschews ornament in favour of precision. — How does he write?",
+  "options": [
+   "Long and decorative",
+   "Clear and brief",
+   "Confusing and slow",
+   "Funny and loud"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-12",
+  "level": "C2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The report's conclusions, couched in cautious language, stop short of assigning blame. — What does the report avoid?",
+  "options": [
+   "Giving any conclusions",
+   "Saying who is responsible",
+   "Using careful language",
+   "Mentioning the event"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-13",
+  "level": "C2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "What began as a tacit understanding between the two firms eventually hardened into a formal alliance. — How did the relationship start?",
+  "options": [
+   "As a written contract",
+   "As an unspoken agreement",
+   "As a legal dispute",
+   "As a public announcement"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-14",
+  "level": "C2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "The author's apparent nonchalance belies years of painstaking research. — What is true about the author?",
+  "options": [
+   "The research was quick",
+   "The relaxed tone hides careful work",
+   "The author does not care",
+   "The book has no research"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p-c2-15",
+  "level": "C2",
+  "skill": "reading",
+  "instructionAr": "اقرا وجاوب",
+  "prompt": "Notwithstanding the committee's reservations, the plan was ratified by a narrow margin. — What happened to the plan?",
+  "options": [
+   "It was rejected",
+   "It was approved, but only just",
+   "It was postponed",
+   "It was rewritten"
+  ],
+  "answer": 1
  }
 ]

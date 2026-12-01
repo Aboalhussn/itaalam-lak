@@ -1,5 +1,6 @@
-export type Level = 'A1' | 'A2' | 'B1';
-export const LEVELS: readonly Level[] = ['A1', 'A2', 'B1'] as const;
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+/** CEFR levels in order, beginner to mastery. */
+export const LEVELS: readonly Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Topic = 'daily' | 'work' | 'tech' | 'conversation';
 export const TOPICS: readonly Topic[] = ['daily', 'work', 'tech', 'conversation'] as const;
 export type Pos =
