@@ -7,6 +7,7 @@ import { useColors } from '../../src/lib/theme';
 import { Card, Header, IconBtn, Progress, Screen, T } from '../../src/ui/kit';
 import { Icon, type IconName } from '../../src/ui/Icon';
 import { StreakFlame } from '../../src/ui/StreakFlame';
+import { Avatar } from '../../src/ui/Avatar';
 
 export default function Profile() {
   const { state, catalog } = useApp();
@@ -24,13 +25,12 @@ export default function Profile() {
       <View style={{ paddingTop: 16, paddingHorizontal: 20, gap: 12 }}>
         <Card style={{ padding: 16, gap: 12 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
-              <T d w={800} size={22} color={c.onPrimary} center>{state.profile.name.trim().charAt(0)}</T>
-            </View>
+            <Avatar name={state.profile.name} photo={state.profile.photo} />
             <View style={{ flex: 1 }}>
               <T d w={700} size={18}>{state.profile.name}</T>
-              <T size={13} muted>{ar.levelSince(levelFromXp(state.progress.xp), days)}</T>
+              <T size={13} muted>{state.profile.age !== null ? `${ar.levelSince(levelFromXp(state.progress.xp), days)} · ${ar.ageYears(state.profile.age)}` : ar.levelSince(levelFromXp(state.progress.xp), days)}</T>
             </View>
+            <IconBtn icon="pencil" kind="tint" label={ar.editProfile} onPress={() => router.push('/edit-profile')} />
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <T en w={700} size={13}>{cefr.level}</T>

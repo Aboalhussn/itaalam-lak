@@ -283,3 +283,40 @@ export function isInNotebook(state: AppState, catalog: Catalog, en: string): boo
 export function cardSourceLabel(source: CardSource): CardSource {
   return source;
 }
+
+/* ---------- Profile editing ---------- */
+/** A small square avatar (data URI) fits easily in the state blob and the cloud backup. */
+export const PHOTO_MAX_CHARS = 200_000;
+export const AGE_MIN = 5;
+export const AGE_MAX = 100;
+export type ProfileEditError = 'name' | 'age' | 'photo';
+
+export function parseAge(text: string): number | null | 'invalid' {
+  const t = text.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  if (!t) return null;
+  if (!/^\d{1,3}$/.test(t)) return 'invalid';
+  const n = Number(t);
+  return n >= AGE_MIN && n <= AGE_MAX ? n : 'invalid';
+}
+
+/** Validate and save name / age / photo. Unchanged fields can be left out. */
+export function editProfile(
+  state: AppState,
+  patch: { name?: string; age?: number | null; photo?: string | null },
+): { ok: true; state: AppState } | { ok: false; error: ProfileEditError } {
+  const next: Partial<Profile> = {};
+  if (patch.name !== undefined) {
+    const name = patch.name.trim().replace(/\s+/g, ' ');
+    if (!name || name.length > 30) return { ok: false, error: 'name' };
+    next.name = name;
+  }
+  if (patch.age !== undefined) {
+    if (patch.age !== null && (!Number.isInteger(patch.age) || patch.age < AGE_MIN || patch.age > AGE_MAX)) return { ok: false, error: 'age' };
+    next.age = patch.age;
+  }
+  if (patch.photo !== undefined) {
+    if (patch.photo !== null && (!/^data:image\/(jpeg|png|webp);base64,/.test(patch.photo) || patch.photo.length > PHOTO_MAX_CHARS)) return { ok: false, error: 'photo' };
+    next.photo = patch.photo;
+  }
+  return { ok: true, state: updateProfile(state, next) };
+}

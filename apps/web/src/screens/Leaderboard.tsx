@@ -7,6 +7,7 @@ import { supabase, syncNow } from '../lib/sync';
 import { En, ErrorState, Header, Mascot, TabBar } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { StreakFlame } from '../components/StreakFlame';
+import { Avatar } from '../components/Avatar';
 
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
@@ -132,9 +133,13 @@ export default function Leaderboard() {
                 const p = PODIUM[r.rank as 1 | 2 | 3];
                 return (
                   <div key={r.deviceId} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                    <span className="d" style={{ width: p.size, height: p.size, borderRadius: '50%', background: 'var(--onHero)', color: 'var(--onAccent)', border: `3px solid ${p.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18 }} aria-hidden="true">
-                      {r.name.charAt(0)}
-                    </span>
+                    {r.me && state.profile.photo ? (
+                      <Avatar name={r.name} photo={state.profile.photo} size={p.size} style={{ border: `3px solid ${p.color}` }} />
+                    ) : (
+                      <span className="d" style={{ width: p.size, height: p.size, borderRadius: '50%', background: 'var(--onHero)', color: 'var(--onAccent)', border: `3px solid ${p.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18 }} aria-hidden="true">
+                        {r.name.charAt(0)}
+                      </span>
+                    )}
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{r.me ? ar.you : r.name}</span>
                     <span style={{ fontSize: 12, color: 'var(--onHeroMuted)', display: 'flex', alignItems: 'center', gap: 4 }}>
                       {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={16} />}
@@ -157,7 +162,7 @@ export default function Leaderboard() {
         {rest.map((r) => (
           <div key={r.deviceId} className="card" style={{ borderRadius: 18, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 12, ...(r.me ? { borderColor: 'var(--accent)', background: 'var(--warnBg)' } : {}) }}>
             <En style={{ width: 22, fontWeight: 800, color: 'var(--muted)' }}>{String(r.rank)}</En>
-            <span className="d" style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }} aria-hidden="true">{r.name.charAt(0)}</span>
+            {r.me && state.profile.photo ? <Avatar name={r.name} photo={state.profile.photo} size={40} /> : <span className="d" style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }} aria-hidden="true">{r.name.charAt(0)}</span>}
             <span style={{ flex: 1, fontSize: 15, fontWeight: 600 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</span>
             <span style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
               {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={22} label={ar.days(r.xp)} />}

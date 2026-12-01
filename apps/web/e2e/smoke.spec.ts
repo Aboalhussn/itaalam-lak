@@ -89,6 +89,22 @@ test('profile, settings, leaderboard not connected and erase with «امسح»',
   await expect(page.getByText('المنافسة مو مربوطة بعد')).toBeVisible();
   await page.getByRole('link', { name: 'حسابي' }).click();
   await expect(page.getByText('الأوسمة')).toBeVisible();
+  // Edit name, age and photo
+  await page.getByRole('link', { name: 'عدّل حسابي' }).click();
+  await page.getByLabel('شسمك؟').fill('علي');
+  await page.getByLabel('عمرك').fill('200');
+  await page.getByRole('button', { name: 'حفظ' }).click();
+  await expect(page.getByRole('alert')).toContainText('عمر صحيح');
+  await page.getByLabel('عمرك').fill('٢٥');
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'me.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4nGP8z8DwnwEIGBkZGBgYGAAkBgP/0yWPZgAAAABJRU5ErkJggg==', 'base64'),
+  });
+  await expect(page.locator('img[src^="data:image/jpeg"]')).toBeVisible();
+  await page.getByRole('button', { name: 'حفظ' }).click();
+  await expect(page.getByText('علي', { exact: true })).toBeVisible();
+  await expect(page.getByText(/25 سنة/)).toBeVisible();
   await page.getByRole('link', { name: 'الإعدادات' }).click();
   await page.getByRole('button', { name: /المظهر/ }).click();
   await page.getByRole('button', { name: 'ليلي' }).click();

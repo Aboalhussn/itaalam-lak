@@ -9,6 +9,7 @@ import { supabase, syncNow } from '../../src/lib/sync';
 import { Btn, Card, Header, Input, Mascot, Screen, T } from '../../src/ui/kit';
 import { Icon } from '../../src/ui/Icon';
 import { StreakFlame } from '../../src/ui/StreakFlame';
+import { Avatar } from '../../src/ui/Avatar';
 
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   const c = useColors();
@@ -97,8 +98,8 @@ export default function Leaderboard() {
             const [h, col, size] = podium[r.rank as 1 | 2 | 3];
             return (
               <View key={r.deviceId} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
-                <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.onHero, borderWidth: 3, borderColor: col, alignItems: 'center', justifyContent: 'center' }}>
-                  <T d w={700} size={18} center color={c.onAccent}>{r.name.charAt(0)}</T>
+                <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.onHero, borderWidth: 3, borderColor: col, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  {r.me && state.profile.photo ? <Avatar name={r.name} photo={state.profile.photo} size={size - 6} /> : <T d w={700} size={18} center color={c.onAccent}>{r.name.charAt(0)}</T>}
                 </View>
                 <T w={600} size={14} center color={c.onHero}>{r.me ? ar.you : r.name}</T>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -122,7 +123,7 @@ export default function Leaderboard() {
         {(rows ?? []).slice(3).map((r) => (
           <Card key={r.deviceId} radius={18} style={{ paddingVertical: 10, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12, ...(r.me ? { borderColor: c.accent, backgroundColor: c.warnBg } : {}) }}>
             <T en w={800} muted style={{ width: 22 }}>{String(r.rank)}</T>
-            <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.field, alignItems: 'center', justifyContent: 'center' }}><T d w={700} center>{r.name.charAt(0)}</T></View>
+            <Avatar name={r.name} photo={r.me ? state.profile.photo : null} size={40} bg={c.field} fg={c.text} />
             <T w={600} style={{ flex: 1 }}>{r.me ? `${r.name} (${ar.you})` : r.name}</T>
             {tab === 'streak' && <StreakFlame tier={tierForDays(r.xp)} size={22} label={ar.days(r.xp)} />}
             <T en={tab !== 'streak'} w={700}>{unit(r)}</T>

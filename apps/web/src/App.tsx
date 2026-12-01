@@ -17,6 +17,7 @@ import Notebook from './screens/notebook/Notebook';
 import Writing from './screens/Writing';
 import ReviewSession from './screens/ReviewSession';
 import Profile from './screens/Profile';
+import EditProfile from './screens/EditProfile';
 import Settings from './screens/Settings';
 import WeeklyTest from './screens/WeeklyTest';
 import Leaderboard from './screens/Leaderboard';
@@ -101,6 +102,7 @@ export default function App() {
           <Route path="/writing" element={guard(<Writing />)} />
           <Route path="/leaderboard" element={guard(<Leaderboard />)} />
           <Route path="/profile" element={guard(<Profile />)} />
+          <Route path="/profile/edit" element={guard(<EditProfile />)} />
           <Route path="/settings" element={guard(<Settings />)} />
           <Route path="/weekly" element={guard(<WeeklyTest />)} />
           <Route path="*" element={<Navigate to="/" replace />} />

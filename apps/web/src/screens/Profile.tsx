@@ -5,6 +5,7 @@ import { useApp } from '../lib/store';
 import { En, Header, TabBar } from '../components/ui';
 import { Icon, type IconName } from '../components/Icon';
 import { StreakFlame } from '../components/StreakFlame';
+import { Avatar } from '../components/Avatar';
 
 export default function Profile() {
   const { state, catalog } = useApp();
@@ -26,13 +27,15 @@ export default function Profile() {
       <div style={{ padding: '16px 20px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span className="d" style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--primary)', color: 'var(--onPrimary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }} aria-hidden="true">
-              {state.profile.name.trim().charAt(0)}
-            </span>
+            <Avatar name={state.profile.name} photo={state.profile.photo} />
             <div style={{ flex: 1 }}>
               <p className="d" style={{ fontSize: 18, fontWeight: 700 }}>{state.profile.name}</p>
-              <p className="muted" style={{ fontSize: 13 }}>{ar.levelSince(levelFromXp(state.progress.xp), days)}</p>
+              <p className="muted" style={{ fontSize: 13 }}>
+                {ar.levelSince(levelFromXp(state.progress.xp), days)}
+                {state.profile.age !== null && ` · ${ar.ageYears(state.profile.age)}`}
+              </p>
             </div>
+            <Link className="ib ib-tint" to="/profile/edit" aria-label={ar.editProfile}><Icon name="pencil" /></Link>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
             <En style={{ fontWeight: 700 }}>{cefr.level}</En>
