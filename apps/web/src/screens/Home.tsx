@@ -16,7 +16,7 @@ import { useApp } from '../lib/store';
 import { useNow } from '../lib/hooks';
 import { En, TabBar } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { nextStory } from '../lib/stories';
+import { nextStory } from '@itaalam/core';
 
 function stepCount(step: LessonStep) {
   const n = stepSize(step);

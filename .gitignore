@@ -11,3 +11,4 @@ apps/mobile/ios/
 test-results/
 playwright-report/
 coverage/
+apps/web/test-results/

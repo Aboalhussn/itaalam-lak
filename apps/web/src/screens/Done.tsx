@@ -2,7 +2,7 @@ import { Link, Navigate } from 'react-router-dom';
 import ar from '@itaalam/i18n';
 import { dayKey, liveStreak } from '@itaalam/core';
 import { useApp } from '../lib/store';
-import { nextStory } from '../lib/stories';
+import { nextStory } from '@itaalam/core';
 import { En, Foot, Mascot } from '../components/ui';
 import { Icon } from '../components/Icon';
 

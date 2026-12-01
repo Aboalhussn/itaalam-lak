@@ -1,0 +1,54 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+    paths: ['apps/mobile/**', 'packages/**', 'assets/**', '.github/workflows/android.yml', 'pnpm-lock.yaml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      EXPO_NO_TELEMETRY: 1
+      CI: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @itaalam/core test
+      - run: pnpm validate:content
+      - name: Expo prebuild
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Gradle assembleRelease
+        working-directory: apps/mobile/android
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Collect APK
+        run: cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk itaalam-lak.apk
+      - name: GitHub Release v1.0.${{ github.run_number }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: اتعلم لك v1.0.${{ github.run_number }}
+          body: |
+            Android APK built from ${{ github.sha }}.
+            Stable link: https://github.com/${{ github.repository }}/releases/latest/download/itaalam-lak.apk
+          files: itaalam-lak.apk
+          make_latest: true

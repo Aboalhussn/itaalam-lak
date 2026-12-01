@@ -11,3 +11,4 @@ export * from './lesson';
 export * from './state';
 export * from './storage';
 export * from './weekly';
+export * from './stories';

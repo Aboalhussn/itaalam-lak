@@ -1,0 +1,39 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createInitialState, loadState, saveState, type AppState, type Catalog } from '@itaalam/core';
+import { catalog } from '@itaalam/content';
+import { SqliteStorage } from './storage';
+
+export const storage = new SqliteStorage();
+
+interface Ctx {
+  state: AppState;
+  catalog: Catalog;
+  update: (f: (s: AppState) => AppState) => void;
+  replace: (s: AppState) => void;
+}
+const AppCtx = createContext<Ctx | null>(null);
+
+export function AppProvider({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
+  const [state, setState] = useState<AppState | null>(null);
+  const saving = useRef<Promise<void>>(Promise.resolve());
+  useEffect(() => {
+    loadState(storage, Date.now())
+      .then((s) => setState(s ?? createInitialState(Date.now())))
+      .catch(() => setState(createInitialState(Date.now())));
+  }, []);
+  useEffect(() => {
+    if (!state) return;
+    saving.current = saving.current.then(() => saveState(storage, state)).catch(() => {});
+  }, [state]);
+  const update = useCallback((f: (s: AppState) => AppState) => setState((s) => (s ? f(s) : s)), []);
+  const replace = useCallback((s: AppState) => setState(s), []);
+  const value = useMemo(() => (state ? { state, catalog, update, replace } : null), [state, update, replace]);
+  if (!value) return <>{fallback}</>;
+  return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+}
+
+export function useApp(): Ctx {
+  const c = useContext(AppCtx);
+  if (!c) throw new Error('useApp outside provider');
+  return c;
+}

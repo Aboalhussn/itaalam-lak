@@ -1,4 +1,5 @@
-import { LEVELS, type AppState, type Catalog, type Story } from '@itaalam/core';
+import type { AppState, Catalog, Story } from './models';
+import { LEVELS } from './models';
 
 /** Stories are read in order inside each level; the first of a level is always open. */
 export function storyUnlocked(state: AppState, catalog: Catalog, story: Story): boolean {
