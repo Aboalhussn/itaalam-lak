@@ -648,6 +648,482 @@
   ]
  },
  {
+  "id": "g-b1-01",
+  "level": "B1",
+  "order": 1,
+  "title": "Present perfect vs past simple",
+  "explainAr": "الـpresent perfect (have/has + التصريف الثالث) نستخدمه لشي صار بوكت مو محدد ونتيجته تهمنا هسه، أو ويا ever/never/already/yet/just. الـpast simple لشي خلص بوكت محدد بالماضي (yesterday، last year، in 2020).",
+  "explainEn": "Use the present perfect for past actions at an unstated time that matter now (often with ever, never, already, yet, just). Use the past simple for finished actions at a stated past time.",
+  "table": [
+   {
+    "subject": "Present perfect",
+    "form": "I [have finished] the report."
+   },
+   {
+    "subject": "With yet / already",
+    "form": "She [has already] left. / Have you eaten [yet]?"
+   },
+   {
+    "subject": "Past simple",
+    "form": "I [finished] it [yesterday]."
+   }
+  ],
+  "examples": [
+   {
+    "en": "I *have lost* my keys. I can't open the door.",
+    "ar": "ضيعت مفاتيحي. ما أكدر أفتح الباب."
+   },
+   {
+    "en": "We *visited* Erbil *last summer*.",
+    "ar": "زرنا أربيل الصيف الماضي."
+   },
+   {
+    "en": "*Have* you ever *tried* masgouf?",
+    "ar": "جربت مسگوف قبل؟"
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "I ___ him yesterday at the market.",
+    "options": [
+     "saw",
+     "have seen",
+     "have saw"
+    ],
+    "answer": "saw",
+    "ar": "شفته البارحة بالسوق.",
+    "why": "yesterday وكت محدد بالماضي، فنستخدم past simple."
+   },
+   {
+    "prompt": "She ___ never been to Basra.",
+    "options": [
+     "has",
+     "was",
+     "did"
+    ],
+    "answer": "has",
+    "ar": "هي عمرها ما راحت للبصرة.",
+    "why": "never ويا present perfect: has + been."
+   },
+   {
+    "prompt": "Have you finished your homework ___?",
+    "options": [
+     "yet",
+     "ago",
+     "last week"
+    ],
+    "answer": "yet",
+    "ar": "خلصت واجبك لو بعد؟",
+    "why": "yet تجي بالسؤال والنفي ويا present perfect."
+   },
+   {
+    "prompt": "They ___ in Baghdad in 2015.",
+    "options": [
+     "lived",
+     "have lived",
+     "has lived"
+    ],
+    "answer": "lived",
+    "ar": "سكنوا ببغداد سنة 2015.",
+    "why": "سنة محددة خلصت، فنستخدم past simple."
+   }
+  ]
+ },
+ {
+  "id": "g-b1-02",
+  "level": "B1",
+  "order": 2,
+  "title": "First conditional",
+  "explainAr": "نستخدمه لشي ممكن يصير بالمستقبل ونتيجته: If + present simple، will + الفعل. ما نحط will بجملة if.",
+  "explainEn": "Use it for real possibilities in the future: if + present simple, will + verb. Do not use will in the if-clause.",
+  "table": [
+   {
+    "subject": "If clause",
+    "form": "If it [rains],"
+   },
+   {
+    "subject": "Result",
+    "form": "we [will stay] at home."
+   },
+   {
+    "subject": "Unless = if not",
+    "form": "[Unless] you hurry, you will miss the bus."
+   }
+  ],
+  "examples": [
+   {
+    "en": "If you *study* every day, you *will pass* the exam.",
+    "ar": "إذا تدرس كل يوم، راح تنجح بالامتحان."
+   },
+   {
+    "en": "I *won't go* if you *don't come* with me.",
+    "ar": "ما راح أروح إذا ما تجي وياي."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "If it ___ tomorrow, we will cancel the trip.",
+    "options": [
+     "rains",
+     "will rain",
+     "rained"
+    ],
+    "answer": "rains",
+    "ar": "إذا مطرت باچر، راح نلغي السفرة.",
+    "why": "بجملة if نستخدم present simple، مو will."
+   },
+   {
+    "prompt": "If you call me, I ___ you the address.",
+    "options": [
+     "will send",
+     "send",
+     "sent"
+    ],
+    "answer": "will send",
+    "ar": "إذا تتصل بيه، أدزلك العنوان.",
+    "why": "النتيجة تاخذ will + الفعل."
+   },
+   {
+    "prompt": "___ you leave now, you will be late.",
+    "options": [
+     "Unless",
+     "If not",
+     "When"
+    ],
+    "answer": "Unless",
+    "ar": "إذا ما تطلع هسه، راح تتأخر.",
+    "why": "unless معناها if not."
+   },
+   {
+    "prompt": "She will be angry if you ___ her.",
+    "options": [
+     "don't tell",
+     "won't tell",
+     "didn't tell"
+    ],
+    "answer": "don't tell",
+    "ar": "راح تزعل إذا ما تگلها.",
+    "why": "النفي بجملة if: don't + الفعل."
+   }
+  ]
+ },
+ {
+  "id": "g-b1-03",
+  "level": "B1",
+  "order": 3,
+  "title": "Second conditional",
+  "explainAr": "للحچي عن شي خيالي أو صعب يصير هسه أو بالمستقبل: If + past simple، would + الفعل. ويا I/he/she نكدر نگول were بدل was.",
+  "explainEn": "Use it for imaginary or unlikely situations now or in the future: if + past simple, would + verb. Were is often used for all persons.",
+  "table": [
+   {
+    "subject": "If clause",
+    "form": "If I [had] more time,"
+   },
+   {
+    "subject": "Result",
+    "form": "I [would learn] French."
+   },
+   {
+    "subject": "Advice",
+    "form": "If I [were] you, I [would] ask him."
+   }
+  ],
+  "examples": [
+   {
+    "en": "If I *won* the lottery, I *would buy* a house by the river.",
+    "ar": "لو أربح اليانصيب، چان اشتريت بيت يم الشط."
+   },
+   {
+    "en": "If I *were* you, I *wouldn't* sign that contract.",
+    "ar": "لو بمكانك، ما أوقع هذا العقد."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "If I ___ rich, I would travel the world.",
+    "options": [
+     "were",
+     "am",
+     "will be"
+    ],
+    "answer": "were",
+    "ar": "لو چنت غني، چان سافرت العالم.",
+    "why": "شي خيالي: if + were."
+   },
+   {
+    "prompt": "If she had a car, she ___ drive to work.",
+    "options": [
+     "would",
+     "will",
+     "did"
+    ],
+    "answer": "would",
+    "ar": "لو عدها سيارة، چان راحت للشغل بيها.",
+    "why": "النتيجة الخيالية: would + الفعل."
+   },
+   {
+    "prompt": "What would you do if you ___ your job?",
+    "options": [
+     "lost",
+     "lose",
+     "would lose"
+    ],
+    "answer": "lost",
+    "ar": "شتسوي لو تخسر شغلك؟",
+    "why": "بجملة if بالشرط الثاني نستخدم past simple."
+   },
+   {
+    "prompt": "If I were you, I ___ worry about it.",
+    "options": [
+     "wouldn't",
+     "won't",
+     "don't"
+    ],
+    "answer": "wouldn't",
+    "ar": "لو بمكانك ما أقلق.",
+    "why": "نصيحة بالشرط الثاني: wouldn't + الفعل."
+   }
+  ]
+ },
+ {
+  "id": "g-b1-04",
+  "level": "B1",
+  "order": 4,
+  "title": "Used to",
+  "explainAr": "used to + الفعل نستخدمها لعادة أو حالة چانت بالماضي وهسه ماكو. النفي: didn't use to، والسؤال: Did you use to...?",
+  "explainEn": "Use used to + verb for past habits or states that are no longer true. Negative: didn't use to; question: Did you use to...?",
+  "table": [
+   {
+    "subject": "Positive",
+    "form": "I [used to] play football every day."
+   },
+   {
+    "subject": "Negative",
+    "form": "She [didn't use to] like coffee."
+   },
+   {
+    "subject": "Question",
+    "form": "[Did] you [use to] live here?"
+   }
+  ],
+  "examples": [
+   {
+    "en": "My grandfather *used to* fish in the marshes.",
+    "ar": "جدي چان يصيد سمچ بالأهوار."
+   },
+   {
+    "en": "We *didn't use to* have the internet at home.",
+    "ar": "ما چان عدنا إنترنت بالبيت."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "When I was a child, I ___ to walk to school.",
+    "options": [
+     "used",
+     "use",
+     "using"
+    ],
+    "answer": "used",
+    "ar": "من چنت صغير، چنت أمشي للمدرسة.",
+    "why": "العادة بالماضي: used to."
+   },
+   {
+    "prompt": "He ___ use to drink tea, but now he loves it.",
+    "options": [
+     "didn't",
+     "doesn't",
+     "wasn't"
+    ],
+    "answer": "didn't",
+    "ar": "ما چان يشرب چاي، بس هسه يحبه.",
+    "why": "النفي: didn't use to (بدون d)."
+   },
+   {
+    "prompt": "Did you ___ to live near the river?",
+    "options": [
+     "use",
+     "used",
+     "using"
+    ],
+    "answer": "use",
+    "ar": "چنت ساكن يم الشط؟",
+    "why": "بالسؤال ويا did نگول use to بدون d."
+   },
+   {
+    "prompt": "This café ___ to be a bookshop.",
+    "options": [
+     "used",
+     "is used",
+     "was use"
+    ],
+    "answer": "used",
+    "ar": "هذا الكافيه چان مكتبة.",
+    "why": "حالة بالماضي تغيرت: used to be."
+   }
+  ]
+ },
+ {
+  "id": "g-b1-05",
+  "level": "B1",
+  "order": 5,
+  "title": "The passive (present and past)",
+  "explainAr": "نستخدم المبني للمجهول لما الفعل أهم من الفاعل: is/are + التصريف الثالث للحاضر، was/were + التصريف الثالث للماضي. نكدر نذكر الفاعل ويا by.",
+  "explainEn": "Use the passive when the action matters more than who does it: am/is/are + past participle (present), was/were + past participle (past). Add by + person if needed.",
+  "table": [
+   {
+    "subject": "Present passive",
+    "form": "English [is spoken] here."
+   },
+   {
+    "subject": "Past passive",
+    "form": "The bridge [was built] in 1950."
+   },
+   {
+    "subject": "With by",
+    "form": "The book was written [by] a doctor."
+   }
+  ],
+  "examples": [
+   {
+    "en": "Dates *are grown* in the south of Iraq.",
+    "ar": "التمر يزرعونه بجنوب العراق."
+   },
+   {
+    "en": "The meeting *was cancelled* yesterday.",
+    "ar": "الاجتماع انلغى البارحة."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "This phone ___ made in Korea.",
+    "options": [
+     "is",
+     "are",
+     "does"
+    ],
+    "answer": "is",
+    "ar": "هذا التلفون مصنوع بكوريا.",
+    "why": "مفرد بالحاضر: is + التصريف الثالث."
+   },
+   {
+    "prompt": "The windows ___ cleaned last week.",
+    "options": [
+     "were",
+     "was",
+     "are"
+    ],
+    "answer": "were",
+    "ar": "الشبابيك انمسحت الأسبوع الماضي.",
+    "why": "جمع بالماضي: were + التصريف الثالث."
+   },
+   {
+    "prompt": "The letter was ___ by my sister.",
+    "options": [
+     "written",
+     "wrote",
+     "write"
+    ],
+    "answer": "written",
+    "ar": "الرسالة كتبتها أختي.",
+    "why": "بالمبني للمجهول نستخدم التصريف الثالث: written."
+   },
+   {
+    "prompt": "Thousands of emails ___ sent every second.",
+    "options": [
+     "are",
+     "is",
+     "were be"
+    ],
+    "answer": "are",
+    "ar": "آلاف الإيميلات تندز كل ثانية.",
+    "why": "جمع بالحاضر: are + sent."
+   }
+  ]
+ },
+ {
+  "id": "g-b1-06",
+  "level": "B1",
+  "order": 6,
+  "title": "Relative clauses",
+  "explainAr": "نوصل جملتين بـ who للناس، which للأشياء، that للاثنين، where للأماكن، whose للملكية.",
+  "explainEn": "Join ideas with who (people), which (things), that (people or things), where (places) and whose (possession).",
+  "table": [
+   {
+    "subject": "People",
+    "form": "The man [who] called you is my uncle."
+   },
+   {
+    "subject": "Things",
+    "form": "The app [which] I use is free."
+   },
+   {
+    "subject": "Places",
+    "form": "This is the café [where] we met."
+   }
+  ],
+  "examples": [
+   {
+    "en": "The doctor *who* treated me was very kind.",
+    "ar": "الطبيب اللي عالجني چان كلش طيب."
+   },
+   {
+    "en": "That is the house *where* I grew up.",
+    "ar": "هذا البيت اللي كبرت بيه."
+   },
+   {
+    "en": "She has a friend *whose* father is a pilot.",
+    "ar": "عدها صديقة أبوها طيار."
+   }
+  ],
+  "exercises": [
+   {
+    "prompt": "The woman ___ lives next door is a nurse.",
+    "options": [
+     "who",
+     "which",
+     "where"
+    ],
+    "answer": "who",
+    "ar": "المرة اللي ساكنة جنبنا ممرضة.",
+    "why": "للناس نستخدم who."
+   },
+   {
+    "prompt": "I lost the book ___ you gave me.",
+    "options": [
+     "which",
+     "who",
+     "where"
+    ],
+    "answer": "which",
+    "ar": "ضيعت الكتاب اللي انطيتني ياه.",
+    "why": "للأشياء نستخدم which أو that."
+   },
+   {
+    "prompt": "This is the restaurant ___ we had dinner.",
+    "options": [
+     "where",
+     "which",
+     "who"
+    ],
+    "answer": "where",
+    "ar": "هذا المطعم اللي تعشينا بيه.",
+    "why": "للأماكن نستخدم where."
+   },
+   {
+    "prompt": "He is the student ___ laptop was stolen.",
+    "options": [
+     "whose",
+     "who",
+     "which"
+    ],
+    "answer": "whose",
+    "ar": "هو الطالب اللي انباگ لابتوبه.",
+    "why": "للملكية نستخدم whose."
+   }
+  ]
+ },
+ {
   "id": "g-b2-01",
   "level": "B2",
   "order": 1,

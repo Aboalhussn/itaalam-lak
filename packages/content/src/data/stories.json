@@ -787,5 +787,912 @@
     "answer": 1
    }
   ]
+ },
+ {
+  "id": "st-13",
+  "level": "B1",
+  "order": 13,
+  "title": "The Road to Erbil",
+  "minutes": 5,
+  "paragraphs": [
+   "Every spring, Dina and her university friends planned a short trip, but every year something went wrong. One year it was exams, another year it was the weather, and last year two of them got sick the day before they were supposed to leave. So when the four of them finally agreed on a weekend in Erbil, Dina decided to organise everything herself.",
+   "She booked a hotel near the citadel, made a list of places to visit and checked the weather forecast every morning. Her friend Layla, who had a car, offered to drive. Ahmed promised to bring snacks and music for the journey, and Yusuf, who was always late, promised to be on time for once.",
+   "They left Baghdad at six o'clock on Friday morning. For the first two hours, everything went perfectly. The roads were quiet, the sky was clear and Ahmed's music was surprisingly good. They stopped for breakfast at a small restaurant by the road, where an old man served them fresh bread, eggs and the strongest tea Dina had ever tasted.",
+   "About an hour after breakfast, they heard a strange noise coming from the back of the car. Layla slowed down and pulled over. One of the tyres was completely flat. Nobody said anything for a few seconds. Then Yusuf laughed. \"Well,\" he said, \"at least I wasn't late this time.\"",
+   "Changing the tyre was harder than they expected. None of them had done it before, and the instructions in the car's manual were not very clear. They watched a video on Ahmed's phone, but the signal kept disappearing. After half an hour of trying, they were hot, dirty and frustrated.",
+   "Then a pickup truck stopped behind them. A farmer got out, looked at the car and smiled. Without saying much, he took the tools from Layla, lifted the car and changed the tyre in less than ten minutes. When Dina tried to give him some money, he refused. \"You are guests in this area,\" he said. \"Just drive carefully.\" Before he left, he gave them a bag of oranges from his farm.",
+   "They arrived in Erbil in the afternoon, two hours later than planned. The hotel was lovely, and from the roof they could see the old citadel shining in the evening light. That night, they walked around the market, ate grilled fish and talked until midnight.",
+   "The next day, they visited the citadel and the museum and drank coffee in a park full of families. On Saturday evening, they drove back to Baghdad slowly and carefully, as the farmer had told them. Dina had planned almost every detail of the trip, but the part they talked about most was the one she had not planned at all."
+  ],
+  "glossary": [
+   {
+    "en": "citadel",
+    "ipa": "/ˈsɪtədəl/",
+    "pos": "noun",
+    "ar": "قلعة"
+   },
+   {
+    "en": "forecast",
+    "ipa": "/ˈfɔːkɑːst/",
+    "pos": "noun",
+    "ar": "توقعات (الطقس)"
+   },
+   {
+    "en": "journey",
+    "ipa": "/ˈdʒɜːni/",
+    "pos": "noun",
+    "ar": "سفرة، رحلة بالطريق"
+   },
+   {
+    "en": "surprisingly",
+    "ipa": "/səˈpraɪzɪŋli/",
+    "pos": "adverb",
+    "ar": "بشكل يفاجئ"
+   },
+   {
+    "en": "flat",
+    "ipa": "/flæt/",
+    "pos": "adjective",
+    "ar": "بنچر، فارغ من الهوا"
+   },
+   {
+    "en": "frustrated",
+    "ipa": "/frʌˈstreɪtɪd/",
+    "pos": "adjective",
+    "ar": "زهگان، متضايق"
+   },
+   {
+    "en": "refused",
+    "ipa": "/rɪˈfjuːzd/",
+    "pos": "verb",
+    "ar": "رفض"
+   },
+   {
+    "en": "detail",
+    "ipa": "/ˈdiːteɪl/",
+    "pos": "noun",
+    "ar": "تفصيل"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why did Dina organise the trip herself?",
+    "qAr": "ليش دينا نظمت السفرة بنفسها؟",
+    "options": [
+     "Her friends asked her to pay",
+     "Their plans had failed every year",
+     "She lived in Erbil",
+     "She wanted to drive"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What happened about an hour after breakfast?",
+    "qAr": "شنو صار بعد الريوگ بساعة تقريباً؟",
+    "options": [
+     "They got lost",
+     "The car had a flat tyre",
+     "Yusuf felt sick",
+     "It started to rain"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How did the farmer help them?",
+    "qAr": "شلون ساعدهم الفلاح؟",
+    "options": [
+     "He drove them to Erbil",
+     "He called a mechanic",
+     "He changed the tyre",
+     "He lent them his phone"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did the friends talk about most after the trip?",
+    "qAr": "شنو أكثر شي حچوا عليه الأصدقاء بعد السفرة؟",
+    "options": [
+     "The hotel",
+     "The museum",
+     "The part Dina had not planned",
+     "The food in the market"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "st-14",
+  "level": "B1",
+  "order": 14,
+  "title": "The Job Interview",
+  "minutes": 5,
+  "paragraphs": [
+   "Mustafa had been looking for a job for almost six months. He had finished his degree in computer science the summer before, and since then he had sent his CV to more than forty companies. Most of them never replied. A few invited him for interviews, but in the end they always chose someone with more experience.",
+   "One Sunday evening, while he was scrolling through job adverts on his phone, he saw something that caught his attention. A new delivery company in Baghdad was looking for a junior developer to work on its mobile app. The advert said that experience was \"useful but not essential\". Mustafa read it three times, then opened his laptop and started writing a cover letter.",
+   "Two days later, he received an email inviting him to an interview on Thursday morning. He was excited, but he was also nervous. He knew that he needed to prepare properly this time. He spent the next two evenings reading about the company, testing its app and making a list of things that could be improved. He also practised answering common interview questions with his older sister, Hiba, who worked as a manager at a bank.",
+   "\"Don't just say that you're hard-working,\" Hiba told him. \"Everybody says that. Give them an example. Tell them about the project you built at university.\" Mustafa nodded. In his final year, he had built a small app that helped students share their notes before exams. More than three hundred students had used it.",
+   "On Thursday morning, he woke up early, ironed his best shirt and left the house an hour before the interview. The traffic was terrible, as usual, but he still arrived fifteen minutes early. The office was smaller than he had expected, with a few desks, a whiteboard and a lot of plants. A young woman called Rana welcomed him and offered him a glass of water.",
+   "The interview lasted forty minutes. There were two people asking questions: Rana, who was the head of the technical team, and Mr Kareem, the founder of the company. At first, Mustafa's hands were shaking, but after a few minutes he started to relax. When they asked him why he wanted the job, he explained that he used delivery apps every week and wanted to make them faster and easier to use.",
+   "Then Rana asked a question he had prepared for. \"Have you looked at our app? What would you change?\" Mustafa took a piece of paper out of his bag. He showed them three problems he had noticed: the search was slow, the payment page was confusing, and the app did not work well when the internet connection was weak. For each problem, he suggested a simple solution.",
+   "Mr Kareem looked at Rana and smiled. \"We've been talking about the payment page for weeks,\" he said. Then they asked him about his student project, and Mustafa told them the story of the notes app, including the mistakes he had made and what he had learned from them.",
+   "A week later, Rana called him. The company wanted to offer him the job. It was a three-month trial at first, but if everything went well, the contract would become permanent. Mustafa thanked her, put down the phone and ran to the kitchen to tell his mother. That evening, the whole family went out for dinner to celebrate, and Hiba paid."
+  ],
+  "glossary": [
+   {
+    "en": "degree",
+    "ipa": "/dɪˈɡriː/",
+    "pos": "noun",
+    "ar": "شهادة جامعية"
+   },
+   {
+    "en": "advert",
+    "ipa": "/ˈædvɜːt/",
+    "pos": "noun",
+    "ar": "إعلان"
+   },
+   {
+    "en": "essential",
+    "ipa": "/ɪˈsenʃl/",
+    "pos": "adjective",
+    "ar": "ضروري، أساسي"
+   },
+   {
+    "en": "nervous",
+    "ipa": "/ˈnɜːvəs/",
+    "pos": "adjective",
+    "ar": "متوتر، خايف"
+   },
+   {
+    "en": "properly",
+    "ipa": "/ˈprɒpəli/",
+    "pos": "adverb",
+    "ar": "زين، مثل ما لازم"
+   },
+   {
+    "en": "founder",
+    "ipa": "/ˈfaʊndə/",
+    "pos": "noun",
+    "ar": "مؤسس"
+   },
+   {
+    "en": "trial",
+    "ipa": "/ˈtraɪəl/",
+    "pos": "noun",
+    "ar": "فترة تجربة"
+   },
+   {
+    "en": "permanent",
+    "ipa": "/ˈpɜːmənənt/",
+    "pos": "adjective",
+    "ar": "دائمي، ثابت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How long had Mustafa been looking for a job?",
+    "qAr": "شكد صارله مصطفى يدوّر شغل؟",
+    "options": [
+     "About two months",
+     "Almost six months",
+     "More than a year",
+     "Three weeks"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Who helped Mustafa practise for the interview?",
+    "qAr": "منو ساعد مصطفى يتمرن للمقابلة؟",
+    "options": [
+     "His mother",
+     "His friend from university",
+     "His sister Hiba",
+     "Rana"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which problem did Mustafa NOT mention about the app?",
+    "qAr": "ياهي المشكلة اللي ما ذكرها مصطفى عن التطبيق؟",
+    "options": [
+     "The search was slow",
+     "The payment page was confusing",
+     "It worked badly with weak internet",
+     "The colours were ugly"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "What did the company offer Mustafa first?",
+    "qAr": "شنو عرضت الشركة على مصطفى بالبداية؟",
+    "options": [
+     "A permanent contract",
+     "A three-month trial",
+     "A job as a manager",
+     "An unpaid course"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-15",
+  "level": "B2",
+  "order": 15,
+  "title": "A Shop Online",
+  "minutes": 6,
+  "paragraphs": [
+   "For as long as she could remember, Zahraa had been making things with her hands. As a child, she sewed clothes for her dolls from pieces of fabric her grandmother gave her. At university, where she studied architecture, she started making small bags and phone cases for her friends in the evenings. They were colourful, carefully made and, according to everyone who bought one, much better than anything in the shops.",
+   "After graduating, Zahraa found a job at an engineering company in Baghdad. The work was stable and the salary was reasonable, but she felt that something was missing. In the evenings, she kept sewing, and her bags kept selling, mostly to friends of friends who had seen them on social media. One night, her cousin Mohammed, who worked in marketing, looked at the pile of orders on her desk and asked a simple question: \"Why don't you turn this into a real business?\"",
+   "At first, Zahraa dismissed the idea. She had no experience in business, no savings worth mentioning and no idea how to deal with taxes or deliveries. But the question stayed in her mind. Over the next few weeks, she started doing some research. She read articles about small online shops, watched interviews with women who had started similar businesses in Iraq and Jordan, and made a spreadsheet of her costs: fabric, thread, zips, packaging and her own time.",
+   "The spreadsheet was a shock. When she included the hours she spent on each bag, she realised that she had been selling them at a loss. Her friends had been paying less than half of what the bags were really worth. \"You can't build a business on favours,\" Mohammed told her. \"If the product is good, people will pay a fair price for it.\"",
+   "Zahraa raised her prices, created a simple website and opened an account on a popular shopping platform. Mohammed helped her take professional-looking photos on the roof of her family's house, using the evening light. She gave the brand a name, Khayt, which means \"thread\" in Arabic, and designed a logo herself. To her surprise, the higher prices did not scare customers away. Some of them even said that the new prices made the bags seem more valuable.",
+   "The first few months were exhausting. She was still working full-time at the engineering company, so she sewed late at night and spent her weekends packing orders and replying to messages. There were setbacks, too. A delivery company lost a parcel and refused to take responsibility. A supplier sent her the wrong fabric. One customer left a negative review because her bag had arrived two days late, and Zahraa could not sleep that night.",
+   "Instead of ignoring the review, she wrote a polite reply, apologised for the delay and offered a small discount on the customer's next order. A week later, the same customer posted a photo of the bag with a long, positive comment. Several new orders came in the same day. Zahraa learned that the way you respond to a problem can matter more than the problem itself.",
+   "A year after opening the shop, Zahraa made a difficult decision. She reduced her hours at the engineering company to three days a week and hired two women from her neighbourhood to help with the sewing. She still was not sure whether Khayt would ever become big enough to support her completely. But every time she saw a stranger in a café carrying one of her bags, she felt that the risk had been worth taking."
+  ],
+  "glossary": [
+   {
+    "en": "fabric",
+    "ipa": "/ˈfæbrɪk/",
+    "pos": "noun",
+    "ar": "قماش"
+   },
+   {
+    "en": "stable",
+    "ipa": "/ˈsteɪbl/",
+    "pos": "adjective",
+    "ar": "مستقر، ثابت"
+   },
+   {
+    "en": "dismissed",
+    "ipa": "/dɪsˈmɪst/",
+    "pos": "verb",
+    "ar": "رفض (الفكرة)، ما اهتم بيها"
+   },
+   {
+    "en": "spreadsheet",
+    "ipa": "/ˈspredʃiːt/",
+    "pos": "noun",
+    "ar": "جدول (إكسل)"
+   },
+   {
+    "en": "loss",
+    "ipa": "/lɒs/",
+    "pos": "noun",
+    "ar": "خسارة"
+   },
+   {
+    "en": "platform",
+    "ipa": "/ˈplætfɔːm/",
+    "pos": "noun",
+    "ar": "منصة"
+   },
+   {
+    "en": "setbacks",
+    "ipa": "/ˈsetbæks/",
+    "pos": "noun",
+    "ar": "عثرات، مشاكل تأخر"
+   },
+   {
+    "en": "supplier",
+    "ipa": "/səˈplaɪə/",
+    "pos": "noun",
+    "ar": "مجهّز، مورّد"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Zahraa study at university?",
+    "qAr": "شنو درست زهراء بالجامعة؟",
+    "options": [
+     "Marketing",
+     "Architecture",
+     "Fashion design",
+     "Business"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did the spreadsheet show her?",
+    "qAr": "شنو بيّن لها الجدول؟",
+    "options": [
+     "She was making a big profit",
+     "She had been selling at a loss",
+     "Her fabric was too cheap",
+     "She needed a new website"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How did Zahraa deal with the negative review?",
+    "qAr": "شلون تعاملت زهراء ويا التقييم السلبي؟",
+    "options": [
+     "She deleted it",
+     "She ignored it",
+     "She replied politely and offered a discount",
+     "She closed the shop for a week"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What decision did she make after a year?",
+    "qAr": "شنو القرار اللي أخذته بعد سنة؟",
+    "options": [
+     "She closed the shop",
+     "She quit engineering completely",
+     "She reduced her hours and hired two women",
+     "She moved to Jordan"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "st-16",
+  "level": "B2",
+  "order": 16,
+  "title": "The Night Shift",
+  "minutes": 6,
+  "paragraphs": [
+   "When Dr Ammar Saleh accepted a position in the emergency department of a hospital in Basra, his friends warned him that the night shifts would change his life. He had laughed at them at the time. After two years of training in a quiet clinic, he was eager for something more challenging. Six months later, he had to admit that they had been right.",
+   "The night shift started at eight in the evening and was supposed to finish at eight in the morning, although it rarely did. In the first few hours, the department was usually busy with the ordinary problems of a large city: people who had been injured in traffic accidents, children with high fevers, elderly patients who had fallen at home. By midnight, things normally calmed down, and the staff would take turns to eat something and rest for twenty minutes.",
+   "On this particular night, however, there was no time to rest. Just after one o'clock, the hospital received a call from the civil defence. A fire had broken out in a warehouse near the port, and several workers had been trapped inside before firefighters managed to reach them. Ambulances were already on their way.",
+   "The senior doctor, a calm woman in her fifties called Dr Huda, gathered the team together. She explained what each of them would be responsible for and reminded them to stay focused. \"We don't know how many patients are coming,\" she said, \"so we deal with the most serious cases first. Nobody works alone tonight. If you're not sure about something, ask.\"",
+   "The first ambulance arrived ten minutes later. Over the next two hours, eleven patients were brought in, most of them suffering from smoke inhalation and minor burns. Two of them were in a critical condition. Ammar was assigned to a young man called Haider, who was having difficulty breathing. For a while, it seemed that his condition was getting worse rather than better, and Ammar felt a familiar fear rising in his chest.",
+   "He forced himself to slow down and think clearly. He checked the monitors again, adjusted the oxygen and asked a nurse to call Dr Huda. She arrived within a minute, looked at the readings and agreed with his decision to move Haider to intensive care immediately. By four o'clock, Haider's breathing had stabilised. Ammar sat down for the first time in eight hours and realised that his hands were trembling.",
+   "As the sun came up, the department slowly returned to normal. The families of the injured workers had arrived and were waiting anxiously in the corridor. Dr Huda asked Ammar to come with her when she spoke to Haider's parents. He watched her explain the situation honestly but gently, without using medical language they could not understand. Haider's mother held Dr Huda's hand for a long time and could not speak.",
+   "Ammar finally left the hospital at half past nine. He was exhausted, but he did not feel like sleeping. He bought a cup of tea from a small kiosk outside and sat on a bench, watching the morning traffic. He thought about what Dr Huda had said: nobody works alone. In medical school, he had learned how the body worked. That night, he had learned something they did not teach in lectures: that in a crisis, the most important skill is knowing when to ask for help.",
+   "Three days later, a nurse told him that Haider had been moved to a normal ward and was asking to meet the doctor who had treated him. Ammar went upstairs after his shift. Haider was sitting up in bed, eating a banana. \"They told me you didn't leave my side,\" he said. Ammar smiled and shook his head. \"It wasn't just me,\" he replied. \"It never is.\""
+  ],
+  "glossary": [
+   {
+    "en": "eager",
+    "ipa": "/ˈiːɡə/",
+    "pos": "adjective",
+    "ar": "متحمس، مشتاق"
+   },
+   {
+    "en": "injured",
+    "ipa": "/ˈɪndʒəd/",
+    "pos": "adjective",
+    "ar": "متأذي، مصاب"
+   },
+   {
+    "en": "warehouse",
+    "ipa": "/ˈweəhaʊs/",
+    "pos": "noun",
+    "ar": "مخزن، ستور"
+   },
+   {
+    "en": "trapped",
+    "ipa": "/træpt/",
+    "pos": "adjective",
+    "ar": "محصور، عالگ"
+   },
+   {
+    "en": "critical",
+    "ipa": "/ˈkrɪtɪkl/",
+    "pos": "adjective",
+    "ar": "حرج، خطير"
+   },
+   {
+    "en": "stabilised",
+    "ipa": "/ˈsteɪbəlaɪzd/",
+    "pos": "verb",
+    "ar": "استقر"
+   },
+   {
+    "en": "anxiously",
+    "ipa": "/ˈæŋkʃəsli/",
+    "pos": "adverb",
+    "ar": "بقلق"
+   },
+   {
+    "en": "exhausted",
+    "ipa": "/ɪɡˈzɔːstɪd/",
+    "pos": "adjective",
+    "ar": "هلكان، تعبان كلش"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How did Ammar feel about night shifts before he started?",
+    "qAr": "شلون چان عمار يشوف شفتات الليل قبل ما يبدي؟",
+    "options": [
+     "He was afraid of them",
+     "He did not take the warnings seriously",
+     "He refused to do them",
+     "He had already done many"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What caused the emergency that night?",
+    "qAr": "شنو سبب الطوارئ بذيچ الليلة؟",
+    "options": [
+     "A traffic accident",
+     "A fire in a warehouse",
+     "A flood at the port",
+     "An explosion at the hospital"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Ammar do when Haider's condition got worse?",
+    "qAr": "شنو سوى عمار من تدهورت حالة حيدر؟",
+    "options": [
+     "He left to rest",
+     "He slowed down and asked for Dr Huda",
+     "He called Haider's parents",
+     "He sent Haider home"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What lesson did Ammar learn that night?",
+    "qAr": "شنو الدرس اللي تعلمه عمار بذيچ الليلة؟",
+    "options": [
+     "Never work at night",
+     "Knowing when to ask for help",
+     "Always work alone",
+     "Medical language is important"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-17",
+  "level": "C1",
+  "order": 17,
+  "title": "The River Remembers",
+  "minutes": 7,
+  "paragraphs": [
+   "Professor Nadia Jaber had spent most of her career studying the marshes of southern Iraq, but she had never seen them as dry as they were that summer. Standing on the edge of what had once been a wide expanse of water near Chibayish, she could see cracked mud stretching towards the horizon, interrupted only by a few stubborn patches of reeds. A young buffalo herder named Kadhim walked beside her, pointing out places where, he said, his father used to fish from a boat.",
+   "Nadia had come with three of her graduate students to collect data for a long-term project on water quality and biodiversity. The research was funded by an international environmental foundation, and the foundation wanted measurable results: figures, maps and charts that could be presented at conferences. Yet within a few hours of arriving, Nadia found herself paying more attention to the stories people told than to the samples her students were collecting.",
+   "In the evening, they were invited to dinner at Kadhim's family home, a traditional reed house that his grandfather had helped to build. Over plates of rice and grilled fish, which had been brought from a market more than an hour away, the family described how their lives had changed. Several of their neighbours had already left for the cities, selling their buffalo at a fraction of their value because there was no longer enough water or grass to keep them. Kadhim's uncle, who rarely spoke, said quietly that the marshes had survived drainage, war and neglect, but he was no longer sure they would survive indifference.",
+   "That phrase stayed with Nadia throughout the night. She had always considered herself an objective scientist, careful to separate evidence from emotion. Her papers were precise and cautious, full of qualifications and acknowledgements of uncertainty. But she began to wonder whether her caution had made her work invisible to the people who most needed to hear it. Few policymakers, she suspected, had ever read her articles from beginning to end.",
+   "The next morning, she gathered her students and proposed a change of approach. They would continue to collect the data the foundation required, but they would also record interviews with local families, documenting their memories of the marshes, their knowledge of the seasons and the animals, and their views on what could be done. One of the students, Mahdi, raised an obvious objection: interviews were not scientific evidence, and the foundation might see them as a distraction. Nadia acknowledged the risk, but argued that local knowledge was a form of evidence in its own right, and that ignoring it would make their conclusions less reliable, not more.",
+   "Over the following weeks, the team recorded more than forty interviews. Some of the older residents could identify, with remarkable accuracy, the years when water levels had dropped, and their accounts matched satellite images the students later found online. Others described changes in the behaviour of birds and fish that had not yet been documented in any scientific journal. Kadhim, who had initially been shy in front of the microphone, turned out to be an excellent interviewer, and the team eventually asked him to join the project as a paid research assistant.",
+   "When Nadia presented the findings at a conference in Amman later that year, she structured her talk differently from anything she had done before. She began not with a chart, but with a short recording of Kadhim's uncle describing the marshes of his childhood. The room fell silent. Only then did she show the data on salinity, water depth and species decline, explaining how the two kinds of evidence reinforced each other.",
+   "Afterwards, a representative from a government ministry approached her and asked for a copy of the report. It was not a promise of action, and Nadia had been in the field long enough to know how slowly policy could move. But for the first time in years, she felt that her research might reach beyond the narrow circle of academics who usually read it. On the flight home, she wrote a message to Kadhim. It contained only one sentence: \"They listened.\""
+  ],
+  "glossary": [
+   {
+    "en": "marshes",
+    "ipa": "/ˈmɑːʃɪz/",
+    "pos": "noun",
+    "ar": "الأهوار"
+   },
+   {
+    "en": "expanse",
+    "ipa": "/ɪkˈspæns/",
+    "pos": "noun",
+    "ar": "مساحة واسعة"
+   },
+   {
+    "en": "biodiversity",
+    "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+    "pos": "noun",
+    "ar": "التنوع الحيوي"
+   },
+   {
+    "en": "drainage",
+    "ipa": "/ˈdreɪnɪdʒ/",
+    "pos": "noun",
+    "ar": "تجفيف، تصريف المي"
+   },
+   {
+    "en": "indifference",
+    "ipa": "/ɪnˈdɪfrəns/",
+    "pos": "noun",
+    "ar": "عدم اهتمام، لامبالاة"
+   },
+   {
+    "en": "objective",
+    "ipa": "/əbˈdʒektɪv/",
+    "pos": "adjective",
+    "ar": "موضوعي، محايد"
+   },
+   {
+    "en": "acknowledged",
+    "ipa": "/əkˈnɒlɪdʒd/",
+    "pos": "verb",
+    "ar": "اعترفت بـ، أقرّت"
+   },
+   {
+    "en": "reinforced",
+    "ipa": "/ˌriːɪnˈfɔːst/",
+    "pos": "verb",
+    "ar": "قوّى، دعم"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why had many of Kadhim's neighbours left?",
+    "qAr": "ليش طلعوا هواية من جيران كاظم؟",
+    "options": [
+     "They found jobs abroad",
+     "There was not enough water or grass for their buffalo",
+     "The government moved them",
+     "Their houses were destroyed in a storm"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Nadia start to doubt about her work?",
+    "qAr": "بشنو بدت نادية تشك بشغلها؟",
+    "options": [
+     "That her data was accurate",
+     "That it reached the people who needed it",
+     "That the foundation would pay",
+     "That her students were honest"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What was Mahdi's objection to the interviews?",
+    "qAr": "شنو چان اعتراض مهدي على المقابلات؟",
+    "options": [
+     "They would take too long",
+     "Local people would refuse",
+     "They were not scientific evidence",
+     "They were too expensive"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How did Nadia begin her talk in Amman?",
+    "qAr": "شلون بدت نادية محاضرتها بعمّان؟",
+    "options": [
+     "With a chart of water levels",
+     "With a recording of Kadhim's uncle",
+     "With a joke about scientists",
+     "With a map of the marshes"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-18",
+  "level": "C1",
+  "order": 18,
+  "title": "The Translator",
+  "minutes": 7,
+  "paragraphs": [
+   "For eleven years, Samir Haddad had earned his living by making other people's words sound as though they had been written in English from the start. He translated contracts, medical reports, university applications and, occasionally, novels, which paid the least but satisfied him the most. He worked from a small rented office in Karrada, surrounded by dictionaries he rarely opened any more, and he took a quiet pride in the fact that clients came back to him year after year.",
+   "So when a major publishing house in London contacted him about translating a celebrated Iraqi novel, he should have been delighted. Instead, he hesitated. The editor's email was friendly and the fee was generous, but one sentence troubled him: the publisher was planning to use a machine translation system to produce a first draft, and Samir's role would be to \"review and polish\" it. The deadline, unsurprisingly, was half of what he would normally need.",
+   "He spent an evening experimenting with the system the publisher had mentioned. He fed it the first chapter of the novel and read the result with a mixture of admiration and unease. The grammar was almost flawless. Long, complicated sentences had been rearranged into clear, readable English. Yet something essential had disappeared. The narrator's voice, which in Arabic shifted subtly between formal classical phrases and the rough, humorous dialect of a Baghdad neighbourhood, had been flattened into a single polite tone. Jokes that depended on local references had been translated literally and no longer made sense. A proverb about patience had become an awkward sentence about camels.",
+   "Samir did not consider himself hostile to technology. He used digital dictionaries, online corpora and spellcheckers every day, and he could see that the machine would be genuinely useful for certain kinds of work, such as technical manuals, where clarity mattered more than style. What concerned him was the assumption, implicit in the publisher's email, that literary translation was simply a matter of correcting errors. In his experience, the most difficult decisions were not about mistakes at all, but about choices: which meaning to preserve when a word carried three at once, when to explain a cultural reference and when to trust the reader to work it out.",
+   "He wrote a long reply to the editor. He explained, politely but firmly, that he was willing to use the machine draft as a reference, but that he would need to translate the novel from the original himself, and that this would require more time. To illustrate his point, he attached two versions of the same paragraph: the machine translation and his own. He expected either silence or a polite refusal.",
+   "The editor, a woman called Catherine, replied the following morning. She admitted that the plan had come from the company's finance department, not from the editorial team, and that she had shared some of his doubts. His two paragraphs, she wrote, had made the difference clearer than any argument could. She could not promise him the full time he had asked for, but she could extend the deadline by two months and increase the fee accordingly.",
+   "Samir accepted. Over the following months, he did use the machine draft, though not in the way the publisher had originally intended. He consulted it when he was tired, to check that he had not overlooked a sentence, and occasionally it suggested a phrase that was better than his own, which he found both humbling and amusing. But the voice of the book, its humour and its sadness, he reconstructed slowly, sentence by sentence, reading passages aloud in both languages until they sounded right.",
+   "When the translation was published, a review in a British newspaper praised its \"remarkable ear for the rhythms of everyday speech\". Samir printed the review and pinned it to the wall of his office, next to an old photograph of his teacher. Then he returned to the contract he had been translating that morning, which, he noted with some relief, contained no jokes at all."
+  ],
+  "glossary": [
+   {
+    "en": "celebrated",
+    "ipa": "/ˈselɪbreɪtɪd/",
+    "pos": "adjective",
+    "ar": "مشهور، معروف بجودته"
+   },
+   {
+    "en": "hesitated",
+    "ipa": "/ˈhezɪteɪtɪd/",
+    "pos": "verb",
+    "ar": "تردد"
+   },
+   {
+    "en": "flawless",
+    "ipa": "/ˈflɔːləs/",
+    "pos": "adjective",
+    "ar": "بدون غلط"
+   },
+   {
+    "en": "subtly",
+    "ipa": "/ˈsʌtli/",
+    "pos": "adverb",
+    "ar": "بشكل خفي، بنعومة"
+   },
+   {
+    "en": "hostile",
+    "ipa": "/ˈhɒstaɪl/",
+    "pos": "adjective",
+    "ar": "معادي، ضد"
+   },
+   {
+    "en": "implicit",
+    "ipa": "/ɪmˈplɪsɪt/",
+    "pos": "adjective",
+    "ar": "ضمني، مفهوم بدون ما ينگال"
+   },
+   {
+    "en": "preserve",
+    "ipa": "/prɪˈzɜːv/",
+    "pos": "verb",
+    "ar": "يحافظ على"
+   },
+   {
+    "en": "humbling",
+    "ipa": "/ˈhʌmblɪŋ/",
+    "pos": "adjective",
+    "ar": "يخلي الواحد يتواضع"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What troubled Samir about the publisher's offer?",
+    "qAr": "شنو اللي ضايج سمير بعرض دار النشر؟",
+    "options": [
+     "The fee was too low",
+     "A machine would produce the first draft",
+     "The novel was badly written",
+     "He had to move to London"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What was the main weakness of the machine translation?",
+    "qAr": "شنو أكبر نقطة ضعف بالترجمة الآلية؟",
+    "options": [
+     "It had many grammar mistakes",
+     "It lost the narrator's voice and humour",
+     "It was too slow",
+     "It skipped whole chapters"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How did Samir support his argument?",
+    "qAr": "شلون دعم سمير رأيه؟",
+    "options": [
+     "He sent two versions of a paragraph",
+     "He asked other translators to write",
+     "He refused to reply",
+     "He called the finance department"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How did Samir finally use the machine draft?",
+    "qAr": "شلون استخدم سمير المسودة الآلية بالآخر؟",
+    "options": [
+     "He published it as it was",
+     "He never opened it",
+     "As a reference to check his work",
+     "He corrected only its grammar"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "st-19",
+  "level": "C2",
+  "order": 19,
+  "title": "Signal and Noise",
+  "minutes": 8,
+  "paragraphs": [
+   "By the time the rumour reached the newsroom, it had already been shared more than forty thousand times. A video, apparently filmed on a mobile phone, showed a crowd gathering outside a hospital in Baghdad, accompanied by a caption claiming that a contaminated batch of vaccines had caused dozens of deaths among children. Within an hour, anxious parents were calling the station, and two competing channels had begun running the story with the cautious phrase \"reports suggest\".",
+   "Rasha Mahmoud, who had led the station's small fact-checking unit for three years, watched the video with the weary attentiveness of someone who had seen countless variations of the same phenomenon. Her editor, under considerable pressure, wanted to know whether they could broadcast something before the evening bulletin. Rasha's answer was characteristically unhelpful in the short term: they could broadcast it when they knew it was true, and not a minute before.",
+   "Her team began by deconstructing the video itself. The footage was genuine in one narrow sense: it had not been digitally manipulated. But by comparing the buildings in the background with satellite imagery, a young researcher named Ali established that it had been filmed at a different hospital, in a different city, almost two years earlier, during a protest over unpaid salaries. The crowd was real; the story attached to it was not. Meanwhile, another colleague contacted the Ministry of Health, several hospital directors and a paediatrician whom the unit had consulted on previous occasions.",
+   "By late afternoon, the evidence was overwhelming. There had been no reported deaths linked to vaccines, no recall of any batch and no unusual admissions at the hospital named in the caption. Yet Rasha knew from experience that establishing the facts was only half of the problem, and arguably the easier half. Research on misinformation, which she followed obsessively, consistently suggested that corrections rarely travel as far or as fast as the falsehoods they address. Worse still, a clumsy denial could inadvertently amplify a rumour, introducing it to audiences who had never encountered it.",
+   "The question, then, was not merely whether to respond, but how. Her editor favoured a dramatic segment exposing the hoax, complete with the original video and a large red stamp reading FALSE. Rasha argued against it. Repeating the most frightening images, she contended, would reinforce precisely the associations they were trying to dismantle; viewers might remember the crowd and the word vaccine long after they had forgotten the correction. She proposed instead to lead with what was true: that the vaccines in question had been used safely for years, that the hospital was operating normally, and that parents with concerns could call a particular helpline. Only then would they briefly explain the origin of the video, without showing it in full.",
+   "The debate in the editor's office was heated. A senior presenter accused Rasha of being overly academic and of underestimating the audience's intelligence. Viewers, he insisted, wanted to see the deception exposed, not to be lectured about public health. Rasha conceded that there was a tension between journalistic instinct and the findings of research, and that no strategy was guaranteed to succeed. But she pointed out that the station's credibility depended on not becoming, even unintentionally, another channel for the rumour.",
+   "In the end, they reached a compromise. The bulletin opened with the reassuring facts, delivered by the paediatrician in plain, unhurried language. The video appeared only as a single still image, clearly labelled with its actual date and location. The segment lasted ninety seconds. Online, the station published a longer article documenting each step of the verification process, including the satellite comparison, so that viewers could judge the evidence for themselves.",
+   "The following morning, the original post had been removed, though copies continued to circulate in private messaging groups, where no fact-checker could follow. Rasha was under no illusion that a single bulletin had resolved anything. Still, the helpline reported a steady stream of calls from parents who had seen the report and wanted to confirm their children's appointments. One of them, a mother from Sadr City, told the operator that she had nearly cancelled her daughter's vaccination the night before. That single call, Rasha told her team at their weekly meeting, was the only metric that really mattered, and also the one they would never be able to measure properly."
+  ],
+  "glossary": [
+   {
+    "en": "contaminated",
+    "ipa": "/kənˈtæmɪneɪtɪd/",
+    "pos": "adjective",
+    "ar": "ملوث"
+   },
+   {
+    "en": "phenomenon",
+    "ipa": "/fəˈnɒmɪnən/",
+    "pos": "noun",
+    "ar": "ظاهرة"
+   },
+   {
+    "en": "manipulated",
+    "ipa": "/məˈnɪpjuleɪtɪd/",
+    "pos": "adjective",
+    "ar": "متلاعَب بيه"
+   },
+   {
+    "en": "overwhelming",
+    "ipa": "/ˌəʊvəˈwelmɪŋ/",
+    "pos": "adjective",
+    "ar": "ساحق، كلش واضح"
+   },
+   {
+    "en": "inadvertently",
+    "ipa": "/ˌɪnədˈvɜːtəntli/",
+    "pos": "adverb",
+    "ar": "بدون قصد"
+   },
+   {
+    "en": "amplify",
+    "ipa": "/ˈæmplɪfaɪ/",
+    "pos": "verb",
+    "ar": "يكبّر، يزيد انتشار"
+   },
+   {
+    "en": "dismantle",
+    "ipa": "/dɪsˈmæntl/",
+    "pos": "verb",
+    "ar": "يفكك"
+   },
+   {
+    "en": "credibility",
+    "ipa": "/ˌkredəˈbɪləti/",
+    "pos": "noun",
+    "ar": "مصداقية"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the team discover about the video?",
+    "qAr": "شنو اكتشف الفريق عن الفيديو؟",
+    "options": [
+     "It was digitally edited",
+     "It was filmed elsewhere, two years earlier, at a protest",
+     "It showed a real vaccine problem",
+     "It was filmed by a journalist"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why did Rasha oppose showing the full video with a red FALSE stamp?",
+    "qAr": "ليش رشا رفضت عرض الفيديو كامل ويا ختم أحمر FALSE؟",
+    "options": [
+     "It was too expensive",
+     "It might reinforce the rumour in viewers' memory",
+     "The ministry did not allow it",
+     "The video was too long"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How did the bulletin begin?",
+    "qAr": "شلون بدت النشرة؟",
+    "options": [
+     "With the original video",
+     "With an interview with the presenter",
+     "With reassuring facts from a paediatrician",
+     "With a statement from the ministry"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did Rasha consider the only metric that really mattered?",
+    "qAr": "شنو اعتبرت رشا المقياس الوحيد المهم صدك؟",
+    "options": [
+     "The number of views online",
+     "Parents who did not cancel vaccinations",
+     "The editor's opinion",
+     "The number of copies removed"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "st-20",
+  "level": "C2",
+  "order": 20,
+  "title": "The Inheritance",
+  "minutes": 8,
+  "paragraphs": [
+   "When their father died, the three Al-Rawi siblings discovered that he had left them something none of them wanted: a crumbling two-storey house in the old quarter of Mosul, half of which had been reduced to rubble during the years of conflict. The will was brief and, in the opinion of the eldest, Faris, maddeningly vague. It stated only that the house should \"remain in the family\" and that its future should be decided \"together, without lawyers\".",
+   "Faris, an accountant who had lived in Dubai for fifteen years, saw the matter in purely practical terms. Reconstruction would cost a fortune, the neighbourhood had lost most of its original residents, and none of them intended to live there. Selling the land to a developer, he argued, was the only rational option; the proceeds could be divided equally and invested in something with a future. He had already obtained an informal valuation, which he presented on a neatly formatted spreadsheet during the first family meeting.",
+   "His younger sister, Lina, a schoolteacher who had never left Mosul, regarded the proposal as a kind of betrayal. She had spent her childhood in that house; she had watched it being damaged and had seen her father return, against everyone's advice, to clear the courtyard with his own hands. For her, the building was not an asset but a testimony. Selling it to a developer who would almost certainly demolish what remained seemed to her tantamount to erasing the family's history, and perhaps the city's.",
+   "The middle sibling, Yasser, an architect based in Baghdad, found himself in the uncomfortable role of mediator. He sympathised with Lina's attachment, yet he could not dismiss Faris's arithmetic. During a visit to the site, he spent hours measuring walls, photographing carved wooden balconies and examining the foundations. The damage was extensive, but not, he concluded, irreparable. The ground floor, built from the distinctive blue-grey marble of the region, was largely intact. What was missing was not structural integrity but money, and a convincing reason to spend it.",
+   "It was Yasser who first proposed a compromise, though it took several tense months for the others to take it seriously. Rather than restoring the house as a private residence, which none of them needed, they could rebuild it as a small cultural centre: a place where local craftsmen could teach traditional woodwork and stone carving, where schoolchildren could learn about the architecture of the old city, and where visitors could rent a few modest rooms. Several international organisations were funding heritage projects in Mosul, and a well-prepared application, he suggested, might cover a substantial portion of the costs.",
+   "Faris was sceptical. He had seen too many ambitious projects collapse under the weight of bureaucracy and inflated budgets, and he suspected that his siblings were allowing sentiment to cloud their judgement. Lina, for her part, was wary of anything involving foreign funding, fearing that the house would become a museum piece designed for outsiders rather than a living part of the neighbourhood. Each accused the other, at various points, of caring more about principles than about people.",
+   "What eventually shifted the deadlock was not an argument but an encounter. On a visit to Mosul the following spring, Faris met an elderly carpenter called Abu Ghazwan, who had worked on the house's balconies more than forty years earlier and who, upon hearing the family name, insisted on showing him the small signature he had carved, almost invisibly, beneath one of the railings. The old man spoke about the craft with an intensity that Faris had not expected, lamenting that there was no one left to whom he could pass on his skills. Faris returned to Dubai unusually quiet.",
+   "A few weeks later, he sent his siblings a revised spreadsheet. It no longer contained a valuation for the land. Instead, it set out a detailed, and characteristically conservative, budget for a phased restoration, with the cultural centre expected to cover its own running costs within five years. He had made one condition: that every decision about the budget be recorded and shared, so that no one could later claim to have been misled. Lina, to everyone's surprise, agreed without hesitation, adding a condition of her own: that the first workshop be led by Abu Ghazwan.",
+   "The restoration took nearly three years and cost almost twice the original estimate, which Faris noted, with grim satisfaction, he had predicted. The siblings still disagreed regularly, sometimes loudly. But when the centre finally opened, its first public event was a small exhibition of carved wooden panels made by the old carpenter's students, most of them teenagers from the surrounding streets. Hanging at the entrance, unremarked by most visitors, was a framed copy of their father's will, with its maddeningly vague instruction that the house should be decided together."
+  ],
+  "glossary": [
+   {
+    "en": "crumbling",
+    "ipa": "/ˈkrʌmblɪŋ/",
+    "pos": "adjective",
+    "ar": "دا يتفطر ويوگع"
+   },
+   {
+    "en": "rubble",
+    "ipa": "/ˈrʌbl/",
+    "pos": "noun",
+    "ar": "أنقاض، طابوگ مكسر"
+   },
+   {
+    "en": "proceeds",
+    "ipa": "/ˈprəʊsiːdz/",
+    "pos": "noun",
+    "ar": "الفلوس اللي تطلع من البيع"
+   },
+   {
+    "en": "testimony",
+    "ipa": "/ˈtestɪməni/",
+    "pos": "noun",
+    "ar": "شهادة، دليل حي"
+   },
+   {
+    "en": "tantamount",
+    "ipa": "/ˈtæntəmaʊnt/",
+    "pos": "adjective",
+    "ar": "بمثابة، يعادل"
+   },
+   {
+    "en": "irreparable",
+    "ipa": "/ɪˈrepərəbl/",
+    "pos": "adjective",
+    "ar": "ما ينصلح"
+   },
+   {
+    "en": "sceptical",
+    "ipa": "/ˈskeptɪkl/",
+    "pos": "adjective",
+    "ar": "مشكّك، ما مصدّگ"
+   },
+   {
+    "en": "deadlock",
+    "ipa": "/ˈdedlɒk/",
+    "pos": "noun",
+    "ar": "طريق مسدود"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the father's will ask the siblings to do?",
+    "qAr": "شنو طلبت وصية الأب من الأخوة؟",
+    "options": [
+     "Sell the house quickly",
+     "Decide the house's future together, without lawyers",
+     "Give the house to the city",
+     "Let Lina live in the house"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why did Lina oppose selling the house?",
+    "qAr": "ليش لينا رفضت بيع البيت؟",
+    "options": [
+     "She wanted to live in it",
+     "She thought the price was too low",
+     "She saw it as part of the family's and city's history",
+     "She did not trust developers' money"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What changed Faris's mind?",
+    "qAr": "شنو غيّر رأي فارس؟",
+    "options": [
+     "A new valuation",
+     "Meeting the old carpenter Abu Ghazwan",
+     "A call from a developer",
+     "Lina's angry letter"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which statement about the restoration is true?",
+    "qAr": "ياهي الجملة الصحيحة عن الترميم؟",
+    "options": [
+     "It was finished in one year",
+     "It cost less than expected",
+     "It cost almost twice the original estimate",
+     "It was paid for by a developer"
+    ],
+    "answer": 2
+   }
+  ]
  }
 ]

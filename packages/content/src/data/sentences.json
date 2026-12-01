@@ -1373,5 +1373,1244 @@
   "wordIds": [
    "a2-151"
   ]
+ },
+ {
+  "id": "s-b1-001",
+  "en": "She got a promotion after only two years.",
+  "ar": "أخذت ترفيع بعد سنتين بس.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "b1-007"
+  ]
+ },
+ {
+  "id": "s-b1-002",
+  "en": "We need to postpone the meeting until Monday.",
+  "ar": "لازم نأجل الاجتماع لحد الاثنين.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-055",
+   "b1-005"
+  ]
+ },
+ {
+  "id": "s-b1-003",
+  "en": "The manager approved my application this morning.",
+  "ar": "المدير وافق على طلبي الصبح.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-001",
+   "a2-006",
+   "b1-044"
+  ]
+ },
+ {
+  "id": "s-b1-004",
+  "en": "Our budget is too small for this project.",
+  "ar": "ميزانيتنا كلش صغيرة على هذا المشروع.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-025",
+   "a2-008",
+   "b1-010"
+  ]
+ },
+ {
+  "id": "s-b1-005",
+  "en": "He decided to resign and start his own company.",
+  "ar": "قرر يستقيل ويفتح شركته الخاصة.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-063",
+   "a1-074",
+   "b1-008"
+  ]
+ },
+ {
+  "id": "s-b1-006",
+  "en": "Please confirm your attendance by email.",
+  "ar": "رجاءً أكد حضورك بالإيميل.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-079",
+   "a1-107",
+   "b1-062"
+  ]
+ },
+ {
+  "id": "s-b1-007",
+  "en": "Our whole team is remote now.",
+  "ar": "فريقنا كله يشتغل عن بعد هسه.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a2-011",
+   "b1-050",
+   "b1-530"
+  ]
+ },
+ {
+  "id": "s-b1-008",
+  "en": "The new policy will reduce our costs.",
+  "ar": "السياسة الجديدة راح تقلل مصاريفنا.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a1-026",
+   "b1-039",
+   "b1-071"
+  ]
+ },
+ {
+  "id": "s-b1-009",
+  "en": "Can you handle this problem on your own?",
+  "ar": "تكدر تتعامل ويا هاي المشكلة وحدك؟",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "b1-057"
+  ]
+ },
+ {
+  "id": "s-b1-010",
+  "en": "Every employee has a clear goal this year.",
+  "ar": "كل موظف عنده هدف واضح هالسنة.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "b1-013",
+   "b1-031"
+  ]
+ },
+ {
+  "id": "s-b1-011",
+  "en": "I have to prepare a presentation for the conference.",
+  "ar": "لازم أحضّر عرض للمؤتمر.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a2-094",
+   "b1-022",
+   "b1-023"
+  ]
+ },
+ {
+  "id": "s-b1-012",
+  "en": "They rejected the offer because the salary was low.",
+  "ar": "رفضوا العرض لأن الراتب چان قليل.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a2-004",
+   "a2-135"
+  ]
+ },
+ {
+  "id": "s-b1-013",
+  "en": "Our team made good progress this month.",
+  "ar": "فريقنا تقدم زين هالشهر.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "a2-011",
+   "b1-033"
+  ]
+ },
+ {
+  "id": "s-b1-014",
+  "en": "She is very experienced and reliable.",
+  "ar": "هي كلش عندها خبرة وتنعتمد.",
+  "level": "B1",
+  "topic": "work",
+  "wordIds": [
+   "b1-003",
+   "b1-054"
+  ]
+ },
+ {
+  "id": "s-b1-015",
+  "en": "There is a bug in the latest version of the app.",
+  "ar": "اكو خلل بآخر نسخة من التطبيق.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-091",
+   "b1-087",
+   "b1-088"
+  ]
+ },
+ {
+  "id": "s-b1-016",
+  "en": "Don't open an attachment from a stranger.",
+  "ar": "لا تفتح ملف مرفق من واحد ما تعرفه.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-096",
+   "a1-121",
+   "b1-100"
+  ]
+ },
+ {
+  "id": "s-b1-017",
+  "en": "You can change this in the privacy settings.",
+  "ar": "تكدر تغير هذا من إعدادات الخصوصية.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "b1-085",
+   "b1-095",
+   "b1-306"
+  ]
+ },
+ {
+  "id": "s-b1-018",
+  "en": "My phone needs an upgrade because the memory is full.",
+  "ar": "تلفوني يحتاج تحديث، الذاكرة مليانة.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-080",
+   "b1-112",
+   "b1-113"
+  ]
+ },
+ {
+  "id": "s-b1-019",
+  "en": "Please mute your microphone during the online meeting.",
+  "ar": "رجاءً سكّت المايك بالاجتماع الأونلاين.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-055",
+   "a1-101",
+   "a1-107",
+   "b1-117",
+   "b1-118",
+   "b1-119"
+  ]
+ },
+ {
+  "id": "s-b1-020",
+  "en": "Can you share your screen, please?",
+  "ar": "تكدر تشارك شاشتك رجاءً؟",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-087",
+   "a1-107",
+   "a2-063"
+  ]
+ },
+ {
+  "id": "s-b1-021",
+  "en": "The developer fixed the problem in one hour.",
+  "ar": "المبرمج صلّح المشكلة بساعة.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-075",
+   "b1-090"
+  ]
+ },
+ {
+  "id": "s-b1-022",
+  "en": "The wireless signal is weak in the kitchen.",
+  "ar": "إشارة الواي فاي ضعيفة بالمطبخ.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-042",
+   "b1-105",
+   "b1-106"
+  ]
+ },
+ {
+  "id": "s-b1-023",
+  "en": "That message was a scam, so I deleted it.",
+  "ar": "ذيچ الرسالة چانت احتيال، فمسحتها.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-084",
+   "b1-099"
+  ]
+ },
+ {
+  "id": "s-b1-024",
+  "en": "Artificial intelligence is changing many jobs.",
+  "ar": "الذكاء الاصطناعي دا يغير هواية شغلات.",
+  "level": "B1",
+  "topic": "tech",
+  "wordIds": [
+   "b1-079"
+  ]
+ },
+ {
+  "id": "s-b1-025",
+  "en": "I feel stressed when there is too much traffic.",
+  "ar": "أتضايق من تكون الزحمة هواية.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-123",
+   "a2-074"
+  ]
+ },
+ {
+  "id": "s-b1-026",
+  "en": "Fortunately, the doctor said it was nothing serious.",
+  "ar": "لحسن الحظ، الطبيب گال ماكو شي خطير.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-057",
+   "a2-123",
+   "b1-195"
+  ]
+ },
+ {
+  "id": "s-b1-027",
+  "en": "We use a generator when the electricity goes off.",
+  "ar": "نشغّل المولدة من تنطفي الكهرباء.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-123",
+   "b1-126",
+   "b1-127"
+  ]
+ },
+ {
+  "id": "s-b1-028",
+  "en": "I'm trying to change my diet and sleep better.",
+  "ar": "دا أحاول أغير أكلي وأنام أحسن.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-030",
+   "b1-139",
+   "b1-306"
+  ]
+ },
+ {
+  "id": "s-b1-029",
+  "en": "She was relieved when her son arrived home.",
+  "ar": "ارتاحت من وصل ابنها للبيت.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-123",
+   "b1-152"
+  ]
+ },
+ {
+  "id": "s-b1-030",
+  "en": "Although it was hot, we went for a walk.",
+  "ar": "رغم الجو چان حار، طلعنا نتمشى.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-022",
+   "a1-035",
+   "b1-169"
+  ]
+ },
+ {
+  "id": "s-b1-031",
+  "en": "Public transport in our city is not convenient.",
+  "ar": "النقل العام بمدينتنا مو مريح.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-143",
+   "b1-132",
+   "b1-158"
+  ]
+ },
+ {
+  "id": "s-b1-032",
+  "en": "I recently moved to a new apartment.",
+  "ar": "انتقلت مؤخراً لشقة جديدة.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-026",
+   "b1-164",
+   "b1-178"
+  ]
+ },
+ {
+  "id": "s-b1-033",
+  "en": "We should recycle more plastic.",
+  "ar": "لازم نعيد تدوير البلاستك أكثر.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "b1-125"
+  ]
+ },
+ {
+  "id": "s-b1-034",
+  "en": "The village is quiet and the air is fresh.",
+  "ar": "القرية هادية والهوا نظيف.",
+  "level": "B1",
+  "topic": "daily",
+  "wordIds": [
+   "a2-091",
+   "b1-162"
+  ]
+ },
+ {
+  "id": "s-b1-035",
+  "en": "By the way, did you call your mother?",
+  "ar": "على فكرة، اتصلت بأمك؟",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-085",
+   "b1-200"
+  ]
+ },
+ {
+  "id": "s-b1-036",
+  "en": "Honestly, I didn't understand the question.",
+  "ar": "بصراحة، ما فهمت السؤال.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-111",
+   "a1-113",
+   "b1-193"
+  ]
+ },
+ {
+  "id": "s-b1-037",
+  "en": "I'm not sure whether he will come.",
+  "ar": "ما متأكد إذا راح يجي.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-152",
+   "a2-130",
+   "b1-174"
+  ]
+ },
+ {
+  "id": "s-b1-038",
+  "en": "I was so embarrassed when I forgot her name.",
+  "ar": "انحرجت كلش من نسيت اسمها.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-110",
+   "a1-123",
+   "b1-149"
+  ]
+ },
+ {
+  "id": "s-b1-039",
+  "en": "Let's compare the prices before we decide.",
+  "ar": "خلي نقارن الأسعار قبل ما نقرر.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-027",
+   "b1-069",
+   "b1-361"
+  ]
+ },
+ {
+  "id": "s-b1-040",
+  "en": "Have you ever been to the marshes?",
+  "ar": "رحت للأهوار قبل؟",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": []
+ },
+ {
+  "id": "s-b1-041",
+  "en": "If I were you, I would accept the job.",
+  "ar": "لو بمكانك، چان قبلت الشغل.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-052"
+  ]
+ },
+ {
+  "id": "s-b1-042",
+  "en": "I'm grateful for all your help.",
+  "ar": "ممنون على كل مساعدتك.",
+  "level": "B1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-067",
+   "b1-147"
+  ]
+ },
+ {
+  "id": "s-b2-001",
+  "en": "We need to assess the risks before we invest.",
+  "ar": "لازم نقيّم المخاطر قبل ما نستثمر.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b1-074",
+   "b2-008"
+  ]
+ },
+ {
+  "id": "s-b2-002",
+  "en": "The outcome of the negotiation was a fair compromise.",
+  "ar": "نتيجة التفاوض چانت حل وسط عادل.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b1-472",
+   "b2-003",
+   "b2-060",
+   "b2-061"
+  ]
+ },
+ {
+  "id": "s-b2-003",
+  "en": "Our revenue increased despite the shortage.",
+  "ar": "إيراداتنا زادت رغم النقص.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b1-170",
+   "b2-055",
+   "b2-056"
+  ]
+ },
+ {
+  "id": "s-b2-004",
+  "en": "It is crucial to prioritize the urgent tasks.",
+  "ar": "ضروري كلش نقدّم المهام المستعجلة.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b2-020",
+   "b2-068"
+  ]
+ },
+ {
+  "id": "s-b2-005",
+  "en": "She managed to delegate most of the work.",
+  "ar": "گدرت توزع أغلب الشغل على غيرها.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "a1-051",
+   "b2-019"
+  ]
+ },
+ {
+  "id": "s-b2-006",
+  "en": "The plan is feasible, but the deadline is tight.",
+  "ar": "الخطة ممكنة، بس الوكت ضيق.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "a2-001",
+   "a2-026",
+   "b2-004"
+  ]
+ },
+ {
+  "id": "s-b2-007",
+  "en": "We must implement the changes by June.",
+  "ar": "لازم نطبق التغييرات قبل حزيران.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b2-010"
+  ]
+ },
+ {
+  "id": "s-b2-008",
+  "en": "He was reluctant to share his analysis.",
+  "ar": "چان متردد يشارك تحليله.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "a2-063",
+   "b2-001",
+   "b2-051"
+  ]
+ },
+ {
+  "id": "s-b2-009",
+  "en": "Can you clarify what you mean by that?",
+  "ar": "تكدر توضح شنو تقصد بهذا؟",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "a2-116",
+   "b2-016"
+  ]
+ },
+ {
+  "id": "s-b2-010",
+  "en": "The investment in infrastructure was substantial.",
+  "ar": "الاستثمار بالبنية التحتية چان كبير.",
+  "level": "B2",
+  "topic": "work",
+  "wordIds": [
+   "b2-006",
+   "b2-053",
+   "b2-054"
+  ]
+ },
+ {
+  "id": "s-b2-011",
+  "en": "The company aims to enhance user privacy.",
+  "ar": "الشركة تهدف تحسّن خصوصية المستخدم.",
+  "level": "B2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-074",
+   "b1-093",
+   "b1-095",
+   "b2-027"
+  ]
+ },
+ {
+  "id": "s-b2-012",
+  "en": "This software will facilitate remote collaboration.",
+  "ar": "هذا البرنامج راح يسهّل التعاون عن بعد.",
+  "level": "B2",
+  "topic": "tech",
+  "wordIds": [
+   "a2-048",
+   "b1-050",
+   "b2-028"
+  ]
+ },
+ {
+  "id": "s-b2-013",
+  "en": "The data seems to indicate a serious problem.",
+  "ar": "البيانات يبين تشير لمشكلة جدية.",
+  "level": "B2",
+  "topic": "tech",
+  "wordIds": [
+   "a2-061",
+   "a2-123",
+   "b2-036"
+  ]
+ },
+ {
+  "id": "s-b2-014",
+  "en": "We should evaluate both approaches carefully.",
+  "ar": "لازم نقيّم الطريقتين بدقة.",
+  "level": "B2",
+  "topic": "tech",
+  "wordIds": [
+   "b1-528",
+   "b2-009"
+  ]
+ },
+ {
+  "id": "s-b2-015",
+  "en": "It is hard to cope with so much pressure.",
+  "ar": "صعب الواحد يتحمل هالكثر ضغط.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "b1-513",
+   "b2-022"
+  ]
+ },
+ {
+  "id": "s-b2-016",
+  "en": "Burnout is common among young doctors.",
+  "ar": "الإنهاك شائع بين الأطباء الشباب.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "b2-085"
+  ]
+ },
+ {
+  "id": "s-b2-017",
+  "en": "You have to adapt to new circumstances.",
+  "ar": "لازم تتأقلم ويا الظروف الجديدة.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-026",
+   "b2-023"
+  ]
+ },
+ {
+  "id": "s-b2-018",
+  "en": "Her story is genuine and very moving.",
+  "ar": "قصتها حقيقية ومؤثرة كلش.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "b2-074"
+  ]
+ },
+ {
+  "id": "s-b2-019",
+  "en": "Some changes are inevitable as we grow older.",
+  "ar": "بعض التغييرات لازم تصير من نكبر.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "b2-066"
+  ]
+ },
+ {
+  "id": "s-b2-020",
+  "en": "Children are the most vulnerable in a crisis.",
+  "ar": "الأطفال أكثر ناس مكشوفين للخطر بالأزمات.",
+  "level": "B2",
+  "topic": "daily",
+  "wordIds": [
+   "b2-072"
+  ]
+ },
+ {
+  "id": "s-b2-021",
+  "en": "From my perspective, the decision was justified.",
+  "ar": "من وجهة نظري، القرار چان مبرَّر.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-121",
+   "b1-446",
+   "b2-045"
+  ]
+ },
+ {
+  "id": "s-b2-022",
+  "en": "That is a controversial topic in our family.",
+  "ar": "هذا موضوع خلافي بعائلتنا.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-008",
+   "b2-071"
+  ]
+ },
+ {
+  "id": "s-b2-023",
+  "en": "I really appreciate your thorough explanation.",
+  "ar": "أقدّر شرحك المفصّل صدك.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-131",
+   "b2-002",
+   "b2-041"
+  ]
+ },
+ {
+  "id": "s-b2-024",
+  "en": "Nevertheless, I still think we should try.",
+  "ar": "ومع ذلك، بعدني أشوف لازم نجرب.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-105",
+   "b2-080"
+  ]
+ },
+ {
+  "id": "s-b2-025",
+  "en": "Regardless of the result, I'm proud of you.",
+  "ar": "بغض النظر عن النتيجة، فخور بيك.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "b1-034",
+   "b1-146",
+   "b2-078"
+  ]
+ },
+ {
+  "id": "s-b2-026",
+  "en": "What evidence do you have for that claim?",
+  "ar": "شنو الدليل اللي عندك على هالادعاء؟",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "b2-047"
+  ]
+ },
+ {
+  "id": "s-b2-027",
+  "en": "I wouldn't assume anything until we know more.",
+  "ar": "ما أفترض أي شي لحد ما نعرف أكثر.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-127",
+   "b2-037"
+  ]
+ },
+ {
+  "id": "s-b2-028",
+  "en": "Let's pursue this idea a bit further.",
+  "ar": "خلي نتابع هالفكرة شوية بعد.",
+  "level": "B2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-120",
+   "b1-361",
+   "b2-024"
+  ]
+ },
+ {
+  "id": "s-c1-001",
+  "en": "The report lacks a coherent strategy.",
+  "ar": "التقرير ناقصه استراتيجية مترابطة.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "a2-007",
+   "b1-038",
+   "c1-010"
+  ]
+ },
+ {
+  "id": "s-c1-002",
+  "en": "We need a contingency plan in case it fails.",
+  "ar": "نحتاج خطة بديلة إذا فشلت.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "a2-026",
+   "b1-523",
+   "c1-054"
+  ]
+ },
+ {
+  "id": "s-c1-003",
+  "en": "Transparency and accountability build public trust.",
+  "ar": "الشفافية والمحاسبة تبني ثقة الناس.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "b1-230",
+   "c1-051",
+   "c1-052"
+  ]
+ },
+ {
+  "id": "s-c1-004",
+  "en": "Her proposal was deemed too ambitious.",
+  "ar": "اقتراحها اعتبروه طموح زيادة.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "b1-376"
+  ]
+ },
+ {
+  "id": "s-c1-005",
+  "en": "Let's streamline the process to save time.",
+  "ar": "خلي نبسّط الإجراءات حتى نوفر وكت.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "a1-078",
+   "a2-038",
+   "b1-361",
+   "c1-034"
+  ]
+ },
+ {
+  "id": "s-c1-006",
+  "en": "The results are compelling but still tentative.",
+  "ar": "النتائج مقنعة بس بعدها مبدئية.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "a2-105",
+   "c1-005",
+   "c1-016"
+  ]
+ },
+ {
+  "id": "s-c1-007",
+  "en": "This decision could undermine our reputation.",
+  "ar": "هذا القرار ممكن يضعّف سمعتنا.",
+  "level": "C1",
+  "topic": "work",
+  "wordIds": [
+   "b1-446",
+   "c1-002"
+  ]
+ },
+ {
+  "id": "s-c1-008",
+  "en": "The new system is a viable alternative.",
+  "ar": "النظام الجديد بديل عملي.",
+  "level": "C1",
+  "topic": "tech",
+  "wordIds": [
+   "a1-026",
+   "c1-018"
+  ]
+ },
+ {
+  "id": "s-c1-009",
+  "en": "Several features have become redundant.",
+  "ar": "كم ميزة صارت زايدة ما إلها حاجة.",
+  "level": "C1",
+  "topic": "tech",
+  "wordIds": [
+   "b1-529",
+   "c1-020"
+  ]
+ },
+ {
+  "id": "s-c1-010",
+  "en": "We should leverage the data we already have.",
+  "ar": "لازم نستفاد من البيانات اللي عدنا.",
+  "level": "C1",
+  "topic": "tech",
+  "wordIds": [
+   "a2-061",
+   "a2-104",
+   "c1-032"
+  ]
+ },
+ {
+  "id": "s-c1-011",
+  "en": "She is remarkably resilient after everything she faced.",
+  "ar": "هي كلش صامدة بعد كل اللي مرت بيه.",
+  "level": "C1",
+  "topic": "daily",
+  "wordIds": [
+   "c1-015"
+  ]
+ },
+ {
+  "id": "s-c1-012",
+  "en": "Poverty can hinder a child's education.",
+  "ar": "الفقر ممكن يعرقل تعليم الطفل.",
+  "level": "C1",
+  "topic": "daily",
+  "wordIds": [
+   "b1-266",
+   "c1-031"
+  ]
+ },
+ {
+  "id": "s-c1-013",
+  "en": "We often take our health for granted.",
+  "ar": "هواية مرات ناخذ صحتنا كشي مضمون.",
+  "level": "C1",
+  "topic": "daily",
+  "wordIds": [
+   "a2-068",
+   "b1-134"
+  ]
+ },
+ {
+  "id": "s-c1-014",
+  "en": "It took him years to come to terms with the loss.",
+  "ar": "أخذ سنين حتى يتقبل الخسارة.",
+  "level": "C1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-152",
+   "b1-012",
+   "c1-061"
+  ]
+ },
+ {
+  "id": "s-c1-015",
+  "en": "The policy aims to alleviate traffic in the city.",
+  "ar": "السياسة تهدف تخفف الزحمة بالمدينة.",
+  "level": "C1",
+  "topic": "daily",
+  "wordIds": [
+   "a1-143",
+   "a2-074",
+   "b1-039",
+   "c1-023"
+  ]
+ },
+ {
+  "id": "s-c1-016",
+  "en": "By and large, the meeting went well.",
+  "ar": "بشكل عام، الاجتماع مشى زين.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-055",
+   "c1-058"
+  ]
+ },
+ {
+  "id": "s-c1-017",
+  "en": "I agree with you to some extent.",
+  "ar": "أتفق وياك لحد ما.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-112",
+   "c1-059"
+  ]
+ },
+ {
+  "id": "s-c1-018",
+  "en": "There is a subtle nuance in what she said.",
+  "ar": "اكو فرق دقيق بالحچي اللي گالته.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "c1-046"
+  ]
+ },
+ {
+  "id": "s-c1-019",
+  "en": "Could you articulate your main concern?",
+  "ar": "تكدر توضح قلقك الأساسي بالضبط؟",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "c1-025"
+  ]
+ },
+ {
+  "id": "s-c1-020",
+  "en": "In the long run, honesty pays off.",
+  "ar": "على المدى البعيد، الصدق يفيد.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "c1-064"
+  ]
+ },
+ {
+  "id": "s-c1-021",
+  "en": "We finally reached a consensus.",
+  "ar": "أخيراً وصلنا لاتفاق.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "c1-041"
+  ]
+ },
+ {
+  "id": "s-c1-022",
+  "en": "That is a real dilemma for many families.",
+  "ar": "هاي معضلة حقيقية لهواية عوائل.",
+  "level": "C1",
+  "topic": "conversation",
+  "wordIds": [
+   "c1-043"
+  ]
+ },
+ {
+  "id": "s-c2-001",
+  "en": "Her acumen in negotiations is remarkable.",
+  "ar": "حنكتها بالمفاوضات تلفت النظر.",
+  "level": "C2",
+  "topic": "work",
+  "wordIds": [
+   "c2-027"
+  ]
+ },
+ {
+  "id": "s-c2-002",
+  "en": "The board refused to ratify the agreement.",
+  "ar": "مجلس الإدارة رفض يصادق على الاتفاق.",
+  "level": "C2",
+  "topic": "work",
+  "wordIds": [
+   "b1-465",
+   "c2-016"
+  ]
+ },
+ {
+  "id": "s-c2-003",
+  "en": "Complacency is the enemy of progress.",
+  "ar": "الرضا عن النفس عدو التقدم.",
+  "level": "C2",
+  "topic": "work",
+  "wordIds": [
+   "b1-033",
+   "c2-029"
+  ]
+ },
+ {
+  "id": "s-c2-004",
+  "en": "Everyone on the team must pull their weight.",
+  "ar": "كل واحد بالفريق لازم يشيل حصته من الشغل.",
+  "level": "C2",
+  "topic": "work",
+  "wordIds": [
+   "a2-011"
+  ]
+ },
+ {
+  "id": "s-c2-005",
+  "en": "The budget remains a bone of contention.",
+  "ar": "الميزانية بعدها نقطة خلاف.",
+  "level": "C2",
+  "topic": "work",
+  "wordIds": [
+   "b1-010",
+   "c2-042"
+  ]
+ },
+ {
+  "id": "s-c2-006",
+  "en": "Smartphones have become ubiquitous in daily life.",
+  "ar": "التلفونات الذكية صارت بكل مكان بحياتنا.",
+  "level": "C2",
+  "topic": "tech",
+  "wordIds": [
+   "b1-502",
+   "c2-001"
+  ]
+ },
+ {
+  "id": "s-c2-007",
+  "en": "The figures corroborate our earlier findings.",
+  "ar": "الأرقام تأكد نتائجنا السابقة.",
+  "level": "C2",
+  "topic": "tech",
+  "wordIds": [
+   "c2-019"
+  ]
+ },
+ {
+  "id": "s-c2-008",
+  "en": "We cannot extrapolate from such a small sample.",
+  "ar": "ما نكدر نعمم من عينة هالكثر صغيرة.",
+  "level": "C2",
+  "topic": "tech",
+  "wordIds": [
+   "a1-025",
+   "a1-121",
+   "c2-020"
+  ]
+ },
+ {
+  "id": "s-c2-009",
+  "en": "Fame on social media is often ephemeral.",
+  "ar": "الشهرة بالسوشال ميديا هواية مرات مؤقتة.",
+  "level": "C2",
+  "topic": "daily",
+  "wordIds": [
+   "a2-068",
+   "b1-430",
+   "c2-002"
+  ]
+ },
+ {
+  "id": "s-c2-010",
+  "en": "His calm smile belied his nerves.",
+  "ar": "ابتسامته الهادية چانت تخفي توتره.",
+  "level": "C2",
+  "topic": "daily",
+  "wordIds": [
+   "b1-145"
+  ]
+ },
+ {
+  "id": "s-c2-011",
+  "en": "The new law should ameliorate living conditions.",
+  "ar": "القانون الجديد المفروض يحسّن ظروف المعيشة.",
+  "level": "C2",
+  "topic": "daily",
+  "wordIds": [
+   "a1-026",
+   "b1-314",
+   "c2-022"
+  ]
+ },
+ {
+  "id": "s-c2-012",
+  "en": "Misinformation tends to proliferate during a crisis.",
+  "ar": "المعلومات الغلط تنتشر بسرعة وقت الأزمات.",
+  "level": "C2",
+  "topic": "daily",
+  "wordIds": [
+   "c2-023"
+  ]
+ },
+ {
+  "id": "s-c2-013",
+  "en": "Whether we go now is a moot point.",
+  "ar": "إذا نروح هسه لو لا صارت قضية ما إلها داعي.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-151",
+   "b1-174",
+   "c2-043"
+  ]
+ },
+ {
+  "id": "s-c2-014",
+  "en": "His answer was deliberately equivocal.",
+  "ar": "جوابه چان مبهم عن قصد.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "a1-069",
+   "c2-005"
+  ]
+ },
+ {
+  "id": "s-c2-015",
+  "en": "She spoke with eloquent simplicity.",
+  "ar": "حچت ببساطة بليغة.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "c2-008"
+  ]
+ },
+ {
+  "id": "s-c2-016",
+  "en": "Their views are at odds with the evidence.",
+  "ar": "آراءهم متناقضة ويا الأدلة.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "b2-047",
+   "c2-039"
+  ]
+ },
+ {
+  "id": "s-c2-017",
+  "en": "We reached a tacit agreement not to discuss it.",
+  "ar": "وصلنا لاتفاق ضمني ما نحچي بيه.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "a2-025",
+   "b1-465",
+   "c2-012"
+  ]
+ },
+ {
+  "id": "s-c2-018",
+  "en": "There is a paradox at the heart of his argument.",
+  "ar": "اكو تناقض بقلب حجته.",
+  "level": "C2",
+  "topic": "conversation",
+  "wordIds": [
+   "b1-290",
+   "c2-034"
+  ]
  }
 ]
