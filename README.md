@@ -1,17 +1,23 @@
 # اتعلم لك · Itaalam Lak
 
-Daily 15-minute morning English app (A1 → B1) for me and my friends. Web (PWA) + Android APK from one codebase.
+Daily 15-minute English app (A1 → C2) for me and my friends. Web (PWA) + Android APK from one codebase.
 
 ## Daily lesson
 Smart review (SRS) → new words → listening → pronunciation → grammar → daily quiz (+ review of wrong answers). Weekly test.
 
 ## Also
-- Placement test (A1 / A2 / B1)
-- My word notebook (auto-added to review)
-- 24 graded stories (A1 → B1, getting longer) with tap-to-translate and comprehension questions
+- Placement test (A1 → C2)
+- Stages path («المراحل», Duolingo-style): every level is units of word sets, grammar and stories, ending with a level test; 75% moves you up a level for real. Your own level's test is always open (test out)
+- Content: 1385 words with IPA, Iraqi meaning and examples (A1 154 · A2 154 · B1 564 · B2 186 · C1 181 · C2 146), 236 sentences, 23 grammar lessons, 16 stories (two or more per level, 130 → 800 words), all validated with zod
+- My word notebook (auto-added to review), import a word list file (Arabic optional)
 - Writing practice with free grammar correction (LanguageTool)
-- Streak, XP, levels, badges, friends leaderboard (group code)
-- Light + dark (follows the phone), Iraqi Arabic explanations that fade out as the level rises
+- Streak, XP, levels, badges, friends leaderboard (group code, XP or days)
+- Tap any word chip or English option to hear it; correct / wrong / finished sounds (original WAVs in `assets/sounds`, can be turned off)
+- Voice choice: the phone's own English voices, best first; on Android a shortcut to install better free Google voices (offline)
+- «لغة الشرح»: Iraqi always, Iraqi + English, English only (Arabic behind «اظهر الترجمة»), or auto (fades with your level)
+- Daily reminder at any time, morning or evening
+- Editable profile: name, age, photo (kept small, on the device and in your cloud backup)
+- Light + dark (follows the phone)
 
 ## Everything free
 | Feature | How |
